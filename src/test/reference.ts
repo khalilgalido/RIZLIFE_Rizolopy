@@ -105,10 +105,19 @@ export function loadReference(rng: Rng, deviations: Deviation[] = NONE) {
     Fragment: "fragment",
   };
   const FakeMath = Object.create(Math, { random: { value: rng } });
-  const api = new Function("React", "Math", "window", compiled.get(deviations)!)(React, FakeMath, {}) as ReferenceApi;
+  const api = new Function("React", "Math", "window", compiled.get(deviations)!)(
+    React,
+    FakeMath,
+    {},
+  ) as ReferenceApi;
 
   /** Mounts the original Game component. */
-  const play = (props: { init: Player[]; cfg: GameConfig; set: Settings; onEnd: (r: GameResult) => void }) => {
+  const play = (props: {
+    init: Player[];
+    cfg: GameConfig;
+    set: Settings;
+    onEnd: (r: GameResult) => void;
+  }) => {
     cells = [];
     let tree: El,
       dead = false;
@@ -163,12 +172,14 @@ export function loadReference(rng: Rng, deviations: Deviation[] = NONE) {
 }
 
 /** Small seeded generator (mulberry32). */
-export const seeded = (a: number): Rng => () => {
-  a = (a + 0x6d2b79f5) | 0;
-  let t = Math.imul(a ^ (a >>> 15), 1 | a);
-  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-};
+export const seeded =
+  (a: number): Rng =>
+  () => {
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
 
 /** An in-memory localStorage for tests that run outside a browser. Keys are enumerable, as in a browser. */
 export const memoryStorage = (): Storage => {

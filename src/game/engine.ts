@@ -66,7 +66,10 @@ export const newGame = (init: Player[], now: number): GameState => ({
 });
 
 /** A game saved in the middle of a move goes back to rolling. */
-export const resumeGame = (g: GameState): GameState => ({ ...g, phase: g.phase === "busy" ? "roll" : g.phase });
+export const resumeGame = (g: GameState): GameState => ({
+  ...g,
+  phase: g.phase === "busy" ? "roll" : g.phase,
+});
 
 // ----- rolling and moving -----
 

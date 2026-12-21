@@ -89,7 +89,9 @@ async function playBoth(seed: number, { n, cfg, ai, diff, showRent }: Opts) {
   vi.stubGlobal("localStorage", ourStore);
   vi.setSystemTime(ends[0].ts);
   const mine = finishGame(g, cfg, init, PROG0);
-  expect(ends).toEqual([mine]);
+  // ours adds `counted` and `tie`; everything the original reports must be the same
+  expect(ends).toHaveLength(1);
+  expect(mine).toMatchObject(ends[0]);
   for (const k of ["rz_prog", "rz_games"]) expect(ourStore.getItem(k)).toEqual(theirStore.getItem(k));
   return g;
 }

@@ -13,7 +13,14 @@ export type Card = { t: string; a: number; f: string };
 /** Quiz question: text, options, index of the right option, explanation. */
 export type Quiz = { q: string; o: string[]; a: number; x: string };
 
-export type CharDossier = { cls: string; bio: string; rizal: string; ctx: string; fact: string; note: string };
+export type CharDossier = {
+  cls: string;
+  bio: string;
+  rizal: string;
+  ctx: string;
+  fact: string;
+  note: string;
+};
 
 /** [name, kind, note], where kind is 0 real place, 1 fictional place, 2 real place with a fictional scene. */
 export type ArchPlace = [string, 0 | 1 | 2, string];

@@ -5,7 +5,17 @@ import reactHooks from "eslint-plugin-react-hooks";
 // Lints the TypeScript app and its tests. The legacy Phaser game (src/*.js, tools/) is left alone:
 // it had no linter, and its files are kept exactly as their authors wrote them.
 export default tseslint.config(
-  { ignores: ["dist/", "node_modules/", "reference/", "src/*.js", "tools/", "test-results/", "playwright-report/"] },
+  {
+    ignores: [
+      "dist/",
+      "node_modules/",
+      "reference/",
+      "src/*.js",
+      "tools/",
+      "test-results/",
+      "playwright-report/",
+    ],
+  },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {

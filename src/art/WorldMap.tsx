@@ -2,7 +2,7 @@ import { G } from "./glyphs";
 
 export function WorldMap() {
   return (
-    <svg className="map" viewBox="0 0 100 100" preserveAspectRatio="none">
+    <svg aria-hidden="true" className="map" viewBox="0 0 100 100" preserveAspectRatio="none">
       <defs>
         <pattern id="wv" width="6" height="3" patternUnits="userSpaceOnUse">
           <path

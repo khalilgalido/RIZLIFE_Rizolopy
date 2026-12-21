@@ -4,7 +4,7 @@ import { G, ROS } from "./glyphs";
 export function Badge({ a, on, when }: { a: Achievement; on: boolean; when?: number }) {
   return (
     <div className={"badge2" + (on ? "" : " lock")}>
-      <svg viewBox="0 0 64 64">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
         <polygon points={ROS} fill="#B08A45" stroke="#463329" strokeWidth=".8" />
         <circle cx="32" cy="32" r="21" fill="#702F36" stroke="#F3E9D2" strokeWidth="1.2" />
         <g

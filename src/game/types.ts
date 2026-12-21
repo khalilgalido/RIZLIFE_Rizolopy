@@ -75,6 +75,10 @@ export type GameResult = {
   cfg: GameConfig;
   init: Player[];
   turns: number;
+  /** False when the game was too short to count for records. Missing in results from the HTML version. */
+  counted?: boolean;
+  /** Two or more players share the highest net worth. */
+  tie?: boolean;
   unlocked: string[];
   ts: number;
 };
@@ -85,6 +89,7 @@ export type GameRecord = {
   mode: Mode;
   n: number;
   won: boolean;
+  tie?: boolean;
   winner: string;
   worth: number;
   earned: number;

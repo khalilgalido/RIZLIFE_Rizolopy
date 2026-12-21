@@ -1,10 +1,12 @@
+import { cssVars } from "../components/cssVars";
 import type { Ch } from "../data/types";
 import { Portrait } from "./portraits";
 
+/** Round portrait. `s` sets its size; without it the stylesheet decides (e.g. .med.big, board tokens). */
 export function Medal({
   c,
-  s = "2.4em",
-  ring,
+  s,
+  ring = "#463329",
   cls = "",
   h,
 }: {
@@ -17,7 +19,7 @@ export function Medal({
   return (
     <span
       className={"med " + cls}
-      style={{ ["--s" as any]: s, ["--ring" as any]: ring || "#463329", ...(h ? { height: h } : {}) }}
+      style={{ ...cssVars({ "--ring": ring, ...(s ? { "--s": s } : {}) }), ...(h ? { height: h } : {}) }}
     >
       <Portrait id={c.id} />
     </span>

@@ -13,7 +13,10 @@ import { clearAll, LS } from "./storage";
 const T0 = 1_700_000_000_000,
   DAY = 864e5;
 const cfg: GameConfig = { mode: "local", cash: 1500, rounds: 20, diff: "normal" };
-const init = mkPlayers(CH.slice(0, 3).map((c) => ({ cid: c.id })), cfg);
+const init = mkPlayers(
+  CH.slice(0, 3).map((c) => ({ cid: c.id })),
+  cfg,
+);
 const game = (change: Partial<GameState> = {}, cash = [1500, 1400, 1300]): GameState => {
   const g = E.newGame(init, T0);
   return { ...g, turns: 9, ...change, ps: g.ps.map((p, i) => ({ ...p, cash: cash[i] })) };
@@ -33,9 +36,15 @@ describe("finishGame", () => {
     LS.set("rz_save", { any: 1 });
     const own = { [tileIx("Bagumbayan")]: 2 };
     const r = finishGame(game({ own }), cfg, init, PROG0);
-    expect(r.pl.map((p) => [p.id, p.worth])).toEqual([[2, 1660], [0, 1500], [1, 1400]]);
+    expect(r.pl.map((p) => [p.id, p.worth])).toEqual([
+      [2, 1660],
+      [0, 1500],
+      [1, 1400],
+    ]);
     expect(r.w.id).toBe(2);
-    expect(LS.get<GameRecord[]>("rz_games", [])).toMatchObject([{ won: false, winner: "Paciano", worth: 1500, n: 3 }]);
+    expect(LS.get<GameRecord[]>("rz_games", [])).toMatchObject([
+      { won: false, winner: "Paciano", worth: 1500, n: 3 },
+    ]);
     expect(LS.get("rz_prog", PROG0)).toMatchObject({ games: 1, wins: 0 });
     expect(LS.get("rz_last", null)).toEqual(r);
     expect(LS.get("rz_save", null)).toBeNull();
@@ -43,7 +52,10 @@ describe("finishGame", () => {
   it("counts a win for the first player, and only positive earnings", () => {
     finishGame(game({}, [1700, 1400, 1300]), cfg, init, PROG0);
     finishGame(game({}, [1200, 1400, 1300]), cfg, init, LS.get("rz_prog", PROG0));
-    expect(LS.get<GameRecord[]>("rz_games", []).map((g) => [g.won, g.earned])).toEqual([[false, 0], [true, 200]]);
+    expect(LS.get<GameRecord[]>("rz_games", []).map((g) => [g.won, g.earned])).toEqual([
+      [false, 0],
+      [true, 200],
+    ]);
     expect(LS.get("rz_prog", PROG0)).toMatchObject({ games: 2, wins: 1 });
   });
   it("ranks a bankrupt player as worth 0", () => {
@@ -131,5 +143,34 @@ describe("persistence", () => {
     LS.del("a");
     clearAll();
     expect(LS.get("a", 7)).toBe(7);
+  });
+});
+
+describe("which games count", () => {
+  const stored = () => ["rz_prog", "rz_ach", "rz_games"].map((k) => LS.get<unknown>(k, null));
+  it("a game that ends before everyone had a turn changes no records", () => {
+    const r = finishGame(game({ turns: 2 }, [1700, 1400, 1300]), cfg, init, PROG0);
+    expect(r).toMatchObject({ counted: false, unlocked: [] });
+    expect(stored()).toEqual([null, null, null]);
+    expect(LS.get("rz_last", null)).toEqual(r);
+  });
+  it("a game counts from the turn everyone has played", () => {
+    expect(finishGame(game({ turns: 3 }), cfg, init, PROG0).counted).toBe(true);
+    expect(LS.get("rz_prog", PROG0).games).toBe(1);
+  });
+  it("a shared highest net worth is a tie, not a win", () => {
+    const r = finishGame(game({}, [1700, 1700, 1300]), cfg, init, PROG0);
+    expect(r.tie).toBe(true);
+    expect(LS.get("rz_prog", PROG0)).toMatchObject({ games: 1, wins: 0 });
+    expect(LS.get("rz_ach", {})).not.toHaveProperty("champ");
+    expect(LS.get<GameRecord[]>("rz_games", [])[0]).toMatchObject({
+      won: false,
+      tie: true,
+      winner: "José Rizal & Josephine Bracken",
+    });
+  });
+  it("a tie lower down does not matter", () => {
+    expect(finishGame(game({}, [1700, 1300, 1300]), cfg, init, PROG0).tie).toBe(false);
+    expect(LS.get("rz_prog", PROG0).wins).toBe(1);
   });
 });

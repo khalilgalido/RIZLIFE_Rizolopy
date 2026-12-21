@@ -2,7 +2,7 @@ import { PIPS } from "./glyphs";
 
 export function Die({ v, r }: { v: number; r?: boolean }) {
   return (
-    <svg className={"die" + (r ? " roll" : "")} viewBox="0 0 10 10">
+    <svg className={"die" + (r ? " roll" : "")} viewBox="0 0 10 10" aria-hidden="true">
       <rect
         x=".4"
         y=".4"

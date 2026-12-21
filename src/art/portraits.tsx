@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { CH } from "../data/characters";
 
 const K = "#1d1a17";
 
@@ -153,7 +154,14 @@ export const PD: Record<string, { bg: string; sk: string; rx?: number; b: ReactN
 export function Portrait({ id }: { id: string }) {
   const d = PD[id];
   return (
-    <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" width="100%" height="100%">
+    <svg
+      viewBox="0 0 100 100"
+      preserveAspectRatio="xMidYMid slice"
+      width="100%"
+      height="100%"
+      role="img"
+      aria-label={"Portrait of " + CH.find((c) => c.id === id)?.n}
+    >
       <rect width="100" height="100" fill={d.bg} />
       <circle cx="50" cy="45" r="46" fill="#F3E9D2" opacity=".12" />
       {d.b}

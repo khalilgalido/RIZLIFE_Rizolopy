@@ -1,0 +1,415 @@
+/* Additions to the original stylesheet (app.css): focus rings, the game screen's layouts and notices. */
+
+/* ----- keyboard focus ----- */
+:focus-visible,
+button:focus-visible,
+.nav button:focus-visible,
+.board .cell:focus-visible {
+  outline: 3px solid var(--bur);
+  outline-offset: 2px;
+}
+.nav button:focus-visible,
+.cover button:focus-visible,
+.award button:focus-visible,
+.mod.bare button:focus-visible {
+  outline: 3px solid var(--glt);
+}
+.board .cell:focus-visible {
+  outline-offset: -3px;
+  z-index: 4;
+}
+.mod:focus,
+.mod:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: -8px;
+}
+.mod.bare:focus,
+.mod.bare:focus-visible {
+  outline: 0;
+}
+.foot a {
+  color: var(--bur);
+}
+.row.mid {
+  justify-content: center;
+}
+
+/* ----- board: owners, the player to move, dice total ----- */
+.cell.still {
+  cursor: default;
+}
+.cell.owned {
+  box-shadow: inset 0 0 0 2px var(--f);
+}
+.flag {
+  width: 1.1em;
+  height: 2.6em;
+}
+.tk .now {
+  z-index: 2;
+  animation: glow 0.9s ease-in-out infinite alternate;
+}
+@keyframes glow {
+  from {
+    box-shadow:
+      0 0 0 2px var(--ring),
+      0 0 3px 2px var(--glt);
+  }
+  to {
+    transform: translateY(-2px);
+    box-shadow:
+      0 0 0 2px var(--ring),
+      0 0 9px 5px #ffd76a;
+  }
+}
+/* with animations off the glow stays, without pulsing */
+body.noanim .tk .now,
+body.reduce .tk .now {
+  box-shadow:
+    0 0 0 2px var(--ring),
+    0 0 7px 4px #ffd76a;
+}
+.dice {
+  position: relative;
+}
+.dsum {
+  position: absolute;
+  right: -1.1em;
+  top: -0.9em;
+  min-width: 1.9em;
+  height: 1.9em;
+  padding: 0 0.3em;
+  border-radius: 1em;
+  background: var(--bur);
+  color: var(--parch);
+  border: 2px solid var(--gold);
+  font-family: var(--disp);
+  font-size: 1.7em;
+  line-height: 1.6em;
+  text-align: center;
+}
+
+/* ----- game screen ----- */
+.game,
+.game .board {
+  --b: min(84vh, 780px, 100vw - 390px);
+}
+.who {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: 4px;
+}
+.who h3 {
+  margin: 0;
+}
+.who .at {
+  margin-left: auto;
+  font-style: italic;
+  text-align: right;
+}
+.hint {
+  margin: 8px 0 0;
+  font-style: italic;
+  min-height: 1.35em;
+}
+.pl.out .bal,
+.pl.out .chips {
+  text-decoration: none;
+}
+.chips {
+  flex-basis: 100%;
+}
+button.chip {
+  all: unset;
+  box-sizing: border-box;
+  position: relative;
+  display: inline-block;
+  width: 21px;
+  height: 25px;
+  cursor: pointer;
+}
+button.chip:before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  background: currentColor;
+  box-shadow: inset 0 0 0 1px var(--ink);
+  clip-path: polygon(0 0, 100% 0, 100% 80%, 50% 100%, 0 80%);
+}
+.journal .new {
+  font-weight: 700;
+  background: rgba(216, 182, 106, 0.35);
+}
+.j-rent {
+  color: #8a3a12;
+}
+.j-buy {
+  color: var(--grn);
+}
+.j-card {
+  color: #6b4a00;
+}
+.j-quiz {
+  color: #1f3a7a;
+}
+.j-bankrupt {
+  color: #a01420;
+  font-weight: 700;
+}
+
+/* ----- notices ----- */
+.after {
+  margin: 10px 0 0;
+  font-size: 1.1rem;
+}
+.after small {
+  display: block;
+  font-style: italic;
+}
+.rentm {
+  text-align: center;
+}
+.bigamt {
+  font-family: var(--disp);
+  font-weight: 800;
+  font-size: 3.2rem;
+  line-height: 1.1;
+  color: var(--bur);
+}
+.amt {
+  font-family: var(--disp);
+  font-weight: 800;
+  font-size: 1.7rem;
+  line-height: 1;
+  padding: 4px 14px;
+  border: 3px double currentColor;
+  transform: rotate(-6deg);
+  animation: stamp 0.35s 0.75s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+@keyframes stamp {
+  from {
+    opacity: 0;
+    transform: rotate(-6deg) scale(2.2);
+  }
+}
+.cn2 .amt {
+  color: var(--grn);
+}
+.cardf:not(.sm) {
+  overflow: hidden;
+}
+.cardf:not(.sm):after {
+  content: "";
+  position: absolute;
+  inset: -20% -60%;
+  background: linear-gradient(105deg, transparent 42%, rgba(255, 246, 214, 0.55) 50%, transparent 58%);
+  transform: translateX(-70%);
+  animation: shine 1.1s 0.55s ease-out both;
+  pointer-events: none;
+}
+@keyframes shine {
+  to {
+    transform: translateX(70%);
+  }
+}
+.verdict {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0 2px;
+  padding: 6px 12px;
+  color: var(--parch);
+  font-family: var(--disp);
+  font-size: 1.15rem;
+  border: 2px solid var(--gold);
+}
+.verdict .ico {
+  width: 28px;
+  height: 28px;
+  color: var(--glt);
+}
+.verdict.good {
+  background: var(--grn);
+  animation: rise 0.35s both;
+}
+.verdict.wrong {
+  background: var(--bur);
+  animation: shake 0.45s both;
+}
+@keyframes shake {
+  20%,
+  60% {
+    transform: translateX(-7px);
+  }
+  40%,
+  80% {
+    transform: translateX(7px);
+  }
+}
+.exam .opt:disabled {
+  opacity: 0.75;
+}
+.exam .opt.ok:disabled,
+.exam .opt.bad:disabled {
+  opacity: 1;
+}
+.tallybox {
+  max-width: 420px;
+  padding: 30px 26px;
+  text-align: center;
+  color: var(--parch);
+  background: var(--tex), var(--bur);
+  border: 2px solid var(--gold);
+  box-shadow:
+    0 0 0 3px var(--bur),
+    0 0 0 5px var(--gold);
+  animation: rise 0.35s both;
+}
+.tallybox .lab,
+.tallybox .rule {
+  color: var(--glt);
+}
+.resnote {
+  max-width: 620px;
+  margin: 12px auto 0;
+  color: var(--glt);
+  font-style: italic;
+}
+
+/* ----- tablets: board on top, panels in two columns below ----- */
+@media (max-width: 1100px) {
+  .game {
+    flex-direction: column;
+    align-items: center;
+  }
+  .game,
+  .game .board {
+    --b: min(94vw, 84vh, 780px);
+  }
+  .side {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    width: 100%;
+    max-width: 780px;
+    flex: none;
+  }
+  .acts {
+    align-self: start;
+    margin-top: 0;
+  }
+}
+
+/* ----- phones: the controls stay in view above the board ----- */
+@media (max-width: 700px) {
+  .wrap {
+    padding: 10px;
+  }
+  .side {
+    display: contents;
+  }
+  .game {
+    align-items: stretch;
+    gap: 12px;
+  }
+  .game,
+  .game .board {
+    --b: min(100vw - 20px, 780px);
+  }
+  .game .board {
+    align-self: center;
+    padding: 5px;
+    outline-offset: -6px;
+  }
+  .ctl {
+    order: -1;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    padding: 8px 12px;
+    box-shadow: 0 6px 12px -8px #000a;
+  }
+  .ctl > .lab {
+    display: none;
+  }
+  .ctl .med {
+    --s: 2.4em !important;
+  }
+  .ctl .hint {
+    margin-top: 4px;
+    font-size: 0.95rem;
+  }
+  .ctl .row {
+    flex-wrap: nowrap;
+    gap: 6px;
+    margin-top: 6px;
+  }
+  .ctl .row button {
+    flex: 1 1 auto;
+    padding: 0.4em 0.5em;
+    font-size: 0.88rem;
+    white-space: nowrap;
+  }
+  /* names do not fit at this size: tap a space for its deed */
+  .game .nm {
+    display: none;
+  }
+  .game .ico {
+    width: 3.7em;
+    height: 3.7em;
+  }
+  .game .corner .ico {
+    width: 4.6em;
+    height: 4.6em;
+  }
+  .grid8,
+  .gallery {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .pcard {
+    padding: 14px 8px 10px;
+  }
+  .gallery .frame {
+    padding: 6px 0;
+  }
+  /* touch targets */
+  button,
+  select,
+  input,
+  .nav button.nl,
+  .nav button.brand,
+  summary {
+    min-height: 44px;
+  }
+  .nav button.nl,
+  .nav button.brand,
+  summary {
+    display: flex;
+    align-items: center;
+  }
+  button.sw {
+    width: 64px;
+    height: 44px;
+    border-radius: 22px;
+  }
+  button.sw:after {
+    top: 12px;
+    left: 8px;
+  }
+  button.chip {
+    width: 44px;
+    height: 44px;
+  }
+  button.chip:before {
+    inset: 8px 11px;
+  }
+  button.tp {
+    min-height: 60px;
+  }
+  .foot a {
+    display: inline-block;
+    padding: 11px 0;
+  }
+}

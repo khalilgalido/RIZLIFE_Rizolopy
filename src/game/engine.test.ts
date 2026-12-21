@@ -9,13 +9,18 @@ import type { Difficulty, GameState, Player } from "./types";
 
 const at = tileIx;
 /** Random numbers in order; running out is a test bug. */
-const queue = (...v: number[]) => () => {
-  if (!v.length) throw new Error("rng used more often than expected");
-  return v.shift()!;
-};
+const queue =
+  (...v: number[]) =>
+  () => {
+    if (!v.length) throw new Error("rng used more often than expected");
+    return v.shift()!;
+  };
 const never = queue();
 const players = (n: number, cash = 1500, ai = false, diff: Difficulty = "normal"): Player[] =>
-  mkPlayers(CH.slice(0, n).map((c, i) => ({ cid: c.id, name: "P" + i, ai, diff })), { cash });
+  mkPlayers(
+    CH.slice(0, n).map((c, i) => ({ cid: c.id, name: "P" + i, ai, diff })),
+    { cash },
+  );
 /** A game with the first player standing on `i`. */
 const standing = (i: number, change: Partial<GameState> = {}, ps = players(3)): GameState => {
   const g = E.newGame(ps, 0);
@@ -29,7 +34,16 @@ const land = (g: GameState, rng = never, showRent = true) => E.land(g, { showRen
 
 describe("rent", () => {
   it("is a tenth of the price to the nearest 5", () => {
-    const want = { Calamba: 5, "Biñan": 5, UST: 10, Intramuros: 10, Madrid: 15, Heidelberg: 20, Berlin: 20, Bagumbayan: 35 };
+    const want = {
+      Calamba: 5,
+      Biñan: 5,
+      UST: 10,
+      Intramuros: 10,
+      Madrid: 15,
+      Heidelberg: 20,
+      Berlin: 20,
+      Bagumbayan: 35,
+    };
     for (const [n, r] of Object.entries(want)) expect(rentOf(at(n)), n).toBe(r);
   });
   it("doubles only when the owner holds the whole colour group", () => {
