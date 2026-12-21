@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { CH } from "../data/characters";
 import { finishGame } from "../state/records";
 import { PROG0, SET0 } from "../state/settings";
-import { DEVIATIONS } from "../test/deviations";
+import { ALL } from "../test/deviations";
 import { loadReference, memoryStorage, seeded } from "../test/reference";
 import * as E from "./engine";
 import { mkPlayers } from "./rules";
@@ -26,7 +26,7 @@ async function playBoth(seed: number, { n, cfg, ai, diff, showRent }: Opts) {
   );
   vi.stubGlobal("localStorage", theirStore);
   const ends: GameResult[] = [];
-  const them = loadReference(seeded(seed), DEVIATIONS).play({
+  const them = loadReference(seeded(seed), ALL).play({
     init,
     cfg,
     set: { ...SET0, nRent: showRent },

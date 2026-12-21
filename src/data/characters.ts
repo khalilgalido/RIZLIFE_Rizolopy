@@ -15,7 +15,7 @@ export const CH: Ch[] = [
     e: "🌹",
     c: "#1f4d36",
     real: true,
-    d: "Irish-born companion of Rizal during his exile in Dapitan.",
+    d: "Companion of Rizal in Dapitan, born in Hong Kong to an Irish family.",
   },
   {
     id: "paciano",
@@ -31,7 +31,7 @@ export const CH: Ch[] = [
     e: "🎻",
     c: "#e58fb4",
     real: true,
-    d: "Rizal’s childhood sweetheart from Camiling, Tarlac.",
+    d: "Rizal’s longtime sweetheart, from Camiling, Tarlac.",
   },
   {
     id: "ibarra",
@@ -87,16 +87,16 @@ export const CHD: Record<string, CharDossier> = {
   },
   paciano: {
     cls: "Historical figure · Rizal’s elder brother",
-    bio: "Paciano Rizal Mercado (1851–1930) was about ten years older than José. He studied in Manila under Fr. José Burgos, helped manage the family’s lands, and later served in the revolutionary army in Laguna.",
+    bio: "Paciano Rizal Mercado (1851–1930) was about ten years older than José. As a student in Manila he lived with Fr. José Burgos. He helped manage the family’s lands, and later served in the revolutionary army in Laguna.",
     rizal:
-      "He encouraged Rizal’s studies and supported his journey to Spain. Rizal’s letters to him are a key source about Rizal’s life abroad.",
+      "He encouraged Rizal’s studies and supported his journey to Spain. Rizal’s letters to him tell us about his life abroad.",
     ctx: "The 1872 execution of Fr. Burgos and two other priests (GomBurZa) shaped both brothers’ outlook.",
-    fact: "Paciano had studied under Fr. José Burgos, whom Rizal later honored in his dedication of El Filibusterismo.",
+    fact: "As a student Paciano lived in the house of Fr. José Burgos, whom Rizal later honored in his dedication of El Filibusterismo.",
     note: "Documented: his role as brother and supporter. Few portraits exist, so this illustration is imagined from period dress.",
   },
   leonor: {
     cls: "Historical figure · Rizal’s sweetheart",
-    bio: "Leonor Rivera (1867–1893) came from Camiling, Tarlac. She and Rizal were sweethearts for years and kept in touch by letter while he studied in Europe. In 1891 she married Henry Kipping, an English engineer, and she died in 1893.",
+    bio: "Leonor Rivera (1867–1893) came from Camiling, Tarlac. She and Rizal were sweethearts for years and kept in touch by letter while he studied in Europe. She married Henry Kipping, an English engineer, in 1890 or 1891 (sources differ), and died in 1893.",
     rizal:
       "Rizal wrote to her from Europe; accounts say her mother intercepted letters and discouraged the match.",
     ctx: "Many readers believe she inspired Maria Clara in the Noli. That is a popular belief, not a proven fact.",
@@ -117,7 +117,7 @@ export const CHD: Record<string, CharDossier> = {
     bio: "María Clara is Ibarra’s beloved. Raised as the daughter of Capitán Tiago, she is in fact the secret daughter of Padre Dámaso. After Ibarra is condemned, she enters a convent.",
     rizal: "A creation of Rizal. The popular belief that Leonor Rivera inspired her is not proven.",
     ctx: "The name later became shorthand for a demure ideal of Filipina womanhood, and for a formal style of dress.",
-    fact: "The term ‘María Clara gown’ came into use well after the novel; the dress style itself was worn earlier.",
+    fact: "The term ‘María Clara gown’ came into use after the novel; the dress style itself was worn earlier.",
     note: "Fictional. The portrait is imagined from the novel and 19th-century fashion.",
   },
   elias: {
@@ -133,7 +133,7 @@ export const CHD: Record<string, CharDossier> = {
     bio: "Padre Dámaso Verdolagas is a Franciscan friar and former parish priest of San Diego. He is Ibarra’s enemy, treats townspeople arrogantly, and is later revealed to be María Clara’s biological father.",
     rizal:
       "Rizal created him to illustrate the friars’ abuses of power as he saw them; the novel angered the religious orders and colonial authorities.",
-    ctx: "The Noli was banned by colonial authorities, and its portrayal of friars drew strong reactions.",
+    ctx: "A colonial censorship commission recommended banning the Noli in 1887, and its portrayal of friars drew strong reactions.",
     fact: "In the Noli, Dámaso is succeeded as parish priest of San Diego by Padre Salví.",
     note: "Fictional. Dámaso is not a portrait of one real friar; he represents Rizal’s criticism of friar abuses.",
   },

@@ -48,7 +48,7 @@ export const SQ: Sq[] = [
   C("Quiz Corner", "❓", "Answer a Rizal question for bonus Piso!"),
   N,
   P("Noli: San Diego", "gr", "⛲", "The fictional town where Noli Me Tangere takes place."),
-  P("Fili: Binondo", "gr", "💎", "Simoun’s jewelry shop was set in Binondo, Manila."),
+  P("Fili: Binondo", "gr", "💎", "In the novel the jeweler Simoun has a house on the Escolta, in Binondo."),
   F,
   P("Ibarra’s School", "gr", "🏫", "Ibarra’s dream school for San Diego’s children."),
   P("Fort Santiago", "db", "🏯", "Rizal’s final prison, where he wrote Mi Último Adiós."),

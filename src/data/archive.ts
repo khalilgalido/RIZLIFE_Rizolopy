@@ -5,15 +5,15 @@ export const ARCH: ArchChapter[] = [
     id: "early",
     t: "Early Life",
     g: "br",
-    ov: "José Protasio Rizal Mercado y Alonso Realonda was born on 19 June 1861 in Calamba, Laguna, the seventh of eleven children. His mother, Teodora Alonso, taught him his first lessons, and in 1870 he was sent to school in Biñan.",
+    ov: "José Protasio Rizal Mercado y Alonso Realonda was born on 19 June 1861 in Calamba, Laguna, the seventh of eleven children. His mother, Teodora Alonso, taught him his first lessons, and at about the age of nine he was sent to school in Biñan.",
     ev: [
       ["1861", "Born in Calamba, Laguna."],
-      ["1870", "Begins schooling in Biñan under Justiniano Aquino Cruz."],
+      ["c. 1870", "Goes to school in Biñan under Justiniano Aquino Cruz."],
       ["1872", "The priests Gómez, Burgos and Zamora (GomBurZa) are executed in Manila."],
     ],
     pl: [
       ["Calamba", 0, "His birthplace and family home, a town on the shore of Laguna de Bay."],
-      ["Biñan", 0, "Rizal studied here from 1870 under the teacher Justiniano Aquino Cruz."],
+      ["Biñan", 0, "As a boy Rizal studied here under the teacher Justiniano Aquino Cruz."],
     ],
     ft: [
       "Rizal’s mother was well educated for her time and was his first teacher.",
@@ -83,7 +83,7 @@ export const ARCH: ArchChapter[] = [
       [
         "Berlin",
         0,
-        "Where he finished the Noli with a loan from his friend Máximo Viola and had it printed.",
+        "Where he finished the Noli and, with a loan from his friend Máximo Viola, had it printed.",
       ],
       [
         "Leitmeritz",
@@ -137,7 +137,7 @@ export const ARCH: ArchChapter[] = [
       ["Dapitan School", 0, "Rizal taught local boys languages, sciences and practical skills."],
     ],
     ft: [
-      "A species of flying lizard, Draco rizali, was named for him.",
+      "A flying lizard was named Draco rizali for him in 1900; today it is classed as Draco guentheri.",
       "He helped build a water system for Dapitan.",
     ],
   },
@@ -160,7 +160,7 @@ export const ARCH: ArchChapter[] = [
       [
         "Fili: Binondo",
         2,
-        "Binondo is a real district of Manila. Simoun’s jewelry shop, which the game uses, is fiction set there.",
+        "Binondo is a real district of Manila. In the novel the jeweler Simoun, a fictional character, has a house on its main street, the Escolta.",
       ],
       [
         "Ibarra’s School",
@@ -181,7 +181,7 @@ export const ARCH: ArchChapter[] = [
     ev: [
       [
         "1896",
-        "The Revolution begins in late August; Rizal is arrested in October and returned to Manila in November.",
+        "The Revolution begins in late August; Rizal is arrested on the way to Spain and returned to Manila in November.",
       ],
       ["26 Dec 1896", "A court-martial finds him guilty of rebellion and sentences him to death."],
       ["30 Dec 1896", "Executed by firing squad at Bagumbayan."],

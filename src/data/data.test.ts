@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { G, GL } from "../art/glyphs";
 import { pos, rentOf } from "../game/rules";
 import { SET0 } from "../state/settings";
+import { CONTENT } from "../test/deviations";
 import { loadReference } from "../test/reference";
 import { ACH } from "./achievements";
 import { ARCH, TL } from "./archive";
@@ -11,9 +12,9 @@ import { CH, CHD } from "./characters";
 import { LB } from "./leaderboard";
 import { QZ } from "./quiz";
 
-const ref = loadReference(Math.random);
+const ref = loadReference(Math.random, CONTENT);
 
-describe("data ported from the HTML version", () => {
+describe("data ported from the HTML version (with the edits listed in test/deviations.ts)", () => {
   const ours = { CH, GR, SQ, NOLI, FILI, QZ, CHD, ARCH, TL, LB, G, GL, SET0 };
   for (const [name, value] of Object.entries(ours))
     it(`${name} matches the original`, () => expect(value).toEqual(ref[name as keyof typeof ours]));
@@ -52,5 +53,9 @@ describe("board", () => {
   });
   it("gives every quiz question a valid answer", () => {
     for (const q of QZ) expect(q.o[q.a], q.q).toBeTruthy();
+  });
+  it("has eleven different questions, each with four different options", () => {
+    expect(new Set(QZ.map((q) => q.q)).size).toBe(11);
+    for (const q of QZ) expect(new Set(q.o).size, q.q).toBe(4);
   });
 });

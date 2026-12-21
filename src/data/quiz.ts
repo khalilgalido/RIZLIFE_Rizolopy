@@ -31,4 +31,40 @@ export const QZ: Quiz[] = [
     a: 0,
     x: "It was printed in Ghent, Belgium, in 1891.",
   },
+  {
+    q: "In which town was Rizal born?",
+    o: ["Biñan", "Camiling", "Calamba", "Dapitan"],
+    a: 2,
+    x: "He was born in Calamba, Laguna, on 19 June 1861.",
+  },
+  {
+    q: "Who lent Rizal the money to print Noli Me Tangere?",
+    o: ["Máximo Viola", "Ferdinand Blumentritt", "José Burgos", "Otto Becker"],
+    a: 0,
+    x: "His friend Máximo Viola paid for the printing in Berlin in 1887.",
+  },
+  {
+    q: "To whom did Rizal dedicate El Filibusterismo?",
+    o: ["His mother", "Leonor Rivera", "The students of Madrid", "The priests Gómez, Burgos and Zamora"],
+    a: 3,
+    x: "The three priests, known as GomBurZa, were executed in Manila in 1872.",
+  },
+  {
+    q: "Whose history of the Philippines did Rizal annotate and publish in 1890?",
+    o: ["Louis de Wecker", "Antonio de Morga", "George Taufer", "Paciano Rizal"],
+    a: 1,
+    x: "Morga’s Sucesos de las Islas Filipinas first appeared in 1609. Rizal copied it at the British Museum.",
+  },
+  {
+    q: "Which society did Rizal found in Manila in July 1892?",
+    o: ["The Katipunan", "La Solidaridad", "La Liga Filipina", "The Ateneo"],
+    a: 2,
+    x: "He founded La Liga Filipina in Tondo on 3 July 1892. Within days he was arrested and sent to Dapitan.",
+  },
+  {
+    q: "What did Rizal build in the plaza of Dapitan?",
+    o: ["A relief map of Mindanao", "A lighthouse", "A theater", "A printing press"],
+    a: 0,
+    x: "He made the large relief map with his former teacher, Fr. Francisco de Paula Sánchez. It is still there.",
+  },
 ];
