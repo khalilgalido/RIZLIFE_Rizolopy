@@ -1,0 +1,573 @@
+/* Additions to the original stylesheet (app.css): focus rings, the game screen's layouts and notices. */
+
+/* ----- keyboard focus ----- */
+:focus-visible,
+button:focus-visible,
+.nav button:focus-visible,
+.board .cell:focus-visible {
+  outline: 3px solid var(--bur);
+  outline-offset: 2px;
+}
+.nav button:focus-visible,
+.cover button:focus-visible,
+.award button:focus-visible,
+.mod.bare button:focus-visible {
+  outline: 3px solid var(--glt);
+}
+.board .cell:focus-visible {
+  outline-offset: -3px;
+  z-index: 4;
+}
+.mod:focus,
+.mod:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: -8px;
+}
+.mod.bare:focus,
+.mod.bare:focus-visible {
+  outline: 0;
+}
+.foot a {
+  color: var(--bur);
+}
+.row.mid {
+  justify-content: center;
+}
+
+/* ----- board: owners, the player to move, dice total ----- */
+.cell.still {
+  cursor: default;
+}
+.cell.owned {
+  box-shadow: inset 0 0 0 2px var(--f);
+}
+.flag {
+  width: 1.1em;
+  height: 2.6em;
+}
+.tk .now {
+  z-index: 2;
+  box-shadow:
+    0 0 0 2px var(--ring),
+    0 0 8px 5px #ffd76a;
+  animation: bob 0.9s ease-in-out infinite alternate;
+}
+@keyframes bob {
+  to {
+    transform: translateY(-3px) scale(1.06);
+  }
+}
+.dice {
+  position: relative;
+}
+.dsum {
+  position: absolute;
+  right: -1.1em;
+  top: -0.9em;
+  min-width: 1.9em;
+  height: 1.9em;
+  padding: 0 0.3em;
+  border-radius: 1em;
+  background: var(--bur);
+  color: var(--parch);
+  border: 2px solid var(--gold);
+  font-family: var(--disp);
+  font-size: 1.7em;
+  line-height: 1.6em;
+  text-align: center;
+}
+
+/* ----- game screen ----- */
+.game,
+.game .board {
+  --b: min(84vh, 780px, 100vw - 390px);
+}
+.who {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: 4px;
+}
+.who h3 {
+  margin: 0;
+}
+.who .at {
+  margin-left: auto;
+  font-style: italic;
+  text-align: right;
+}
+.hint {
+  margin: 8px 0 0;
+  font-style: italic;
+  min-height: 1.35em;
+}
+.pl.out .bal,
+.pl.out .chips {
+  text-decoration: none;
+}
+.chips {
+  flex-basis: 100%;
+}
+button.chip {
+  all: unset;
+  box-sizing: border-box;
+  position: relative;
+  display: inline-block;
+  width: 21px;
+  height: 25px;
+  cursor: pointer;
+}
+button.chip:before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  background: currentColor;
+  box-shadow: inset 0 0 0 1px var(--ink);
+  clip-path: polygon(0 0, 100% 0, 100% 80%, 50% 100%, 0 80%);
+}
+.journal .new {
+  font-weight: 700;
+  background: rgba(216, 182, 106, 0.35);
+}
+.j-rent {
+  color: #8a3a12;
+}
+.j-buy {
+  color: var(--grn);
+}
+.j-card {
+  color: #6b4a00;
+}
+.j-quiz {
+  color: #1f3a7a;
+}
+.j-bankrupt {
+  color: #a01420;
+  font-weight: 700;
+}
+
+/* ----- notices ----- */
+.after {
+  margin: 10px 0 0;
+  font-size: 1.1rem;
+}
+.after small {
+  display: block;
+  font-style: italic;
+}
+.rentm {
+  text-align: center;
+}
+.bigamt {
+  font-family: var(--disp);
+  font-weight: 800;
+  font-size: 3.2rem;
+  line-height: 1.1;
+  color: var(--bur);
+}
+.amt {
+  font-family: var(--disp);
+  font-weight: 800;
+  font-size: 1.7rem;
+  line-height: 1;
+  padding: 4px 14px;
+  border: 3px double currentColor;
+  transform: rotate(-6deg);
+  animation: stamp 0.35s 0.75s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+@keyframes stamp {
+  from {
+    opacity: 0;
+    transform: rotate(-6deg) scale(2.2);
+  }
+}
+.cn2 .amt {
+  color: var(--grn);
+}
+.cardf:not(.sm) {
+  overflow: hidden;
+}
+.cardf:not(.sm):after {
+  content: "";
+  position: absolute;
+  inset: -20% -60%;
+  background: linear-gradient(105deg, transparent 42%, rgba(255, 246, 214, 0.55) 50%, transparent 58%);
+  transform: translateX(-70%);
+  animation: shine 1.1s 0.55s ease-out both;
+  pointer-events: none;
+}
+@keyframes shine {
+  to {
+    transform: translateX(70%);
+  }
+}
+.verdict {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0 2px;
+  padding: 6px 12px;
+  color: var(--parch);
+  font-family: var(--disp);
+  font-size: 1.15rem;
+  border: 2px solid var(--gold);
+}
+.verdict .ico {
+  width: 28px;
+  height: 28px;
+  color: var(--glt);
+}
+.verdict.good {
+  background: var(--grn);
+  animation: rise 0.35s both;
+}
+.verdict.wrong {
+  background: var(--bur);
+  animation: shake 0.45s both;
+}
+@keyframes shake {
+  20%,
+  60% {
+    transform: translateX(-7px);
+  }
+  40%,
+  80% {
+    transform: translateX(7px);
+  }
+}
+.exam .opt:disabled {
+  opacity: 0.75;
+}
+.exam .opt.ok:disabled,
+.exam .opt.bad:disabled {
+  opacity: 1;
+}
+.tallybox {
+  max-width: 420px;
+  padding: 30px 26px;
+  text-align: center;
+  color: var(--parch);
+  background: var(--tex), var(--bur);
+  border: 2px solid var(--gold);
+  box-shadow:
+    0 0 0 3px var(--bur),
+    0 0 0 5px var(--gold);
+  animation: rise 0.35s both;
+}
+.tallybox .lab,
+.tallybox .rule {
+  color: var(--glt);
+}
+.resnote {
+  max-width: 620px;
+  margin: 12px auto 0;
+  color: var(--glt);
+  font-style: italic;
+}
+
+/* phones only: names do not fit on the board there, so the current space is spelled out below it */
+.strip {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 0.3em 0.9em;
+  text-align: left;
+  font-family: var(--body);
+  letter-spacing: 0;
+  font-size: 1.05rem;
+  color: var(--ink);
+  background: var(--parch);
+  border-color: var(--wal);
+  box-shadow: none;
+}
+.strip b {
+  font-family: var(--disp);
+  color: var(--bur);
+}
+.strip em {
+  margin-left: auto;
+  color: var(--bur);
+}
+
+/* ----- tablets: board on top, panels in two columns below ----- */
+@media (max-width: 1100px) {
+  .game {
+    flex-direction: column;
+    align-items: center;
+  }
+  .game,
+  .game .board {
+    --b: min(94vw, 84vh, 780px);
+  }
+  .side {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto 1fr;
+    align-items: start;
+    width: 100%;
+    max-width: 780px;
+    flex: none;
+  }
+  .ledger {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+  .log {
+    grid-row: 2 / span 2;
+  }
+  .acts {
+    grid-column: 2;
+    grid-row: 3;
+    margin-top: 0;
+  }
+}
+
+/* ----- phones: the controls stay in view above the board ----- */
+@media (max-width: 700px) {
+  .wrap {
+    padding: 10px;
+  }
+  .side {
+    display: contents;
+  }
+  .game {
+    align-items: stretch;
+    gap: 12px;
+  }
+  .game,
+  .game .board {
+    --b: min(100vw - 20px, 780px);
+  }
+  .game .board {
+    align-self: center;
+    padding: 5px;
+    outline-offset: -6px;
+  }
+  .ctl {
+    order: -1;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    padding: 8px 12px;
+    box-shadow: 0 6px 12px -8px #000a;
+  }
+  .ctl > .lab {
+    display: none;
+  }
+  .ctl .med {
+    --s: 2.4em !important;
+  }
+  .ctl .hint {
+    margin-top: 4px;
+    font-size: 0.95rem;
+  }
+  .ctl .row {
+    flex-wrap: nowrap;
+    gap: 6px;
+    margin-top: 6px;
+  }
+  .ctl .row button {
+    flex: 1 1 auto;
+    padding: 0.4em 0.5em;
+    font-size: 0.88rem;
+    white-space: nowrap;
+  }
+  /* names do not fit at this size: tap a space for its deed */
+  .game .nm {
+    display: none;
+  }
+  .game .ico {
+    width: 3.7em;
+    height: 3.7em;
+  }
+  .game .corner .ico {
+    width: 5em;
+    height: 5em;
+  }
+  .game .pr {
+    font-family: var(--body);
+    font-weight: 700;
+    font-size: max(10.5px, 1.75em);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    padding-bottom: 1px;
+  }
+  .game .corner .pr {
+    display: none;
+  }
+  .game .strip {
+    display: flex;
+  }
+  .grid8,
+  .gallery {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .pcard {
+    padding: 14px 8px 10px;
+  }
+  .gallery .frame {
+    padding: 6px 0;
+  }
+  /* touch targets */
+  button,
+  select,
+  input,
+  .nav button.nl,
+  .nav button.brand,
+  summary {
+    min-height: 44px;
+  }
+  .nav button.nl,
+  .nav button.brand {
+    display: flex;
+    align-items: center;
+  }
+  summary {
+    padding: 9px 0;
+  }
+  button.sw {
+    width: 64px;
+    height: 44px;
+    border-radius: 22px;
+  }
+  button.sw:after {
+    top: 12px;
+    left: 8px;
+  }
+  button.chip {
+    width: 44px;
+    height: 44px;
+  }
+  button.chip:before {
+    inset: 8px 11px;
+  }
+  button.tp {
+    min-height: 60px;
+  }
+  .foot a {
+    display: inline-block;
+    padding: 11px 0;
+  }
+}
+
+/* ----- corrections to the original layout ----- */
+/* the title scales with its column, so the cover fits text and board side by side */
+.cover .txt {
+  container-type: inline-size;
+}
+.cover .mark {
+  font-size: clamp(2.2rem, 13cqi, 5.6rem);
+}
+.grid8.four {
+  grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+}
+/* a dialog taller than the window scrolls from its top; plain centring cuts the top off */
+.ov {
+  align-items: normal;
+}
+.ov > * {
+  margin: auto;
+}
+/* room for captions above the inner frame of card and corner spaces */
+.cell.c-n,
+.cell.c-f {
+  padding-bottom: 5px;
+}
+.cell.corner {
+  padding: 3px 3px 4px;
+  justify-content: center;
+}
+.cell.corner .art {
+  flex: 0 1 auto;
+  margin: 0;
+}
+.cell.corner .ico {
+  width: 3.1em;
+  height: 3.1em;
+}
+.cell.corner .nm {
+  font-size: max(6px, 0.76em);
+}
+.board .nm,
+.board .pr {
+  flex: none;
+}
+.board .pr {
+  font-size: max(6px, 0.84em);
+  font-variant-numeric: lining-nums;
+}
+.toast {
+  top: auto;
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  width: max-content;
+}
+.ctl .row button {
+  padding-inline: 0.85em;
+}
+@media (max-width: 700px) {
+  .grid8.four {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+/* online lobby: readable seat captions, and room for the label above the enlarged card */
+.seats {
+  gap: 12px 10px;
+}
+.seat {
+  width: 72px;
+  font-size: 0.85rem;
+  letter-spacing: 0.03em;
+  line-height: 1.25;
+}
+.seat .ph {
+  width: 72px;
+  height: 88px;
+  margin-bottom: 4px;
+}
+.prev > .lab {
+  margin-bottom: 14px;
+}
+.plates {
+  grid-template-columns: repeat(4, 1fr);
+}
+@media (min-width: 1200px) {
+  .plates {
+    grid-template-columns: repeat(8, 1fr);
+  }
+}
+@media (max-width: 700px) {
+  .plates {
+    grid-template-columns: 1fr 1fr;
+  }
+  .prev {
+    margin-inline: auto;
+  }
+}
+@media (min-width: 861px) and (max-width: 1500px) {
+  .nav .links {
+    column-gap: 11px;
+  }
+  .nav button.nl {
+    font-size: 0.82rem;
+    letter-spacing: 0.04em;
+  }
+}
+/* a message at the bottom of the window must not catch taps meant for what is under it */
+.toast {
+  pointer-events: none;
+}
+@media (min-width: 701px) and (max-width: 1000px) {
+  .grid8.four {
+    grid-template-columns: 1fr 1fr;
+  }
+  .teasers {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+/* the widest section number, VIII, must not touch the text beside it */
+.sn {
+  font-size: clamp(1.6rem, 3.4vw, 2.3rem);
+  white-space: nowrap;
+}

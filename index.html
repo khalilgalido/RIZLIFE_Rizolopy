@@ -1,160 +1,28 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Rizolopy</title>
-  <link rel="icon" href="favicon.ico" sizes="48x48">
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="manifest" href="site.webmanifest">
-  <meta name="theme-color" content="#6e1a2c">
-  <meta name="description" content="Rizolopy: a Philippine history board game following José Rizal's life.">
-</head>
-<body>
-
-  <!-- ============ LANDING ============ -->
-  <main id="landing" class="screen active">
-    <section class="hero">
-      <div class="hero-text">
-        <p class="eyebrow">🪶 A Philippine History Board Game</p>
-        <h1 class="logo">RIZOLOPY</h1>
-        <p class="baybayin" title="Rizal, written in baybayin">ᜇᜒᜐᜎ᜔</p>
-        <p class="tagline">Travel Through History. Build Your Legacy.</p>
-        <p class="lead">Follow José Rizal from Calamba to Berlin, Ghent, Dapitan and Bagumbayan. Roll the dice, buy the places that shaped his life and novels, draw NOLI and FILI cards, and answer history questions to become the wealthiest player.</p>
-        <div class="hero-buttons">
-          <button class="btn btn-maroon" data-action="play">▶ Play Now</button>
-          <button class="btn btn-gold" data-action="online">🌐 Play Online</button>
-          <button class="btn btn-green" data-action="howto">How to Play</button>
-          <button class="btn btn-outline" data-action="about">About the Game</button>
-          <button class="btn btn-outline" data-action="tutorial">🎓 Tutorial</button>
-        </div>
-        <button class="btn btn-link hidden" id="resumeBtn" data-action="resume">↻ Resume saved game</button>
-        <button class="completed-badge hidden" id="completedBadge" type="button" aria-label="Completed a game. View certificates"></button>
-      </div>
-      <div class="hero-board">
-        <div class="board" id="previewBoard">
-          <div class="board-center">
-            <div class="center-logo">RIZOLOPY</div>
-            <div class="center-sub">Travel Through History</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="features">
-      <div class="feature"><h3>📚 Learn while you play</h3><p>Every property carries a short historical note, every card a Rizal fact.</p></div>
-      <div class="feature"><h3>🗺️ Eight groups of places</h3><p>From his childhood home to his final days, the board follows his journey.</p></div>
-      <div class="feature"><h3>❓ Rizal Quiz</h3><p>Answer questions about his life, travels, schooling and novels to earn bonus Piso.</p></div>
-    </section>
-
-    <section class="characters-section">
-      <h2>Choose Your Character</h2>
-      <div class="char-grid" id="landingChars"></div>
-    </section>
-
-    <footer class="footer">Rizolopy · a classroom project about the life and works of José Rizal</footer>
-  </main>
-
-  <!-- ============ SETUP ============ -->
-  <main id="setup" class="screen">
-    <div class="setup-card">
-      <button class="btn btn-link back" data-action="home">← Back</button>
-      <h2>New Game</h2>
-      <p class="muted">Everyone plays on this device and passes it around on their turn. To play on separate phones, go back and choose <b>Play Online</b>.</p>
-
-      <div class="setup-row">
-        <label>Players</label>
-        <div class="seg" id="playerCount"></div>
-      </div>
-      <div class="setup-row">
-        <label>Game length</label>
-        <div class="seg" id="roundLimit"></div>
-      </div>
-      <div class="setup-row">
-        <label>Starting money</label>
-        <div class="seg" id="startMoney"></div>
-      </div>
-
-      <div id="playerSlots" class="player-slots"></div>
-
-      <p class="error" id="setupError"></p>
-      <button class="btn btn-maroon big" data-action="start">Start Game</button>
-    </div>
-  </main>
-
-  <!-- ============ ONLINE ============ -->
-  <main id="online" class="screen">
-    <div class="setup-card">
-      <button class="btn btn-link back" data-action="home">← Back</button>
-      <h2>Play Online</h2>
-      <p class="muted">Everyone plays on their own phone. One person hosts and shares a 4-letter room code.</p>
-      <div id="onlineBody"></div>
-    </div>
-  </main>
-
-  <!-- ============ CERTIFICATE ============ -->
-  <main id="certificate" class="screen">
-    <div class="cert-wrap">
-      <div class="cert-head">
-        <button class="btn btn-link" data-cert="back" id="certBack">← Home</button>
-        <h2 id="certTitle">Your certificate</h2>
-      </div>
-      <div class="cert-tabs" id="certTabs"></div>
-      <div class="cert-paper">
-        <img id="certImg" alt="Certificate of completion">
-        <div class="cert-loading" id="certLoading">Preparing your certificate…</div>
-      </div>
-      <div class="cert-actions">
-        <button class="btn btn-gold" data-cert="download">⬇ Download</button>
-        <button class="btn btn-maroon" data-cert="print">🖨 Print</button>
-      </div>
-      <p class="muted cert-note">Saved on this device. Open it again any time from the <b>Completed</b> badge on the home screen.</p>
-    </div>
-  </main>
-
-  <!-- ============ GAME ============ -->
-  <main id="game" class="screen">
-    <!-- phone only: who's playing and how much money they have, always on screen -->
-    <div class="mobile-bar" id="mobileBar" aria-label="Players and money"></div>
-    <div class="game-layout">
-      <div class="game-board-wrap">
-        <div id="gameBoard" class="phaser-board"></div>
-      </div>
-
-      <aside class="sidebar">
-        <div class="side-head">
-          <span class="round" id="roundInfo"></span>
-          <div>
-            <button class="btn btn-small btn-outline" data-action="music" id="musicBtn" title="Music on or off">🎵</button>
-            <button class="btn btn-small btn-outline" data-action="mute" id="muteBtn" title="Sound on or off">🔊</button>
-            <button class="btn btn-small btn-outline" data-action="rules">Rules</button>
-            <button class="btn btn-small btn-outline" data-action="quit">Quit</button>
-          </div>
-        </div>
-        <div id="playerList" class="player-list"></div>
-        <h4 class="props-head">Your places <button id="tradeBtn" class="btn btn-small btn-gold hidden" type="button">🤝 Trade</button></h4>
-        <div id="myProps" class="my-props"></div>
-        <h4>Game log</h4>
-        <ul id="log" class="log"></ul>
-      </aside>
-    </div>
-    <!-- online chat: button + panel (hidden in hot-seat games) -->
-    <button class="chat-fab hidden" id="chatFab" type="button" aria-label="Chat">💬</button>
-    <div class="chat-panel hidden" id="chatPanel" role="dialog" aria-label="Chat"></div>
-  </main>
-
-  <!-- ============ MODAL ============ -->
-  <div class="modal-backdrop hidden" id="modal">
-    <div class="modal" role="dialog" aria-modal="true">
-      <div class="modal-body" id="modalBody"></div>
-      <div class="modal-buttons" id="modalButtons"></div>
-    </div>
-  </div>
-
-  <!-- ============ TURN SPLASH ============ -->
-  <div class="splash hidden" id="splash"></div>
-
-  <script type="module" src="/src/main.js"></script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Rizalopoly</title>
+    <meta
+      name="description"
+      content="Rizalopoly: a property-trading board game about the life, travels and novels of José Rizal."
+    />
+    <meta name="theme-color" content="#702f36" />
+    <link rel="icon" href="favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="manifest" href="rizalopoly.webmanifest" />
+    <script>
+      // Join links made by the Rizolopy (Phaser) game look like /?room=ABCD. That game now lives in
+      // legacy.html, so links shared before the move are passed on to it.
+      if (new URLSearchParams(location.search).has("room")) {
+        location.replace("legacy.html" + location.search + location.hash);
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>
