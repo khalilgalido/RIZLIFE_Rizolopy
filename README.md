@@ -1,4 +1,4 @@
-# Rizolopy
+# Rizalopoly
 
 Two Philippine history board games about the life of José Rizal, made for RIZLIFE:
 
