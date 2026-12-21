@@ -1,83 +1,109 @@
-# Rizalopoly
+# Rizolopy
 
-Two Philippine history board games about the life of José Rizal, made for RIZLIFE. Play at https://rizolopy.vercel.app (the earlier version is at [/legacy.html](https://rizolopy.vercel.app/legacy.html)).
+A property-trading board game about the life, travels and novels of José Rizal. Players follow him from Calamba to Berlin, Ghent, Dapitan and Bagumbayan, buy the places that shaped his life, and learn a fact along the way.
 
+**[Play it in your browser](https://rizolopy.vercel.app)**. There is nothing to install and no account to make.
 
-- **Rizalopoly**, the main game: 2 to 6 players on one device or against the computer, with a character gallery, a historical archive, a rulebook, records and achievements.
-- **Rizolopy**, the earlier version: an animated board with auctions, trading, landmarks and real online rooms. Open `legacy.html`, or use the link at the bottom of any Rizalopoly page.
+![A game in progress: the board on the left, the current player, balances and journal on the right](docs/images/game.jpg)
 
-## Run it
+## The idea
+
+Rizolopy is a student project made for RIZLIFE. It puts Rizal's biography on the board of a familiar kind of game: the 22 properties are places from his life and his novels, in eight groups that run from *Early Life* to *Final Days*. Every property has a historical note, every card a fact, and the quiz rewards what players have picked up. Fictional characters and places are always marked as fiction.
+
+## What you can do
+
+- **Play** with 2 to 6 people on one device, or against one to five computer players at three levels.
+- **Look things up**: a gallery of eight characters, a historical archive in eight chapters with a timeline, and an illustrated rulebook.
+- **Keep a record**: a player profile, eight achievements, past games and statistics. The leaderboard mixes your own results with invented sample players and says so.
+- **Stop and go on later**: the game saves itself in your browser.
+- **Use it your way**: it works on desktops, tablets and phones and with the keyboard, and movement and sound can be turned off.
+
+| Home | Historical archive | On a phone |
+| --- | --- | --- |
+| ![The home page](docs/images/home.jpg) | ![The archive chapter about Rizal's early life](docs/images/archive.jpg) | <img src="docs/images/phone.jpg" alt="The game on a phone" width="190"> |
+
+## How to play
+
+1. Choose a mode, the characters, a starting balance and a length on the Play page.
+2. Roll the dice and move. Passing START pays ₱200.
+3. Buy a free property you land on, or skip it. On someone else's you pay rent, about a tenth of the price. Owning a whole color group doubles the rent.
+4. NOLI cards pay you, FILI cards cost you. The Quiz Corner, or the Rizal Quiz button once per turn, pays ₱50 for a right answer.
+5. If your money falls below ₱0 you are out. The last player left wins, or the richest in cash and property when the game ends.
+
+The full rules are in the game under *How to Play*.
+
+## Run it yourself
+
+You need [Node.js](https://nodejs.org) 22.13 or later, or 24.
 
 ```bash
+git clone -b release/full-game https://github.com/khalilgalido/RIZLIFE_Rizolopy.git
+cd RIZLIFE_Rizolopy
 npm install
-npm run dev        # local server; the earlier version is at /legacy.html
+npm run dev        # local server; the legacy version is at /legacy.html
 npm run build      # writes dist/index.html and dist/legacy.html, one file each
 npm run preview    # serves the build
 ```
 
-## Check it
+## Two versions
+
+| | Main game | Legacy version |
+| --- | --- | --- |
+| Page | `index.html` | `legacy.html`, linked at the bottom of the main game's pages |
+| Built with | React and TypeScript | Phaser and JavaScript |
+| Online play | **Simulated** | Real rooms, with a code or QR |
+| Also has | Archive, character gallery, records | Auctions, trading, mortgages, landmarks |
+
+The legacy version came first and is kept unchanged. See [docs/LEGACY.md](docs/LEGACY.md).
+
+## Technology
+
+- **Main game:** React 18, TypeScript, CSS; the art is SVG drawn in code
+- **Legacy version:** Phaser 3, GSAP, Howler.js, MQTT
+- **Build:** Vite, which turns each version into a single HTML file
+- **Checks:** Vitest, Playwright, ESLint
+
+## Project structure
+
+| Path | What it holds |
+| --- | --- |
+| `src/pages`, `src/components`, `src/art`, `src/styles` | The main game's pages, parts, drawings and styles |
+| `src/game` | Its rules, without any interface |
+| `src/data` | Its board, cards, quiz, characters and archive |
+| `src/state` | Settings, saved games, records and sound |
+| `src/*.js`, `src/style.css`, `src/assets`, `tools` | The legacy version |
+| `data` | Early board and card data, used by neither version |
+| `reference` | The original HTML version that the tests compare against. Do not edit |
+| `e2e` | Browser tests |
+| `docs` | [Hand-over](docs/HANDOFF.md), [decisions](docs/DECISIONS.md), [audit](docs/AUDIT.md), [fact check](docs/FACT_CHECK.md), [legacy version](docs/LEGACY.md), and the early [rules plan](docs/RULES.md) and [merge plan](docs/MERGE_PLAN.md) |
+
+## Tests
 
 ```bash
 npm run typecheck
 npm run lint
-npm test           # rules, records and data, compared with the original HTML version
-npm run build && npm run test:e2e   # plays the game in Chrome and saves screenshots/
+npm test                            # 92 unit tests
+npm run build && npm run test:e2e   # 67 browser tests
 ```
 
-The browser tests use the installed Chrome. Without it, run `npx playwright install chromium` first.
+The unit tests also play 40 games side by side with the original HTML version and compare every step. The browser tests play whole turns and check the layout at four screen sizes. They use the installed Chrome; without it, run `npx playwright install chromium` first. The tests are run by hand, because the repository has no workflow for them.
 
-## Where things are
+## Known limits
 
-| Folder | What it holds | From |
-| --- | --- | --- |
-| `src/pages`, `src/components`, `src/art`, `src/styles` | Rizalopoly's pages, parts, drawings and styles | HTML version |
-| `src/game` | Rizalopoly's rules, without any interface | HTML version |
-| `src/data` | Rizalopoly's board, cards, quiz, characters and archive | HTML version |
-| `src/state` | Settings, saved games, records, sound | HTML version |
-| `reference/Rizalopoly.html` | The original HTML version, used by the tests. Do not edit | HTML version |
-| `e2e` | Browser tests | new |
-| `legacy.html`, `src/*.js`, `src/style.css`, `src/assets`, `tools` | Rizolopy, unchanged | Phaser version |
-| `data`, `docs/RULES.md` | Rule and content plans for Rizolopy, unchanged | Phaser version |
-| `docs` | [Hand-over](docs/HANDOFF.md), [decisions](docs/DECISIONS.md), [audit](docs/AUDIT.md), [fact check](docs/FACT_CHECK.md) | new |
+- **Online play in the main game is a simulation.** The other travellers are computer players and nothing is sent over the internet. The lobby says so.
+- **Records stay in one browser.** Clearing its data erases them.
+- **The history was checked mostly against secondary sources**: encyclopedia articles, newspapers and library pages, some details only against student work. Uncertain points are worded carefully. See the [fact check](docs/FACT_CHECK.md) before citing the game.
+- **Not tested:** Firefox, Safari, real phones and tablets, and screen readers.
 
-Rizalopoly's online lobby is a **simulation**: the other travellers are computer players, and nothing is sent over the internet. Real online play exists only in Rizolopy.
+## Deployment
 
-## Rizolopy, the earlier version
-
-### Tech
-
-- **Phaser 3** draws the board, the tumbling dice, the hopping tokens, the card decks and the particle effects (`src/board.js`).
-- **GSAP** animates the turn splash, dialogs and menus.
-- **Howler.js** plays sounds. Drop your own files into `src/assets/audio/` (see the README there). Without them, the game uses built-in synthesized sounds and a small 3/4 background tune.
-- **Vite** builds everything into one HTML file.
-- **Original art**: the character portraits and the emblem for every place, corner and card are SVGs drawn in code in `tools/art/` (`portraits.mjs`, `emblems.mjs`). Run `npm run art` after editing them to regenerate `src/assets/svg/`. The board itself uses Filipino heritage motifs: a capiz-window centre, a banig-weave frame and "Rizal" in baybayin. Small UI symbols fall back to Fluent Emoji 3D (MIT). See `LICENSES.md`.
-
-### Files
-
-- `src/data.js`: board tiles, characters, cards, quiz questions and rule numbers. Edit this to change content or balance.
-- `src/game.js`: rules, turn flow, menus and dialogs.
-- `src/trade.js`: trade offers between players, and how CPUs judge and make them.
-- `src/board.js`: the Phaser board scene.
-- `src/fx.js`: sound, music, confetti and floating money text.
-- `src/art.js`: loads the artwork (original SVGs first, Fluent Emoji 3D as fallback) and swaps it in for emoji across the page.
-- `tools/art/`: source for the original illustrations.
-- `src/style.css`: page styles.
-
-### Rules (guessed where the design did not say)
-
-- Everyone starts with ₱1,500 and gets ₱200 for passing START. Rolling doubles lets you roll again.
-- Rent is 10% of a place's price, and doubles when you own its whole colour group. With a whole group you can build up to 3 landmarks per place, which multiply rent by ×5, ×12 and ×25. Build evenly across the group, and sell landmarks back for half their cost whenever you like.
-- Skip buying a place and it goes to auction: players take turns raising the bid or dropping out.
-- Trade places, Piso and Blumentritt letters with other players on your turn (up to 3 offers a turn). Places in a group with landmarks can't be traded.
-- Mortgage a place for half its price. It charges no rent until you pay that back plus 10%.
-- NOLI and FILI cards (8 of each) and the Quiz Corner (a correct answer pays ₱100) each teach a Rizal fact.
-- Dapitan Exile: pay ₱50, use Blumentritt's letter, or roll doubles (3 tries).
-- If you can't pay, the bank mortgages your places and sells your landmarks for you. If that still isn't enough, you're bankrupt, and what you have left goes to the player you owe (or back to the bank).
-- The game ends when one player is left, or at the round limit (10, 20 or none). The highest net worth wins.
+Vercel builds the `release/full-game` branch and publishes it at https://rizolopy.vercel.app, with the settings in `vercel.json`. Changes reach it through pull requests into that branch.
 
 ## Credits
 
-Rizolopy (Phaser version), for RIZLIFE:
+Made for RIZLIFE.
+
+Legacy version (Phaser):
 
 - Rico Albania
 - Sheila Cheng
@@ -86,6 +112,10 @@ Rizolopy (Phaser version), for RIZLIFE:
 - Gwyneth Salud
 - Nina Ramos
 
-Rizalopoly (HTML version): HTML/UI version author(s): TODO confirm names
+Main game (HTML/UI version author(s)): TODO confirm names
 
-Third-party work is listed in [LICENSES.md](LICENSES.md).
+Third-party libraries, fonts and icons, with their licenses, are listed in [LICENSES.md](LICENSES.md).
+
+## License
+
+No license has been chosen for the project's own code, texts and art, so no permission to reuse them is given yet. Third-party parts keep their own licenses.

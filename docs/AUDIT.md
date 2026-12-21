@@ -1,6 +1,6 @@
 # Audit of the HTML version
 
-The HTML version was first ported exactly (commits `890439d` and `f8905dd`). The findings below were checked against the running code and then fixed one at a time, each with a test. "Unit" tests are in `src/`, "browser" tests in `e2e/`.
+The main game began as an HTML version, which was first ported exactly (commits `890439d` and `f8905dd`). The findings below were checked against the running code and then fixed one at a time, each with a test. "Unit" tests are in `src/`, "browser" tests in `e2e/`.
 
 ## The nine points from the brief
 
