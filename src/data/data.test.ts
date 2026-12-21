@@ -29,6 +29,23 @@ describe("data ported from the HTML version (with the edits listed in test/devia
   });
 });
 
+it("no page shows the emoji fields: they stay only so data and saves keep their shape", () => {
+  const code = import.meta.glob<string>("../{art,components,pages,state}/**/*.{ts,tsx}", {
+    query: "?raw",
+    import: "default",
+    eager: true,
+  });
+  expect(Object.keys(code).length).toBeGreaterThan(30);
+  const emoji = [...SQ.map((s) => s.ic!), ...CH.map((c) => c.e)];
+  for (const [file, text] of Object.entries(code)) {
+    expect(text, file).not.toMatch(/\.ic\b|\b(s|sq|c|ch|p|cur|me)\.e\b/);
+    expect(
+      emoji.filter((x) => text.includes(x)),
+      file,
+    ).toEqual([]);
+  }
+});
+
 describe("board", () => {
   it("has 32 spaces: 22 properties, 3 NOLI, 3 FILI and 4 corners", () => {
     const count = (t: string) => SQ.filter((s) => s.t === t).length;

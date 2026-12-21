@@ -82,7 +82,7 @@ export const CONTENT: Deviation[] = [
   {
     why: "The novel gives Simoun a house on the Escolta, not a shop.",
     from: "Binondo is a real district of Manila. Simoun’s jewelry shop, which the game uses, is fiction set there.",
-    to: "Binondo is a real district of Manila. In the novel the jeweler Simoun, a fictional character, has a house on its main street, the Escolta.",
+    to: "Binondo is a real district of Manila. In the novel the jeweler Simoun, a fictional character, has a house on the Escolta, a commercial street there.",
   },
   {
     why: "Arrested at sea on 30 September; jailed in Barcelona in October.",

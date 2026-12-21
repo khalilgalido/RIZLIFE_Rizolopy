@@ -471,23 +471,23 @@ button.chip:before {
   margin: auto;
 }
 /* room for captions above the inner frame of card and corner spaces */
-.board .c-n,
-.board .c-f {
+.cell.c-n,
+.cell.c-f {
   padding-bottom: 5px;
 }
-.board .corner {
+.cell.corner {
   padding: 3px 3px 4px;
   justify-content: center;
 }
-.board .corner .art {
+.cell.corner .art {
   flex: 0 1 auto;
   margin: 0;
 }
-.board .corner .ico {
+.cell.corner .ico {
   width: 3.1em;
   height: 3.1em;
 }
-.board .corner .nm {
+.cell.corner .nm {
   font-size: max(6px, 0.76em);
 }
 .board .nm,
@@ -509,5 +509,60 @@ button.chip:before {
 @media (max-width: 700px) {
   .grid8.four {
     grid-template-columns: 1fr 1fr;
+  }
+}
+/* online lobby: readable seat captions, and room for the label above the enlarged card */
+.seats {
+  gap: 12px 10px;
+}
+.seat {
+  width: 72px;
+  font-size: 0.85rem;
+  letter-spacing: 0.03em;
+  line-height: 1.25;
+}
+.seat .ph {
+  width: 72px;
+  height: 88px;
+  margin-bottom: 4px;
+}
+.prev > .lab {
+  margin-bottom: 14px;
+}
+.plates {
+  grid-template-columns: repeat(4, 1fr);
+}
+@media (min-width: 1200px) {
+  .plates {
+    grid-template-columns: repeat(8, 1fr);
+  }
+}
+@media (max-width: 700px) {
+  .plates {
+    grid-template-columns: 1fr 1fr;
+  }
+  .prev {
+    margin-inline: auto;
+  }
+}
+@media (min-width: 861px) and (max-width: 1500px) {
+  .nav .links {
+    column-gap: 11px;
+  }
+  .nav button.nl {
+    font-size: 0.82rem;
+    letter-spacing: 0.04em;
+  }
+}
+/* a message at the bottom of the window must not catch taps meant for what is under it */
+.toast {
+  pointer-events: none;
+}
+@media (min-width: 701px) and (max-width: 1000px) {
+  .grid8.four {
+    grid-template-columns: 1fr 1fr;
+  }
+  .teasers {
+    grid-template-columns: repeat(3, 1fr);
   }
 }

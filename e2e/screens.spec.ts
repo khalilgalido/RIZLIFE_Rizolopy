@@ -115,6 +115,14 @@ for (const size of SIZES)
       await button(page, "6").click();
       await page.waitForTimeout(1500);
       await shot(page, "play-online");
+      // the identity label is not covered by the enlarged card, and the seat captions can be read
+      const [label, idCard, caption] = await page.evaluate(() => [
+        document.querySelector(".prev .lab")!.getBoundingClientRect().bottom,
+        document.querySelector(".prev .pcard")!.getBoundingClientRect().top,
+        parseFloat(getComputedStyle(document.querySelector(".seat")!).fontSize),
+      ]);
+      expect(idCard).toBeGreaterThan(label);
+      expect(caption).toBeGreaterThanOrEqual(13);
       await page.goto("/#people");
       await page.getByText("Josephine Bracken").first().click();
       await shot(page, "people-dossier");
@@ -136,7 +144,10 @@ for (const size of SIZES)
       await shot(page, "game");
       await page.locator(".cell").nth(31).click();
       await shot(page, "dialog-deed", false);
-      await button(page, "Close").click();
+      await page.keyboard.press("Escape");
+      await button(page, "Finish Game").click();
+      await shot(page, "dialog-finish", false);
+      await button(page, "Keep Playing").click();
       await button(page, "Quick Reference").click();
       await shot(page, "dialog-reference", false);
     });

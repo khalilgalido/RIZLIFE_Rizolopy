@@ -160,7 +160,7 @@ export const ARCH: ArchChapter[] = [
       [
         "Fili: Binondo",
         2,
-        "Binondo is a real district of Manila. In the novel the jeweler Simoun, a fictional character, has a house on its main street, the Escolta.",
+        "Binondo is a real district of Manila. In the novel the jeweler Simoun, a fictional character, has a house on the Escolta, a commercial street there.",
       ],
       [
         "Ibarra’s School",
