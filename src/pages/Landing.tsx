@@ -77,7 +77,7 @@ export function Landing({ go, info, prof }: { go: Go; info: () => void; prof: Pr
       <div className="rule">
         <i />
       </div>
-      <div className="grid8">
+      <div className="grid8 four">
         {["rizal", "bracken", "ibarra", "clara"].map((id) => {
           const c = CH.find((x) => x.id === id)!;
           return <CharCard key={id} c={c} open={() => go("people", id)} />;

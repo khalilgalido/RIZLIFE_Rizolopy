@@ -47,27 +47,15 @@ button:focus-visible,
 }
 .tk .now {
   z-index: 2;
-  animation: glow 0.9s ease-in-out infinite alternate;
-}
-@keyframes glow {
-  from {
-    box-shadow:
-      0 0 0 2px var(--ring),
-      0 0 3px 2px var(--glt);
-  }
-  to {
-    transform: translateY(-2px);
-    box-shadow:
-      0 0 0 2px var(--ring),
-      0 0 9px 5px #ffd76a;
-  }
-}
-/* with animations off the glow stays, without pulsing */
-body.noanim .tk .now,
-body.reduce .tk .now {
   box-shadow:
     0 0 0 2px var(--ring),
-    0 0 7px 4px #ffd76a;
+    0 0 8px 5px #ffd76a;
+  animation: bob 0.9s ease-in-out infinite alternate;
+}
+@keyframes bob {
+  to {
+    transform: translateY(-3px) scale(1.06);
+  }
 }
 .dice {
   position: relative;
@@ -277,6 +265,31 @@ button.chip:before {
   font-style: italic;
 }
 
+/* phones only: names do not fit on the board there, so the current space is spelled out below it */
+.strip {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 0.3em 0.9em;
+  text-align: left;
+  font-family: var(--body);
+  letter-spacing: 0;
+  font-size: 1.05rem;
+  color: var(--ink);
+  background: var(--parch);
+  border-color: var(--wal);
+  box-shadow: none;
+}
+.strip b {
+  font-family: var(--disp);
+  color: var(--bur);
+}
+.strip em {
+  margin-left: auto;
+  color: var(--bur);
+}
+
 /* ----- tablets: board on top, panels in two columns below ----- */
 @media (max-width: 1100px) {
   .game {
@@ -290,13 +303,22 @@ button.chip:before {
   .side {
     display: grid;
     grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto 1fr;
     align-items: start;
     width: 100%;
     max-width: 780px;
     flex: none;
   }
+  .ledger {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+  .log {
+    grid-row: 2 / span 2;
+  }
   .acts {
-    align-self: start;
+    grid-column: 2;
+    grid-row: 3;
     margin-top: 0;
   }
 }
@@ -360,8 +382,22 @@ button.chip:before {
     height: 3.7em;
   }
   .game .corner .ico {
-    width: 4.6em;
-    height: 4.6em;
+    width: 5em;
+    height: 5em;
+  }
+  .game .pr {
+    font-family: var(--body);
+    font-weight: 700;
+    font-size: max(10.5px, 1.75em);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    padding-bottom: 1px;
+  }
+  .game .corner .pr {
+    display: none;
+  }
+  .game .strip {
+    display: flex;
   }
   .grid8,
   .gallery {
@@ -384,10 +420,12 @@ button.chip:before {
     min-height: 44px;
   }
   .nav button.nl,
-  .nav button.brand,
-  summary {
+  .nav button.brand {
     display: flex;
     align-items: center;
+  }
+  summary {
+    padding: 9px 0;
   }
   button.sw {
     width: 64px;
@@ -411,5 +449,65 @@ button.chip:before {
   .foot a {
     display: inline-block;
     padding: 11px 0;
+  }
+}
+
+/* ----- corrections to the original layout ----- */
+/* the title scales with its column, so the cover fits text and board side by side */
+.cover .txt {
+  container-type: inline-size;
+}
+.cover .mark {
+  font-size: clamp(2.2rem, 13cqi, 5.6rem);
+}
+.grid8.four {
+  grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+}
+/* a dialog taller than the window scrolls from its top; plain centring cuts the top off */
+.ov {
+  align-items: normal;
+}
+.ov > * {
+  margin: auto;
+}
+/* room for captions above the inner frame of card and corner spaces */
+.board .c-n,
+.board .c-f {
+  padding-bottom: 5px;
+}
+.board .corner {
+  padding: 3px 3px 4px;
+  justify-content: center;
+}
+.board .corner .art {
+  flex: 0 1 auto;
+  margin: 0;
+}
+.board .corner .ico {
+  width: 3.1em;
+  height: 3.1em;
+}
+.board .corner .nm {
+  font-size: max(6px, 0.76em);
+}
+.board .nm,
+.board .pr {
+  flex: none;
+}
+.board .pr {
+  font-size: max(6px, 0.84em);
+  font-variant-numeric: lining-nums;
+}
+.toast {
+  top: auto;
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  width: max-content;
+}
+.ctl .row button {
+  padding-inline: 0.85em;
+}
+@media (max-width: 700px) {
+  .grid8.four {
+    grid-template-columns: 1fr 1fr;
   }
 }

@@ -17,7 +17,7 @@ export function Nav({ sc, go, cover }: { sc: Route; go: Go; cover?: boolean }) {
   const [o, setO] = useState(false),
     last = !!LS.get<unknown>(KEY.last, null);
   return (
-    <nav className={"nav" + (cover ? " cover" : "")} aria-label="Main">
+    <nav className={"nav" + (cover ? " onc" : "")} aria-label="Main">
       {!cover && (
         <button className="brand" onClick={() => go("home")}>
           RIZALOPOLY

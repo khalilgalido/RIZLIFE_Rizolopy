@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Medal } from "../art/Medal";
-import { Board } from "../components/Board";
+import { Board, spaceLabel } from "../components/Board";
 import { BuyDialog, CardDialog, QuizDialog, RentDialog } from "../components/dialogs";
 import { Modal } from "../components/Modal";
 import { Quick } from "../components/Quick";
@@ -137,7 +137,7 @@ export function Game({
   }, [g]);
 
   const cur = g.ps[g.turn],
-    human = !cur.ai,
+    human = !cur.ai && !g.over,
     m = g.over ? null : g.modal,
     close = () => act(E.closeModal),
     here = SQ[cur.pos];
@@ -154,6 +154,19 @@ export function Game({
           onSel={setSel}
           rolling={tumbling}
         />
+        <button
+          className="strip"
+          aria-label={`Current space: ${spaceLabel(cur.pos, [], g.own)}`}
+          onClick={() => setSel(cur.pos)}
+        >
+          <b>{here.n}</b>
+          {here.pr && (
+            <span>
+              ₱{here.pr} · {g.own[cur.pos] != null ? g.ps[g.own[cur.pos]].n : "Unclaimed"}
+            </span>
+          )}
+          <em>Deed →</em>
+        </button>
         <div className="side">
           <div className="panel ctl">
             <div className="lab">Now playing</div>

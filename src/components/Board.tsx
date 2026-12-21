@@ -17,7 +17,8 @@ export const spaceLabel = (i: number, ps: Player[], own: GameState["own"]): stri
     here = ps.filter((p) => p.pos === i && !p.out).map((p) => p.n);
   return [
     s.n + (s.t === "n" || s.t === "f" ? " card space" : ""),
-    s.g && `${GR[s.g][0]}, ₱${s.pr}, ${own[i] != null ? "owned by " + ps[own[i]].n : "unclaimed"}`,
+    s.g &&
+      `${GR[s.g][0]}, ₱${s.pr}, ${own[i] == null ? "unclaimed" : ps[own[i]] ? "owned by " + ps[own[i]].n : "owned"}`,
     here.length > 0 && "here: " + here.join(", "),
   ]
     .filter(Boolean)
