@@ -5,7 +5,7 @@ import { Nav } from "../components/shell";
 import { ACH } from "../data/achievements";
 import { GR, SQ } from "../data/board";
 import { CH } from "../data/characters";
-import type { GameResult, Mode } from "../game/types";
+import type { GameResult, Mode, ResultPlayer } from "../game/types";
 import { fmt, piso, roman } from "../state/format";
 import { topPlayers } from "../state/records";
 import type { Go } from "../state/routes";
@@ -18,6 +18,7 @@ export function Results({ res, go, start }: { res: GameResult; go: Go; start: St
     w = res.w,
     wc = CH.find((c) => c.id === w.cid)!,
     max = Math.max(1, ...res.pl.map((p) => p.worth));
+  const deeds = (p: ResultPlayer) => p.props.reduce((s, k) => s + SQ[k].pr!, 0);
   return (
     <div className="wrap">
       <Nav sc="results" go={go} />
@@ -159,8 +160,8 @@ export function Results({ res, go, start }: { res: GameResult; go: Go; start: St
                 <div style={{ width: Math.max(2, (p.worth / max) * 100) + "%", background: p.c }} />
               </div>
               <small>
-                Cash ₱{p.cash} · Properties ₱{p.worth - p.cash} · NOLI {p.noli} · FILI {p.fili} · Spaces
-                visited {p.vis.length}/32
+                {p.out ? "Bankrupt" : `Cash ₱${p.cash} · Properties ₱${deeds(p)}`} · NOLI {p.noli} · FILI{" "}
+                {p.fili} · Spaces visited {p.vis.length}/32
               </small>
             </div>
           ))}

@@ -199,7 +199,7 @@ export function Game({
               </button>
               <button
                 className="ghost"
-                disabled={!human || g.quizzed || !["roll", "end"].includes(g.phase)}
+                disabled={!human || cur.out || g.quizzed || !["roll", "end"].includes(g.phase)}
                 onClick={() => act((n) => E.openQuiz(n, n.phase, true, rng))}
               >
                 Rizal Quiz

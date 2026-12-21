@@ -160,6 +160,20 @@ test("leaving in the middle of a move keeps the roll", async ({ page }) => {
   await expect(button(page, "Roll the Dice")).toBeDisabled();
 });
 
+test("a bankrupt player cannot earn quiz money, and the statistics say bankrupt", async ({ page }) => {
+  const poor = savedGame((g) => ({ ...g, ps: g.ps.map((p, i) => (i ? p : { ...p, cash: 10 })) }));
+  await seed(page, { rz_save: poor });
+  await page.goto("/#game");
+  await roll(page, 3, 3); // FILI: pay 100
+  await button(page, "Continue").click();
+  await expect(page.locator(".pl").first()).toHaveClass(/out/);
+  await expect(button(page, "Rizal Quiz")).toBeDisabled();
+  await button(page, "End Turn").click();
+  await button(page, "Finish Game").click();
+  await button(page, "View Game Statistics").click();
+  await expect(page.locator(".barrow").last()).toContainText("Bankrupt · NOLI 0 · FILI 1");
+});
+
 test("finish, results, statistics, Last Results, Play Again", async ({ page }) => {
   await page.goto("/#play");
   await page.getByText("Local Multiplayer").click();
