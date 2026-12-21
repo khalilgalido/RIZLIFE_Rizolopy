@@ -173,6 +173,14 @@ describe("quiz", () => {
 });
 
 describe("bankruptcy", () => {
+  it("gives the owner only what the visitor has; no money appears from nowhere", () => {
+    const i = at("Madrid"),
+      b = land(withCash(standing(i, { own: { [i]: 1 } }), 0, 4));
+    expect(b.ps.map((p) => p.cash)).toEqual([-11, 1504, 1500]);
+    expect(b.st[1].rent).toBe(4);
+    expect(b.log[1]).toBe("P0 paid only 4 of 15 Piso in rent to P1 for Madrid.");
+    expect(b.modal).toMatchObject({ k: "rent", r: 15, paid: 4 });
+  });
   it("happens below 0, not at 0, and returns properties to the bank", () => {
     const own = { [at("Madrid")]: 1, [at("Calamba")]: 0, [at("Berlin")]: 2 };
     const g = standing(at("Madrid"), { own });

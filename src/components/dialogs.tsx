@@ -49,10 +49,17 @@ export function RentDialog({ g, m, onClose }: { g: GameState; m: RentModal; onCl
         <i />
       </div>
       <div className="bigamt">−₱{m.r.toLocaleString()}</div>
-      <p>
-        {g.ps[m.me].n} paid <b>{piso(m.r)}</b> in rent to <b>{g.ps[m.o].n}</b>, who holds the deed to this
-        property.
-      </p>
+      {m.paid == null ? (
+        <p>
+          {g.ps[m.me].n} paid <b>{piso(m.r)}</b> in rent to <b>{g.ps[m.o].n}</b>, who holds the deed to this
+          property.
+        </p>
+      ) : (
+        <p>
+          {g.ps[m.me].n} could pay <b>{g.ps[m.o].n}</b> only <b>{piso(m.paid)}</b> of the rent and is
+          bankrupt. Their properties return to the bank.
+        </p>
+      )}
       <button onClick={onClose}>Acknowledged</button>
     </Modal>
   );

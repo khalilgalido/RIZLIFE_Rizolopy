@@ -39,7 +39,8 @@ export type PlayerStats = {
 export type Phase = "roll" | "busy" | "act" | "end";
 
 export type BuyModal = { k: "buy"; i: number };
-export type RentModal = { k: "rent"; i: number; o: number; r: number; me: number };
+/** `paid` is set only when the visitor could not pay the whole rent `r`. */
+export type RentModal = { k: "rent"; i: number; o: number; r: number; me: number; paid?: number };
 export type CardModal = { k: "card"; t: "n" | "f"; c: Card };
 export type QuizModal = { k: "quiz"; q: Quiz; sel: number | null; back: Phase };
 export type GameModal = BuyModal | RentModal | CardModal | QuizModal;

@@ -148,12 +148,15 @@ export const land = (g0: GameState, opts: { showRent: boolean; rng: Rng }): Game
         n.phase = "end";
       });
     const r = rentDue(g.own, i, o);
+    // The owner gets what the visitor has, not money from nowhere. The visitor still owes the full rent,
+    // so their cash drops below 0 and they are bankrupt.
+    const paid = Math.min(r, p.cash);
     return update(g, (n) => {
       n.ps[me].cash -= r;
-      n.ps[o].cash += r;
-      n.st[o].rent += r;
-      say(n, `${p.n} paid ${r} Piso in rent to ${n.ps[o].n} for ${s.n}.`);
-      n.modal = showRent ? { k: "rent", i, o, r, me } : null;
+      n.ps[o].cash += paid;
+      n.st[o].rent += paid;
+      say(n, `${p.n} paid ${paid < r ? `only ${paid} of ${r}` : r} Piso in rent to ${n.ps[o].n} for ${s.n}.`);
+      n.modal = showRent ? { k: "rent", i, o, r, me, ...(paid < r ? { paid } : {}) } : null;
       n.phase = showRent ? "act" : "end";
       bust(n, me);
     });

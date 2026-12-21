@@ -4,6 +4,7 @@ import { logKind } from "./journal";
 describe("journal colours", () => {
   it.each([
     ["Elias paid 15 Piso in rent to Paciano for Madrid.", "rent"],
+    ["Elias paid only 4 of 15 Piso in rent to Paciano for Madrid.", "rent"],
     ["Elias purchased Madrid for 140 Piso.", "buy"],
     ["Elias completed Europe — rent is doubled!", "buy"],
     ["Elias drew a FILI card (-50 Piso).", "card"],

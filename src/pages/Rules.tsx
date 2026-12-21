@@ -129,7 +129,8 @@ export function Rules({ go }: { go: Go }) {
         <p>
           Landing on someone else’s property means paying them rent, which is about one tenth of the price
           rounded to the nearest ₱5. Madrid costs ₱{SQ[mad].pr}, so its rent is ₱{rentOf(mad)}. If you cannot
-          pay and your money falls below ₱0, you are out of the game.
+          pay and your money falls below ₱0, you are out of the game: the owner collects what you have left,
+          and your properties return to the bank.
         </p>
       </Sec>
       <Sec
