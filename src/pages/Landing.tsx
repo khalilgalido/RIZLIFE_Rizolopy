@@ -26,7 +26,7 @@ export function Landing({ go, info, prof }: { go: Go; info: () => void; prof: Pr
         <div className="split">
           <div className="txt">
             <div className="lab rise">A historical adventure of property &amp; pilgrimage</div>
-            <h1 className="mark rise d1">RIZALOPOLY</h1>
+            <h1 className="mark rise d1">RIZOLOPY</h1>
             <div className="tagline rise d2">Travel Through History. Build Your Legacy.</div>
             <div className="rule rise d2">
               <i />

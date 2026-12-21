@@ -1,5 +1,5 @@
 {
-  "_about": "Rizalopoly board. Tile names, order, groups and prices come from the board screenshot. Fields marked in 'guesses' were not in the screenshot.",
+  "_about": "Rizolopy board. Tile names, order, groups and prices come from the board screenshot. Fields marked in 'guesses' were not in the screenshot.",
   "guesses": [
     "Group ids and labels (only the colours are on the board).",
     "rent table: [base, 1 house, 2, 3, 4, hotel]; base is 10% of price.",

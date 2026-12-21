@@ -1,8 +1,10 @@
-# Rizalopoly rules
+# Rizolopy rules: the early plan
 
-Rizalopoly plays like a simplified Monopoly on a 32-tile loop: 2 to 6 players share one device, buy places from Rizal's life, collect rent, and the richest player wins.
+> **An early plan, kept for its history.** Neither version follows it exactly. For the main game, see *How to Play* in the game; for the legacy version, see [LEGACY.md](LEGACY.md).
 
-The live, editable version of this spec is the [Rizalopoly rules spec](https://claude.ai/artifact/QcEf2oHxwN2aSEzqbppDdk). Items marked **(guess)** are proposals not yet confirmed.
+Rizolopy plays like a simplified Monopoly on a 32-tile loop: 2 to 6 players share one device, buy places from Rizal's life, collect rent, and the richest player wins.
+
+The live, editable version of this spec is the [rules spec](https://claude.ai/artifact/QcEf2oHxwN2aSEzqbppDdk). Items marked **(guess)** are proposals not yet confirmed.
 
 **Confirmed by Khalil, 26 Nov 2026:** one device with 2 to 6 players, Dapitan Exile works as jail, Café Rest is a free space, a right quiz answer pays ₱100, the richest player after 20 rounds wins, and each property takes up to 3 landmarks.
 
@@ -131,4 +133,4 @@ The game ends after 20 rounds (10 rounds or no limit can be picked at setup) or 
 
 - Should characters have small perks, or stay cosmetic?
 - Is this for a class with rules a teacher expects, such as a set number of quiz questions?
-- The game is spelled Rizalopoly on screen and Rizolopy in the repo name. Keep both, or rename one?
+- ~~Two spellings of the name: keep both, or rename one?~~ Decided in December 2026: the game is called Rizolopy everywhere.

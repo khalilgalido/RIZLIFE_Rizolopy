@@ -1,6 +1,6 @@
 # Fact check
 
-Every historical claim in the new game's text, with a verdict and a source. Checked on 21 December 2026.
+Every historical claim in the main game's text, with a verdict and a source. Checked on 21 December 2026.
 
 **How it was checked.** The full Project Gutenberg texts of both novels and the text of twelve Wikipedia articles were searched for the claims. For every other source, only what the web search returned was read, not the whole page. The sources are mostly secondary: encyclopedia articles, newspapers, library and government pages. Before using these texts for graded or published work, check the points marked *uncertain* against a scholarly biography, such as Guerrero's *The First Filipino*.
 
@@ -30,7 +30,7 @@ The exact old and new wording of each change is in [src/test/deviations.ts](../s
 | Dámaso | "The Noli was banned by colonial authorities" | **Uncertain**: a commission recommended a ban in December 1887; sources disagree on whether it took effect | "A colonial censorship commission recommended banning the Noli in 1887" | [11] |
 | Maria Clara | The gown's name came "well after" the novel | **Uncertain**: "after" is supported, "well after" is not | "after the novel" | [12] |
 
-## The points you asked about
+## The points the brief singled out
 
 | Claim | Verdict | Source |
 | --- | --- | --- |
@@ -114,7 +114,7 @@ Kept as they were: Rizal, Bracken, Paciano and Leonor Rivera are marked *histori
 
 ## Not checked
 
-- The texts of the other version (`src/data.js`, `data/`). They were left alone on purpose. One thing we noticed: `src/data.js` also calls Bracken "Irish-born".
+- The texts of the legacy version (`src/data.js`) and the early data files (`data/`). They were left alone on purpose. One thing we noticed: `src/data.js` also calls Bracken "Irish-born".
 
 ## Sources
 

@@ -1,6 +1,6 @@
 # Merge plan: Rizalopoly (single HTML file) into Rizolopy (this repo)
 
-Status: **replaced.** The merge was done to a later brief. See [HANDOFF.md](HANDOFF.md) and [DECISIONS.md](DECISIONS.md).
+Status: **replaced, kept for its history.** The merge was done to a later brief. See [HANDOFF.md](HANDOFF.md) and [DECISIONS.md](DECISIONS.md). The names below are those of the time: "Rizalopoly" was the HTML version. The game is now called Rizolopy.
 
 Branch: `merge/rizalopoly-progress`, created from `origin/release/full-game` at `8d80d4d`.
 

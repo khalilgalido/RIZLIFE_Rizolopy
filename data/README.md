@@ -1,4 +1,6 @@
-# Rizalopoly game data
+# Rizolopy game data
+
+Early game data. Neither version of the game reads these files; the main game's data is in `src/data`, the legacy version's in `src/data.js`.
 
 Plain JSON that any front end can load. Nothing here depends on a framework.
 
@@ -22,7 +24,7 @@ Tile names, order, colour groups, prices, the four corners, where the NOLI and F
 
 ## Confirmed rules
 
-One device, 2 to 6 players. Dapitan Exile works as jail, Café Rest is a free space, a right quiz answer pays a flat ₱100, and the richest player after 20 rounds wins. Full rules: the Rizalopoly rules spec doc.
+One device, 2 to 6 players. Dapitan Exile works as jail, Café Rest is a free space, a right quiz answer pays a flat ₱100, and the richest player after 20 rounds wins. Full rules: [docs/RULES.md](../docs/RULES.md).
 
 ## Worth a second look
 
