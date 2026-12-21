@@ -34,6 +34,12 @@ export async function roll(page: Page, a: number, b: number) {
   await expect(page.locator(".hint")).not.toHaveText("Travelling…");
 }
 
+/** Finish Game, and yes to the question that follows. */
+export async function finish(page: Page) {
+  await button(page, "Finish Game").click();
+  await button(page, "End the Game").click();
+}
+
 export const stored = <T>(page: Page, key: string): Promise<T> =>
   page.evaluate((k) => JSON.parse(localStorage.getItem(k) ?? "null"), key) as Promise<T>;
 

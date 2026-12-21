@@ -15,6 +15,7 @@ import { snd } from "../state/audio";
 import { piso } from "../state/format";
 import { logKind } from "../state/journal";
 import { lessMotion } from "../state/motion";
+import { isCounted } from "../state/records";
 import type { Go } from "../state/routes";
 import type { Settings } from "../state/settings";
 import { KEY, LS } from "../state/storage";
@@ -64,6 +65,7 @@ export function Game({
     [tumbling, setTumbling] = useState(false),
     [sel, setSel] = useState<number | null>(null),
     [qr, setQr] = useState(false),
+    [ending, setEnding] = useState(false),
     [note, setNote] = useState<string | null>(null),
     controls = useRef<HTMLDivElement>(null);
 
@@ -248,7 +250,7 @@ export function Game({
             </div>
           </details>
           <div className="row acts">
-            <button className="ghost" onClick={() => act(E.finishNow)}>
+            <button className="ghost" onClick={() => setEnding(true)}>
               Finish Game
             </button>
             <button className="ghost" onClick={() => setQr(true)}>
@@ -265,6 +267,31 @@ export function Game({
           <Quick />
           <div className="row">
             <button onClick={() => setQr(false)}>Close</button>
+          </div>
+        </Modal>
+      )}
+      {ending && !g.over && (
+        <Modal label="Finish the game now?" onClose={() => setEnding(false)}>
+          <div className="lab">Finish Game</div>
+          <h2>Finish the game now?</h2>
+          <div className="rule">
+            <i />
+          </div>
+          <p>
+            The game ends for everyone, and the player with the highest net worth (cash plus the price of
+            their properties) wins. You cannot return to it.
+          </p>
+          {!isCounted(g) && (
+            <p>
+              <b>Not every player has had a turn yet,</b> so this game will not count toward records or
+              achievements.
+            </p>
+          )}
+          <div className="row mid">
+            <button onClick={() => setEnding(false)}>Keep Playing</button>
+            <button className="alt" onClick={() => act(E.finishNow)}>
+              End the Game
+            </button>
           </div>
         </Modal>
       )}

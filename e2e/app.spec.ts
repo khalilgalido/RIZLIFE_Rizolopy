@@ -1,6 +1,17 @@
 import { expect, test } from "@playwright/test";
 import type { GameRecord } from "../src/game/types";
-import { button, dialog, fixRandom, forceDice, roll, savedGame, seed, stored, watchErrors } from "./helpers";
+import {
+  button,
+  dialog,
+  finish,
+  fixRandom,
+  forceDice,
+  roll,
+  savedGame,
+  seed,
+  stored,
+  watchErrors,
+} from "./helpers";
 
 let errors: string[] = [];
 test.beforeEach(async ({ page }) => {
@@ -169,7 +180,7 @@ test("a bankrupt player cannot earn quiz money, and the statistics say bankrupt"
   await expect(page.locator(".pl").first()).toHaveClass(/out/);
   await expect(button(page, "Rizal Quiz")).toBeDisabled();
   await button(page, "End Turn").click();
-  await button(page, "Finish Game").click();
+  await finish(page);
   await button(page, "View Game Statistics").click();
   await expect(page.locator(".barrow").last()).toContainText("Bankrupt · NOLI 0 · FILI 1");
 });
@@ -183,7 +194,7 @@ test("finish, results, statistics, Last Results, Play Again", async ({ page }) =
   await button(page, "End Turn").click();
   await roll(page, 4, 4);
   await button(page, "End Turn").click();
-  await button(page, "Finish Game").click();
+  await finish(page);
   await expect(page.getByText("Tallying the fortunes…")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Final Reckoning" })).toBeVisible();
   await expect(page.locator(".wname")).toHaveText("Traveller");
@@ -207,7 +218,7 @@ test("the duration leaves out the time the game was closed", async ({ page }) =>
   await button(page, "Save & Leave").click();
   expect((await stored<{ played: number }>(page, "rz_save")).played).toBeGreaterThan(120_000);
   await button(page, "Continue Game").click();
-  await button(page, "Finish Game").click();
+  await finish(page);
   await expect(page.locator(".meta")).toContainText(/Duration 2m \ds/);
 });
 
@@ -215,7 +226,11 @@ test("a game finished before everyone had a turn is not recorded", async ({ page
   await page.goto("/#play");
   await page.getByText("Local Multiplayer").click();
   await button(page, "Start Game").click();
-  await button(page, "Finish Game").click();
+  await button(page, "Finish Game").click(); // asks first
+  await expect(dialog(page)).toContainText("will not count toward records");
+  await button(page, "Keep Playing").click();
+  await expect(button(page, "Roll the Dice")).toBeEnabled();
+  await finish(page);
   await expect(page.getByText("does not count toward records")).toBeVisible();
   await expect(page.getByText("a tie is not recorded as a win")).toBeVisible();
   expect(await stored<GameRecord[] | null>(page, "rz_games")).toBeNull();
