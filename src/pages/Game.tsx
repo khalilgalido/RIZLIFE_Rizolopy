@@ -17,6 +17,7 @@ import { logKind } from "../state/journal";
 import { lessMotion } from "../state/motion";
 import type { Go } from "../state/routes";
 import type { Settings } from "../state/settings";
+import { KEY, LS } from "../state/storage";
 import { useExtras } from "../state/useExtras";
 
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
@@ -109,13 +110,17 @@ export function Game({
       if (!(await wait(70))) return;
     }
     act((n) => E.settleDice(n, rng));
+    // The result of the move is settled, and saved, before the marker walks there. Leaving or reloading
+    // in the middle of a move can therefore not be used to roll again.
+    const result = E.playOut(now.current, { showRent, rng });
+    LS.set(KEY.save, { g: result, cfg, init });
     setTumbling(false);
     for (let k = now.current.dice[0] + now.current.dice[1]; k > 0; k--) {
       if (!(await wait(150))) return;
       act(E.step);
     }
-    if (await wait(250)) act((n) => E.land(n, { showRent, rng }));
-  }, [act, showRent]);
+    if (await wait(250)) act(() => result);
+  }, [act, showRent, cfg, init]);
 
   // computer players: read a notice, roll, end the turn
   useEffect(() => {

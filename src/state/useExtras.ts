@@ -18,7 +18,8 @@ export function useExtras(
     base = useRef(LS.get(KEY.progress, PROG0)),
     prev = useRef(g.turn);
   useEffect(() => {
-    if (!g.over) LS.set(KEY.save, { g, cfg, init });
+    // During a move the save already holds its result (see pages/Game.tsx).
+    if (!g.over && g.phase !== "busy") LS.set(KEY.save, { g, cfg, init });
   }, [g, cfg, init]);
   useEffect(() => {
     if (!isCounted(g)) return;

@@ -191,6 +191,13 @@ export const land = (g0: GameState, opts: { showRent: boolean; rng: Rng }): Game
   });
 };
 
+/** Where the roll in `g.dice` ends: every step taken and the space applied. */
+export const playOut = (g: GameState, opts: { showRent: boolean; rng: Rng }): GameState => {
+  let n = g;
+  for (let k = g.dice[0] + g.dice[1]; k > 0; k--) n = step(n);
+  return land(n, opts);
+};
+
 // ----- dialogs -----
 
 export const closeModal = (g: GameState): GameState =>

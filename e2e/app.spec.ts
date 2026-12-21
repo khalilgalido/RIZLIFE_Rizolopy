@@ -147,6 +147,19 @@ test("Save & Leave, reload, Continue", async ({ page }) => {
   await expect(button(page, "End Turn")).toBeEnabled();
 });
 
+test("leaving in the middle of a move keeps the roll", async ({ page }) => {
+  await page.goto("/#play");
+  await page.getByText("Local Multiplayer").click();
+  await button(page, "Start Game").click();
+  await forceDice(page, 4, 5);
+  await button(page, "Roll the Dice").click();
+  await expect(page.locator(".dsum")).toHaveText("9"); // rolled, still walking
+  await button(page, "Save & Leave").click();
+  await button(page, "Continue Game").click();
+  await expect(dialog(page)).toContainText("Madrid");
+  await expect(button(page, "Roll the Dice")).toBeDisabled();
+});
+
 test("finish, results, statistics, Last Results, Play Again", async ({ page }) => {
   await page.goto("/#play");
   await page.getByText("Local Multiplayer").click();

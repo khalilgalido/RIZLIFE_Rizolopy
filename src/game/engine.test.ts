@@ -172,6 +172,16 @@ describe("quiz", () => {
   });
 });
 
+describe("playOut", () => {
+  it("ends where walking the roll step by step ends", () => {
+    const g = E.settleDice(E.beginRoll(standing(0)), () => 0.7); // 5 + 5
+    let walked = g;
+    for (let k = 0; k < 10; k++) walked = E.step(walked);
+    expect(E.playOut(g, { showRent: true, rng: never })).toEqual(land(walked));
+    expect(walked.ps[0].pos).toBe(10);
+  });
+});
+
 describe("bankruptcy", () => {
   it("gives the owner only what the visitor has; no money appears from nowhere", () => {
     const i = at("Madrid"),
