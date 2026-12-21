@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Rizalopoly</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=EB+Garamond:wght@400;500;700&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
+<style>
+:root{--parch:#F3E9D2;--ant:#E6D5B8;--bur:#702F36;--grn:#29483B;--gold:#B08A45;--glt:#D8B66A;--wal:#463329;--ink:#29251F;
+--disp:"Playfair Display",Georgia,serif;--body:"EB Garamond",Georgia,serif;--lab:"IM Fell English SC",Georgia,serif;
+--tex:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .27 0 0 0 0 .2 0 0 0 0 .14 0 0 0 .1 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--tex),radial-gradient(ellipse at 50% 0,#F3E9D2,#E6D5B8 70%,#D6C29C);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.35;min-height:100vh}
+h1,h2,h3,.disp{font-family:var(--disp);margin:0}h2{font-weight:600}
+.lab{font-family:var(--lab);letter-spacing:.08em;text-transform:uppercase;font-size:.78rem;color:var(--gold)}
+button{font:inherit;font-family:var(--lab);letter-spacing:.07em;font-size:.95rem;cursor:pointer;border:1px solid var(--gold);background:var(--bur);color:var(--parch);padding:.5em 1.2em;border-radius:2px;box-shadow:inset 0 0 0 2px var(--bur),inset 0 0 0 3px var(--gold);transition:transform .15s,filter .15s}
+button:hover:not(:disabled){filter:brightness(1.18);transform:translateY(-1px)}button:disabled{opacity:.4;cursor:not-allowed}
+button.alt{background:var(--grn);box-shadow:inset 0 0 0 2px var(--grn),inset 0 0 0 3px var(--gold)}
+button.ghost{background:transparent;color:var(--wal);border-color:var(--wal);box-shadow:inset 0 0 0 2px var(--parch),inset 0 0 0 3px var(--wal)}
+button.ghost.on{background:var(--wal);color:var(--parch)}
+button.play{background:var(--glt);color:var(--ink);font-size:1.45rem;padding:.55em 1.8em;box-shadow:inset 0 0 0 2px var(--glt),inset 0 0 0 4px var(--bur);animation:breathe 2.8s ease-in-out infinite}
+@keyframes breathe{50%{box-shadow:inset 0 0 0 2px var(--glt),inset 0 0 0 4px var(--bur),0 0 18px 2px rgba(216,182,106,.55)}}
+.wrap{max-width:1200px;margin:0 auto;padding:16px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.rule{display:flex;align-items:center;gap:10px;color:var(--gold);margin:12px 0}.rule:before,.rule:after{content:"";flex:1;border-top:1px solid currentColor;border-bottom:1px solid currentColor;height:4px}.rule i{width:9px;height:9px;background:currentColor;transform:rotate(45deg)}
+.rise{animation:rise .9s both}.d1{animation-delay:.15s}.d2{animation-delay:.3s}.d3{animation-delay:.45s}.d4{animation-delay:.6s}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@keyframes unfold{from{opacity:0;transform:scale(.9) rotate(-2.5deg)}}
+.cover{position:relative;margin:14px auto 28px;background:var(--tex),var(--bur);color:var(--parch);padding:clamp(22px,4vw,48px);border:2px solid var(--gold);box-shadow:0 0 0 3px var(--bur),0 0 0 5px var(--gold),0 0 0 9px var(--wal),0 22px 36px -12px rgba(41,37,31,.6)}
+.cover:before{content:"";position:absolute;inset:9px;border:1px solid var(--gold);pointer-events:none}
+.cn{position:absolute;width:30px;height:30px;border-top:3px solid var(--glt);border-left:3px solid var(--glt);pointer-events:none}.cn:after{content:"";position:absolute;top:5px;left:5px;width:8px;height:8px;background:var(--glt);transform:rotate(45deg)}
+.cn.tr{top:16px;right:16px;transform:rotate(90deg)}.cn.tl{top:16px;left:16px}.cn.bl{bottom:16px;left:16px;transform:rotate(-90deg)}.cn.br{bottom:16px;right:16px;transform:rotate(180deg)}
+.split{display:flex;flex-wrap:wrap;gap:34px;align-items:center;justify-content:center;position:relative}
+.txt{flex:1 1 340px;max-width:540px}.txt .lab{color:var(--glt)}
+.mark{font-size:clamp(2.6rem,8.4vw,5.6rem);font-weight:800;letter-spacing:.09em;color:var(--glt);line-height:1;text-shadow:2px 2px 0 rgba(41,37,31,.55);margin:.15em 0 .1em}
+.tagline{font-family:var(--disp);font-style:italic;font-size:1.4rem;color:var(--parch)}
+.txt p{font-size:1.12rem;opacity:.95}.txt .rule{color:var(--glt)}
+.bd{animation:unfold 1.1s .3s both;--b:min(86vw,84vh,520px)}.bd .board{box-shadow:0 14px 26px -8px rgba(0,0,0,.6)}
+.chap{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin:10px 0 30px;border-top:3px double var(--wal);border-bottom:3px double var(--wal)}
+.chap>div{padding:16px 18px;border-left:1px solid var(--gold)}.chap>div:first-child{border-left:0}
+.chap .rn{font-family:var(--disp);font-size:2.6rem;color:var(--gold);line-height:1}
+.sect{text-align:center;font-size:clamp(1.6rem,4vw,2.3rem);color:var(--bur)}
+.grid8{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:18px;margin:14px 0 30px}
+.pcard{position:relative;background:var(--tex),var(--parch);border:2px solid var(--wal);padding:16px 14px 14px;text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center;transition:transform .2s,box-shadow .2s}
+.pcard:before{content:"";position:absolute;inset:5px;border:1px solid var(--gold);pointer-events:none}
+.pcard:hover{transform:translateY(-5px);box-shadow:0 10px 16px -8px rgba(41,37,31,.5)}
+.pcard.sel{border-color:var(--bur);box-shadow:0 0 0 3px var(--gold),0 10px 18px -8px rgba(41,37,31,.55);transform:translateY(-3px) scale(1.02)}
+.pcard h3{font-size:1.15rem;color:var(--bur)}.pcard small{font-size:.98rem;line-height:1.25}
+.stamp{font-family:var(--lab);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;padding:1px 7px;border:2px double;transform:rotate(-3deg);display:inline-block}
+.stamp.h{color:var(--grn)}.stamp.f{color:var(--bur)}
+.ribbon{position:absolute;top:10px;right:-6px;background:var(--bur);color:var(--parch);font-family:var(--lab);font-size:.7rem;padding:2px 10px;letter-spacing:.1em;z-index:2}
+.med{display:inline-block;position:relative;flex:none;width:var(--s,2.4em);height:var(--s,2.4em);border-radius:50%;overflow:hidden;border:2px solid var(--glt);box-shadow:0 0 0 2px var(--ring,#463329),0 1px 3px rgba(0,0,0,.5);vertical-align:middle}
+.med:after{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-linear-gradient(135deg,rgba(41,37,31,.13) 0 1px,transparent 1px 3px);box-shadow:inset 0 0 8px 2px rgba(41,37,31,.45);pointer-events:none}
+.med.big{--s:112px;height:140px;border-width:3px;margin:2px auto 4px}
+.board{width:var(--b);height:var(--b);display:grid;grid-template:repeat(9,1fr)/repeat(9,1fr);font-size:calc(var(--b)/62);border:3px solid var(--wal);outline:2px solid var(--gold);outline-offset:-9px;background:var(--tex),var(--ant);box-shadow:0 0 0 2px var(--parch),0 0 0 4px var(--wal);color:var(--ink);position:relative;flex:none;padding:8px}
+.board>.cell,.board>.ctr{margin:0}
+.bc{position:absolute;width:3.4em;height:3.4em;border:3px solid var(--gold);pointer-events:none;z-index:3}.bc:after{content:"";position:absolute;width:.9em;height:.9em;background:var(--gold);transform:rotate(45deg)}
+.bc.tl{top:-6px;left:-6px;border-right:0;border-bottom:0}.bc.tl:after{top:.5em;left:.5em}.bc.tr{top:-6px;right:-6px;border-left:0;border-bottom:0}.bc.tr:after{top:.5em;right:.5em}
+.bc.bl{bottom:-6px;left:-6px;border-right:0;border-top:0}.bc.bl:after{bottom:.5em;left:.5em}.bc.br{bottom:-6px;right:-6px;border-left:0;border-top:0}.bc.br:after{bottom:.5em;right:.5em}
+.cell{border:1px solid var(--wal);position:relative;display:flex;flex-direction:column;overflow:hidden;background:rgba(243,233,210,.7);cursor:pointer;text-align:center;line-height:1.05;transition:background .15s}
+.cell:hover{background:#FBF4DF;z-index:2}
+.band{height:17%;flex:none;border-bottom:1px solid var(--ink);box-shadow:inset 0 0 0 1px rgba(243,233,210,.55)}
+.art{flex:1;display:flex;align-items:center;justify-content:center;margin:2px 3px 0;border-radius:50% 50% 8% 8%/60% 60% 8% 8%}
+.ico{width:2.9em;height:2.9em;color:var(--ink)}
+.nm{font-weight:700;font-size:max(6.5px,.82em);padding:0 1px;overflow:hidden;letter-spacing:.01em}
+.pr{font-family:var(--lab);font-size:max(6px,.74em);color:var(--bur);padding-bottom:2px}
+.corner{background:radial-gradient(circle,#FBF4DF,var(--ant));border:2px solid var(--wal)}.corner:before{content:"";position:absolute;inset:3px;border:1px solid var(--gold);pointer-events:none}
+.corner .band{display:none}.corner .ico{width:4.4em;height:4.4em}.corner .nm{font-family:var(--lab);text-transform:uppercase;letter-spacing:.05em;font-size:max(6px,.8em);color:var(--bur)}
+.corner .pr{color:var(--grn)}
+.k0{background:radial-gradient(circle,#F6DFC0,#D9AE86)}.k8{background:radial-gradient(circle,#E3EAD3,#B5C5A5)}.k16{background:radial-gradient(circle,#F7E7B8,#DDBE70)}.k24{background:radial-gradient(circle,#E9DCCB,#C7A9A3)}
+.c-n{background:linear-gradient(var(--parch),#EAD3B4);border-color:var(--bur);color:var(--bur);box-shadow:inset 0 0 0 2px var(--parch),inset 0 0 0 3px var(--bur)}.c-n .ico{color:var(--bur)}.c-n .nm{font-family:var(--lab);letter-spacing:.12em}
+.c-f{background:linear-gradient(#3B2024,#1E1210);border-color:var(--gold);color:var(--glt);box-shadow:inset 0 0 0 2px #2a1618,inset 0 0 0 3px var(--gold)}.c-f .ico{color:var(--glt)}.c-f .nm{font-family:var(--lab);letter-spacing:.12em}
+.tk{position:absolute;left:0;right:0;top:20%;bottom:26%;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:1px;pointer-events:none}
+.tk .med{--s:2.2em;border-width:1.5px}.tk .now{animation:bob .8s infinite alternate}
+@keyframes bob{to{transform:translateY(-3px)}}
+.flag{position:absolute;top:1px;right:3px;width:.9em;height:2.3em;pointer-events:none}.flag:before{content:"";position:absolute;left:0;top:0;width:1px;height:100%;background:var(--ink)}.flag:after{content:"";position:absolute;left:1px;top:0;width:100%;height:55%;background:var(--f);clip-path:polygon(0 0,100% 20%,70% 50%,100% 80%,0 100%);outline:1px solid #0003}
+.ctr{grid-area:2/2/9/9;position:relative;border:2px solid var(--wal);background:#EBDDBD;display:flex;flex-direction:column;align-items:center;justify-content:space-around;text-align:center;overflow:hidden;z-index:0}
+.map{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.plate{background:rgba(243,233,210,.9);border:3px double var(--bur);padding:.3em 1.1em .45em;margin-top:.8em}
+.plate .t{font-family:var(--disp);font-weight:800;font-size:3.9em;letter-spacing:.09em;color:var(--bur);line-height:1}
+.plate .s{font-family:var(--lab);letter-spacing:.2em;text-transform:uppercase;font-size:1.25em;color:var(--grn)}
+.dice{display:flex;gap:1.1em;margin-bottom:1.2em;padding:.5em 1em;background:rgba(41,72,59,.88);border:2px solid var(--gold);border-radius:3px}
+.die{width:5.2em;height:5.2em;filter:drop-shadow(0 2px 2px rgba(0,0,0,.5))}.die.roll{animation:tumble .32s linear infinite}
+@keyframes tumble{to{transform:rotate(360deg)}}
+.game{display:flex;flex-wrap:wrap;gap:22px;justify-content:center;align-items:flex-start;--b:min(94vw,84vh,780px)}
+.game .board{--b:min(94vw,84vh,780px)}
+.side{flex:1 1 320px;max-width:470px;display:flex;flex-direction:column;gap:14px}
+.panel{position:relative;background:var(--tex),var(--parch);border:2px solid var(--wal);padding:14px 16px}.panel:before{content:"";position:absolute;inset:4px;border:1px solid var(--gold);pointer-events:none}
+.panel h3{font-size:1.2rem;color:var(--bur);margin-bottom:4px}
+.pl{display:flex;gap:8px;align-items:center;padding:5px 4px;flex-wrap:wrap;border-bottom:1px solid rgba(70,51,41,.25)}.pl.on{background:rgba(176,138,69,.22);box-shadow:inset 4px 0 0 var(--bur)}.pl.out{opacity:.45;text-decoration:line-through}
+.pl .dots{flex:1;border-bottom:1px dotted var(--wal);margin:0 4px 5px;min-width:10px}
+.bal{font-variant-numeric:tabular-nums;font-weight:700;letter-spacing:.02em}.bal.neg{color:var(--bur)}
+.chip{display:inline-block;width:15px;height:19px;border:1px solid var(--ink);margin:2px 3px 0 0;cursor:pointer;clip-path:polygon(0 0,100% 0,100% 80%,50% 100%,0 80%)}
+.journal{max-height:230px;overflow:auto;border-left:2px double var(--bur);padding-left:10px;font-style:italic;background:repeating-linear-gradient(transparent 0 24px,rgba(112,47,54,.2) 24px 25px)}.journal div{line-height:25px;font-size:1rem}
+summary{cursor:pointer;font-family:var(--disp);font-size:1.2rem;color:var(--bur);font-weight:600}
+.ov{position:fixed;inset:0;background:rgba(41,37,31,.72);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50;overflow:auto}
+.mod{position:relative;background:var(--tex),var(--parch);border:2px solid var(--wal);outline:1px solid var(--gold);outline-offset:-8px;padding:24px 26px;max-width:450px;width:100%;animation:rise .45s both;box-shadow:0 20px 40px -10px #000a}
+.mod.bare{background:none;border:0;outline:0;box-shadow:none;padding:0;max-width:340px;animation:none}
+.mod h2{color:var(--bur);font-size:1.5rem;margin:6px 0}
+.deed{text-align:center}.deed .dband{margin:-24px -26px 12px;padding:6px;color:#fff;font-family:var(--lab);letter-spacing:.2em;text-transform:uppercase;font-size:.85rem;text-shadow:0 1px 2px #000a;border-bottom:2px solid var(--ink)}
+.deed .dart{width:76px;height:76px;margin:6px auto;border:2px double var(--wal);border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--ant)}.deed .ico{width:48px;height:48px}
+.sched{width:100%;border-collapse:collapse;margin:10px 0;text-align:left}.sched td{padding:3px 2px;border-bottom:1px dotted var(--wal)}.sched td+td{text-align:right;font-weight:700}
+.it{font-style:italic;margin:6px 0}
+.cardf{position:relative;aspect-ratio:3/4.2;padding:12px;animation:flip .8s cubic-bezier(.2,.8,.2,1) both;box-shadow:0 20px 40px -8px #000c}
+@keyframes flip{from{transform:perspective(900px) rotateY(-110deg) scale(.8);opacity:0}}
+.cardf .in{height:100%;border:2px solid;padding:12px 14px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;position:relative}
+.cardf .in:before{content:"";position:absolute;inset:3px;border:1px solid;opacity:.7;pointer-events:none}
+.cardf .deck{font-family:var(--disp);font-weight:800;font-size:2.1rem;letter-spacing:.18em;line-height:1}
+.cardf .cmed{width:78px;height:78px;border:2px double;border-radius:50%;display:flex;align-items:center;justify-content:center}.cardf .ico{width:50px;height:50px}
+.cardf h2{font-size:1.2rem;line-height:1.25;color:inherit;margin:2px 0;flex:1;display:flex;align-items:center}
+.cardf .fact{width:100%;padding:8px 10px;border-top:1px solid;font-size:.95rem;line-height:1.25;font-style:italic}.cardf .fact .lab{display:block;font-style:normal;margin-bottom:2px}
+.cn2{background:var(--tex),linear-gradient(#FBF1D8,#EBD3AA);color:var(--bur)}.cn2 .in{border-color:var(--bur)}.cn2 .lab{color:var(--gold)}.cn2 .fact{background:rgba(112,47,54,.08);border-color:var(--bur);color:var(--ink)}
+.cf2{background:var(--tex),linear-gradient(#4A2528,#1C100E);color:var(--glt)}.cf2 .in{border-color:var(--gold)}.cf2 .lab{color:var(--glt)}.cf2 .fact{background:rgba(0,0,0,.3);border-color:var(--gold);color:#E6D5B8}
+.cardf+.row{justify-content:center}
+.exam .opt{display:flex;gap:10px;width:100%;text-align:left;margin-top:8px;background:transparent;color:var(--ink);border-color:var(--wal);box-shadow:none;font-family:var(--body);font-size:1.05rem;letter-spacing:0;padding:.4em .7em}
+.exam .opt b{font-family:var(--disp);color:var(--bur)}.exam .opt.ok{background:var(--grn);color:var(--parch)}.exam .opt.ok b{color:var(--glt)}.exam .opt.bad{background:var(--bur);color:var(--parch)}.exam .opt.bad b{color:var(--glt)}
+.note{margin-top:12px;padding:8px 12px;border-left:3px solid var(--gold);background:rgba(176,138,69,.15);font-style:italic}
+.exam .hd{display:flex;justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:4px;margin-bottom:8px}
+.passport{display:flex;flex-wrap:wrap;gap:20px}.pp{flex:1 1 360px}
+.ticket{border:2px dashed var(--bur);padding:8px 14px;margin:8px 0;display:inline-block;background:rgba(112,47,54,.06)}.ticket b{font-family:var(--disp);font-size:2rem;letter-spacing:.22em;color:var(--bur)}
+input{font:inherit;font-family:var(--lab);letter-spacing:.2em;padding:.4em .7em;border:1px solid var(--wal);background:var(--parch);color:var(--ink);border-radius:2px;text-transform:uppercase}
+.seats{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.seat{width:64px;text-align:center;font-family:var(--lab);font-size:.65rem;letter-spacing:.08em;color:var(--wal)}.seat .ph{width:64px;height:78px;border:2px dashed var(--wal);overflow:hidden;display:flex;align-items:center;justify-content:center;background:rgba(70,51,41,.06);margin-bottom:2px;font-size:1.3rem}.seat .ph svg{width:100%;height:100%}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.prev{flex:0 1 230px;text-align:center}
+.nav{position:relative;display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--tex),var(--bur);border:2px solid var(--gold);box-shadow:0 0 0 2px var(--bur),0 0 0 3px var(--wal);padding:6px 16px;margin:2px 3px 18px}
+.nav button.brand{all:unset;font-family:var(--disp);font-weight:800;letter-spacing:.12em;color:var(--glt);cursor:pointer;font-size:1.15rem}
+.nav .links{display:flex;flex-wrap:wrap;gap:2px 16px;margin-left:auto}
+.nav button.nl{all:unset;box-sizing:border-box;cursor:pointer;font-family:var(--lab);letter-spacing:.07em;font-size:.88rem;color:var(--parch);padding:4px 2px;border-bottom:2px solid transparent;text-transform:uppercase}
+.nav button.nl:hover{color:var(--glt)}.nav button.nl.on{color:var(--glt);border-bottom-color:var(--glt)}.nav button:focus-visible{outline:2px solid var(--glt)}
+.nav.cover{background:none;border:0;box-shadow:none;border-bottom:1px solid var(--gold);padding:4px 0 10px;margin:0 6px 22px;justify-content:center}.nav.cover .links{margin:0 auto;justify-content:center}
+.nav .burger{display:none;color:var(--parch);border-color:var(--gold);box-shadow:none;margin-left:auto}
+@media(max-width:860px){.nav .burger{display:block}.nav .links{display:none;width:100%;flex-direction:column;margin:0}.nav .links.open{display:flex}}
+.pghead{text-align:center;margin:6px 0 16px}.pghead h1{font-size:clamp(2rem,6vw,3.2rem);color:var(--bur);letter-spacing:.05em}
+.foot{max-width:1200px;margin:30px auto 10px;padding:6px 16px 16px;text-align:center;font-size:.95rem;color:var(--wal)}
+select{font:inherit;padding:.3em .5em;border:1px solid var(--wal);background:var(--parch);color:var(--ink);border-radius:2px;max-width:100%}
+.mt{width:96px;height:116px;font-size:12px;cursor:default;flex:none}.mt .ico{width:40px;height:40px}.mt:hover{background:rgba(243,233,210,.7)}.mt.c-n:hover,.mt.c-f:hover{background:inherit}
+.teasers{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin:14px 0 30px}
+button.tease{all:unset;box-sizing:border-box;cursor:pointer;position:relative;background:var(--tex),var(--parch);border:2px solid var(--wal);padding:22px 16px 14px;display:flex;flex-direction:column;gap:6px;transition:transform .2s}
+button.tease:hover{transform:translateY(-4px)}button.tease .band{position:absolute;top:0;left:0;right:0;height:8px}.tease .ico{width:46px;height:46px}.tease em{color:var(--bur);font-family:var(--lab)}
+.split2{display:flex;flex-wrap:wrap;gap:34px;margin:24px 0}.split2>div{flex:1 1 320px}
+.lbt{width:100%;border-collapse:collapse}.lbt td{padding:6px 4px;border-bottom:1px dotted var(--wal)}.lbt td:first-child{font-family:var(--disp);color:var(--gold);font-weight:800;width:2em}.lbt td:last-child{text-align:right;font-weight:700}
+.steps{padding-left:1.3em}.steps li{margin:6px 0}
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:10px 0 20px}
+button.door{all:unset;box-sizing:border-box;cursor:pointer;background:var(--tex),var(--parch);border:2px solid var(--wal);outline:1px solid var(--gold);outline-offset:-7px;padding:20px 18px;display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center;transition:transform .2s}
+button.door:hover{transform:translateY(-4px)}button.door.on{background:var(--tex),var(--bur);color:var(--parch);border-color:var(--gold)}button.door.on .ico{color:var(--glt)}.door .ico{width:54px;height:54px}.door b{font-size:1.25rem}
+.setup{max-width:760px;margin:0 auto}.plist{display:flex;flex-direction:column;gap:8px;margin-top:12px}.prow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-bottom:1px dotted var(--wal);padding-bottom:6px}.nin{flex:1 1 150px;min-width:0;text-transform:none;letter-spacing:0}.nin2{flex:1 1 150px;font-style:italic}
+.sim{margin:0 auto 14px;max-width:760px;border:1px dashed var(--bur);background:rgba(112,47,54,.07);padding:8px 14px;text-align:center;font-size:.98rem}
+.quickwrap{max-width:760px;margin:0 auto 26px}.quick{border:3px double var(--bur);background:var(--tex),var(--parch);padding:16px 22px}.quick h2{color:var(--bur)}.quick ul{padding-left:1.1em;margin:6px 0 0}.quick li{margin:4px 0}
+.spread{display:grid;grid-template-columns:70px 1.2fr 1fr;gap:20px;align-items:center;padding:20px 0;border-top:1px solid var(--gold)}
+.sn{font-family:var(--disp);font-size:3rem;color:var(--gold);text-align:center;line-height:1}.stx h2{color:var(--bur);margin-bottom:4px}.sart{display:flex;justify-content:center;align-items:center;min-height:130px;background:rgba(176,138,69,.1);border:1px solid var(--gold);padding:14px;flex-wrap:wrap;gap:10px}
+.dsm .die{width:64px;height:64px}.rentx{display:flex;align-items:center;gap:16px;text-align:center}.rentx b{font-size:2rem;color:var(--bur)}
+.qex{display:flex;flex-direction:column;gap:4px;font-size:1rem}.ledgerx{width:100%;font-variant-numeric:tabular-nums}.ledgerx>div{display:flex;justify-content:space-between;border-bottom:1px dotted var(--wal);padding:3px 0}
+.cardf.sm{width:210px;aspect-ratio:3/4.6;animation:none;box-shadow:0 8px 14px -6px #0008;padding:8px;font-size:.78rem}.cardf.sm .deck{font-size:1.3rem}.cardf.sm .cmed{width:46px;height:46px}.cardf.sm .ico{width:30px;height:30px}.cardf.sm h2{font-size:.78rem}.cardf.sm .fact{font-size:.7rem;padding:4px 6px}
+@media(max-width:760px){.spread{grid-template-columns:1fr}.sn{text-align:left;font-size:2rem}}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:26px 18px;margin:20px 0}
+button.frame{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px;transition:transform .25s}button.frame:hover{transform:translateY(-6px) rotate(-1deg)}button.frame:focus-visible,button.tp:focus-visible,button.pt:focus-visible,button.door:focus-visible,button.tease:focus-visible{outline:3px solid var(--bur)}
+.frame .med{border-width:4px}.plaque{font-family:var(--disp);font-weight:600;background:var(--wal);color:var(--glt);padding:3px 14px;border:1px solid var(--gold);letter-spacing:.04em}.frame small{font-size:.95rem}
+.dossier{display:flex;flex-wrap:wrap;gap:30px;margin:16px 0;align-items:flex-start}.dport{flex:0 1 270px;text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center}.dport .med{border-width:5px}.dtx{flex:1 1 360px}.dtx h2{color:var(--bur);font-size:2.2rem}.dtx h3{color:var(--bur);margin-top:12px;font-size:1.1rem}.note.alt2{border-left-color:var(--bur);background:rgba(112,47,54,.07)}
+.tl{position:relative;display:flex;gap:0;overflow-x:auto;padding:14px 4px 6px;margin-bottom:12px}.tline{position:absolute;left:0;right:0;top:25px;border-top:2px solid var(--wal);min-width:max-content;width:100%}
+button.tp{all:unset;cursor:pointer;position:relative;flex:1 0 108px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.88rem;line-height:1.1;padding:0 4px}
+.tp i{width:14px;height:14px;border-radius:50%;background:var(--g);border:2px solid var(--parch);box-shadow:0 0 0 1px var(--wal);z-index:1}.tp b{font-family:var(--disp);color:var(--bur);margin-top:4px}.tp.on i{transform:scale(1.5)}.tp.on b{text-decoration:underline}
+.plates{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:6px 0 18px}
+button.pt{all:unset;cursor:pointer;position:relative;box-sizing:border-box;border:1px solid var(--wal);background:rgba(243,233,210,.7);padding:12px 8px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;font-size:.92rem}button.pt .band{position:absolute;top:0;left:0;right:0;height:6px;border:0}button.pt .ico{width:34px;height:34px}button.pt.on{background:var(--wal);color:var(--parch)}button.pt.on .ico{color:var(--glt)}
+.chapter{display:flex;flex-wrap:wrap;gap:24px}.chl{flex:1 1 320px}.chr{flex:1.2 1 360px}.chapter h3{color:var(--bur);margin:12px 0 4px}
+.atlasplate{background:var(--tex),var(--parch);border:2px solid var(--wal);border-top:10px solid;padding:14px 18px}.atlasplate h2{color:var(--bur)}
+.dates{margin:0}.dates>div{display:flex;gap:12px;border-bottom:1px dotted var(--wal);padding:4px 0}.dates dt{flex:0 0 5.2em;font-family:var(--disp);font-weight:800;color:var(--bur)}.dates dd{margin:0}
+.route{width:100%;max-height:150px;background:#EBDDBD;border:2px solid var(--wal)}.rp{cursor:pointer}
+.locd{margin-top:10px;padding:12px 16px;border:1px solid var(--gold);background:rgba(243,233,210,.7)}.locd h3{margin:2px 0}.onboard{display:flex;gap:14px;align-items:center;margin-top:8px}.facts{padding-left:1.1em}.facts li{margin:4px 0}
+.certs{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;align-items:flex-end;margin:20px 0}.cert{position:relative;flex:0 1 260px;text-align:center;background:var(--tex),var(--parch);border:3px double var(--bur);outline:1px solid var(--gold);outline-offset:-9px;padding:26px 18px 18px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.cert.c1{flex-basis:300px;padding-top:34px;border-color:var(--gold);box-shadow:0 0 0 3px var(--bur)}.cert h3{color:var(--bur)}.seal{position:absolute;top:-16px;left:50%;transform:translateX(-50%);width:38px;height:38px;border-radius:50%;background:var(--gold);color:var(--parch);border:3px double var(--wal);font-family:var(--disp);font-weight:800;display:flex;align-items:center;justify-content:center}.cert.c2 .seal{background:#8E8C84}.cert.c3 .seal{background:#8A5A33}
+.tscroll{overflow-x:auto;margin:14px 0}table.rank{width:100%;border-collapse:collapse;min-width:560px}.rank th{font-family:var(--lab);letter-spacing:.07em;text-transform:uppercase;font-size:.8rem;background:var(--wal);color:var(--glt);padding:6px 8px;text-align:left}.rank td{padding:6px 8px;border-bottom:1px dotted var(--wal);vertical-align:middle}.rank tr.you{background:rgba(176,138,69,.22);font-weight:700}
+.reg{background:var(--tex),var(--parch);border:3px double var(--wal);outline:1px solid var(--gold);outline-offset:-9px;padding:26px;max-width:900px;margin:0 auto}.regtop{display:flex;flex-wrap:wrap;gap:26px}.regph{text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center}.fields{flex:1 1 300px}.fl{display:flex;align-items:baseline;gap:6px;padding:5px 0}.fl span{font-family:var(--lab);letter-spacing:.06em;text-transform:uppercase;font-size:.85rem;color:var(--bur)}.fl i{flex:1;border-bottom:1px dotted var(--wal)}.fl b{font-family:var(--disp)}
+.edit{margin-top:18px;padding-top:12px;border-top:2px solid var(--wal)}.edit h3{color:var(--bur)}.avs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}button.av{all:unset;cursor:pointer;padding:4px;border:2px solid transparent;border-radius:50%}button.av.on{border-color:var(--bur)}button.av:focus-visible{outline:3px solid var(--bur)}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px;margin:12px 0}.badge2{text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px}.badge2 svg{width:84px;height:84px}.badge2 b{font-family:var(--disp);color:var(--bur)}.badge2 small{font-size:.9rem;line-height:1.15}.badge2 em{font-size:.82rem;color:var(--gold);font-family:var(--lab)}.badge2.lock svg{filter:grayscale(1) opacity(.45)}.badge2.lock b{color:var(--wal);opacity:.6}
+.setgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-bottom:16px}.swrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dotted var(--wal)}.swrow small{display:block;line-height:1.1}
+button.sw{padding:0;width:56px;height:28px;border-radius:14px;background:var(--wal);box-shadow:none;position:relative;flex:none}button.sw:after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--parch);transition:transform .2s}button.sw.on{background:var(--grn)}button.sw.on:after{transform:translateX(28px)}
+.danger{border-color:var(--bur)}
+.award{position:relative;background:var(--tex),var(--bur);color:var(--parch);text-align:center;padding:32px 20px 24px;border:2px solid var(--gold);box-shadow:0 0 0 3px var(--bur),0 0 0 5px var(--gold),0 0 0 9px var(--wal);margin:10px 8px 26px}.award:before{content:"";position:absolute;inset:9px;border:1px solid var(--gold);pointer-events:none}
+.laurel{position:relative;width:220px;height:220px;margin:6px auto;display:flex;align-items:center;justify-content:center}.laurel svg{position:absolute;inset:0;width:100%;height:100%}.laurel .med{position:relative}
+.wname{color:var(--glt);font-size:clamp(1.8rem,5vw,2.8rem)}.wsub{font-size:1.2rem;margin:4px 0}.meta{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin-top:10px;font-family:var(--lab);letter-spacing:.06em}.meta b{color:var(--glt);margin-left:4px}
+.barrow{display:grid;grid-template-columns:150px 1fr;gap:4px 12px;align-items:center;margin:8px 0}.barrow small{grid-column:2}.bar{height:16px;background:rgba(70,51,41,.15);border:1px solid var(--wal)}.bar div{height:100%}
+.toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:80;background:var(--bur);color:var(--parch);border:2px solid var(--gold);padding:8px 18px;font-family:var(--lab);letter-spacing:.06em;animation:rise .4s both;max-width:92vw;text-align:center}
+.quick .lab{display:block}.hp .pr{visibility:hidden}.hf .flag{display:none}.hn .nm{visibility:hidden}
+body.noanim *,body.noanim *:before,body.noanim *:after{animation:none!important;transition:none!important}body.reduce *{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}
+@media(max-width:560px){.barrow{grid-template-columns:1fr}.barrow small{grid-column:1}.cert{flex-basis:100%}}
+@media(max-width:560px){body{font-size:17px}.deed .dband{margin:-24px -26px 12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head>
+<body><div id="root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.24.7/babel.min.js"></script>
+<script type="text/plain" id="src">
+const {useState,useRef,useEffect}=React;
+// ===== DATA (edit here to add characters, properties, cards, questions) =====
+type Ch={id:string;n:string;e:string;c:string;real:boolean;d:string};
+type Sq={t:"p"|"n"|"f"|"c";n:string;g?:string;pr?:number;d?:string;ic?:string};
+const CH:Ch[]=[
+{id:"rizal",n:"José Rizal",e:"🎓",c:"#6d1a2a",real:true,d:"Physician, writer and national hero from Calamba, Laguna."},
+{id:"bracken",n:"Josephine Bracken",e:"🌹",c:"#1f4d36",real:true,d:"Irish-born companion of Rizal during his exile in Dapitan."},
+{id:"paciano",n:"Paciano",e:"🌾",c:"#7a4a2b",real:true,d:"Rizal’s elder brother and lifelong supporter."},
+{id:"leonor",n:"Leonor Rivera",e:"🎻",c:"#e58fb4",real:true,d:"Rizal’s childhood sweetheart from Camiling, Tarlac."},
+{id:"ibarra",n:"Crisostomo Ibarra",e:"📜",c:"#1f3a7a",real:false,d:"Fictional idealist who returns from Europe in Noli Me Tangere."},
+{id:"clara",n:"Maria Clara",e:"🌸",c:"#b8913a",real:false,d:"Fictional heroine of the Noli, Ibarra’s beloved."},
+{id:"elias",n:"Elias",e:"🛶",c:"#2f7f8f",real:false,d:"Fictional boatman and rebel, loyal friend of Ibarra."},
+{id:"damaso",n:"Padre Damaso",e:"⛪",c:"#3a2a2a",real:false,d:"Fictional domineering friar, antagonist of the Noli."}];
+const GR:Record<string,[string,string,number]>={br:["Early Life","#7a4a2b",60],lb:["Manila Schooling","#7ec8e3",100],pk:["Europe","#e58fb4",140],or:["Germany & Austria","#e8883a",180],rd:["Travels","#c0392b",220],yl:["Exile in Dapitan","#f0c93c",260],gr:["His Novels","#2e7d4f",300],db:["Final Days","#1f3a7a",350]};
+const cnt:Record<string,number>={};
+const P=(n:string,g:string,ic:string,d:string):Sq=>{const k=(cnt[g]=(cnt[g]||0)+1);return{t:"p",n,g,ic,d,pr:GR[g][2]+(k-1)*10}};
+const N:Sq={t:"n",n:"NOLI",ic:"📖"},F:Sq={t:"f",n:"FILI",ic:"🗡️"};
+const C=(n:string,ic:string,d:string):Sq=>({t:"c",n,ic,d});
+const SQ:Sq[]=[C("START","🚩","Pass Start to collect 200 Piso."),
+P("Calamba","br","🏡","Rizal’s birthplace, born 19 June 1861 in this Laguna town."),N,
+P("Biñan","br","✏️","He studied here under Maestro Justiniano Cruz as a boy."),
+P("Ateneo","lb","🎓","He earned his Bachelor of Arts at the Ateneo Municipal de Manila."),
+P("UST","lb","🏛️","He studied at the University of Santo Tomas before leaving for Spain."),F,
+P("Intramuros","lb","🏰","The walled city at the heart of Spanish-era Manila."),
+C("Dapitan Exile","🏝️","A quiet rest by the sea."),
+P("Madrid","pk","🏙️","He studied medicine and philosophy at the Universidad Central."),
+P("Barcelona","pk","⛵","His first stop in Spain after sailing from Manila in 1882."),N,
+P("Paris","pk","🗼","He worked in ophthalmology under Dr. Louis de Wecker in 1885–86."),
+P("Heidelberg","or","🌸","He trained in eye surgery here under Dr. Otto Becker in 1886."),
+P("Berlin","or","🖋️","He finished Noli Me Tangere here; it was published in 1887."),
+P("Leitmeritz","or","🤝","Home of his close friend Ferdinand Blumentritt."),
+C("Café Rest","☕","Rest and chat with fellow Filipinos abroad."),
+P("London","rd","🎡","He annotated Morga’s history at the British Museum."),F,
+P("Ghent","rd","📕","El Filibusterismo was printed here in 1891."),
+P("Hong Kong","rd","⚓","He practiced as an eye doctor here in 1891–92."),
+P("Relief Map","yl","🗺️","He built a relief map of Mindanao in Dapitan’s plaza."),
+P("Talisay Home","yl","🏠","His farmhouse near the shore during his exile in Dapitan."),
+P("Dapitan School","yl","🍎","He taught local boys in Dapitan."),
+C("Quiz Corner","❓","Answer a Rizal question for bonus Piso!"),N,
+P("Noli: San Diego","gr","⛲","The fictional town where Noli Me Tangere takes place."),
+P("Fili: Binondo","gr","💎","Simoun’s jewelry shop was set in Binondo, Manila."),F,
+P("Ibarra’s School","gr","🏫","Ibarra’s dream school for San Diego’s children."),
+P("Fort Santiago","db","🏯","Rizal’s final prison, where he wrote Mi Último Adiós."),
+P("Bagumbayan","db","🌅","Where Rizal was executed on 30 December 1896.")];
+const NOLI=[{t:"You finished a chapter in Berlin. Collect 200 Piso.",a:200,f:"Rizal finished Noli Me Tangere in Berlin in 1887."},
+{t:"Your work on Noli Me Tangere gained recognition. Collect 100 Piso.",a:100,f:"The Noli was printed in Berlin with financial help from Máximo Viola."},
+{t:"A letter of support arrives from Leitmeritz. Collect 75 Piso.",a:75,f:"Rizal and Ferdinand Blumentritt wrote to each other for years."},
+{t:"You tutored fellow students. Collect 50 Piso.",a:50,f:"Rizal was a polyglot who learned many languages."}];
+const FILI=[{t:"Your letter was intercepted. Pay 50 Piso.",a:-50,f:"Rizal’s writings and letters were closely watched by Spanish authorities."},
+{t:"Your plans encountered unexpected obstacles. Pay 100 Piso.",a:-100,f:"Printing El Filibusterismo in Ghent was delayed by lack of funds."},
+{t:"A land dispute hits the family in Calamba. Pay 75 Piso.",a:-75,f:"Rizal’s family was caught up in a land dispute with the friar estate in Calamba."},
+{t:"Passage fare to Hong Kong. Pay 25 Piso.",a:-25,f:"Rizal left for Hong Kong in 1891 and returned to Manila in 1892."}];
+const QZ=[{q:"Where was José Rizal executed?",o:["Fort Santiago","Bagumbayan","Calamba","Dapitan"],a:1,x:"Rizal was shot at Bagumbayan (today’s Luneta) on 30 December 1896."},
+{q:"In which city did Rizal finish writing Noli Me Tangere?",o:["Paris","Madrid","Berlin","London"],a:2,x:"He completed the Noli in Berlin in early 1887."},
+{q:"Where was Rizal exiled from 1892 to 1896?",o:["Dapitan","Cebu","Hong Kong","Zamboanga City"],a:0,x:"He lived in Dapitan, where he taught, farmed and treated patients."},
+{q:"Which Manila school awarded Rizal his Bachelor of Arts?",o:["La Salle","Ateneo Municipal","San Juan de Letran","UP"],a:1,x:"He graduated from the Ateneo Municipal with highest honors."},
+{q:"In which city was El Filibusterismo printed?",o:["Ghent","Barcelona","Heidelberg","Hong Kong"],a:0,x:"It was printed in Ghent, Belgium, in 1891."}];
+// ===== ART: glyph paths (32x32), tile motifs, portraits =====
+const G:Record<string,string>={
+house:"M3 16L16 5 29 16M6 14V27H26V14M13 27V19H19V27M22 8V12",hut:"M2 18L16 6 30 18ZM7 18V26H25V18M13 26V21H19V26M5 29H27M8 26V29M24 26V29",
+pencil:"M6 26L8 20 22 6 26 10 12 24ZM8 20L12 24M20 8L24 12",columns:"M3 12L16 4 29 12ZM6 14V25M12 14V25M20 14V25M26 14V25M3 28H29",
+church:"M5 27V15L16 8 27 15V27ZM16 8V2M14 4H18M13 27V20Q16 16 19 20V27",wall:"M2 26V12H6V9H10V12H14V9H18V12H22V9H26V12H30V26ZM13 26V19Q16 15 19 19V26",
+palace:"M3 26V14H29V26ZM5 14V8L8 5 11 8V14M21 14V8L24 5 27 8V14M12 26V19H20V26M14 14V11H18V14",ship:"M3 20H29L25 26H7ZM16 4V20M16 5L26 16H16M15 8L7 16H15",
+eiffel:"M16 3V8M13 28L16 8 19 28M14 19H18M11 28H21M9 28Q16 14 23 28",castle:"M4 27V12H8V9H12V12H20V9H24V12H28V27ZM13 27V20Q16 16 19 20V27M10 3V9M10 3L15 5 10 7",
+gate:"M3 10H29M5 10V27M10 10V27M15 10V27M20 10V27M25 10V27M3 27H29M3 10V7H29V10M13 7L16 3 19 7",spire:"M10 27V16H22V27ZM12 16L16 4 20 16M14 27V21H18V27M16 4V1",
+clock:"M11 27V10H21V27ZM11 10L16 3 21 10M9 27H23M13 17A3 3 0 1 0 19 17 3 3 0 1 0 13 17M16 15V17H18",gabled:"M3 27V16L7 11 11 16V27M11 27V12L16 6 21 12V27M21 27V16L25 11 29 16V27M3 27H29M14 17H18M14 21H18",
+junk:"M3 21H29L26 26H6ZM15 4V21M15 5L25 8V18L15 19M15 9H25M15 14H25",map:"M3 8L11 5 21 8 29 5V24L21 27 11 24 3 27ZM11 5V24M21 8V27M8 15Q12 11 14 16M17 12Q20 10 24 14",
+gazebo:"M4 12L16 4 28 12ZM7 12V26M12 12V26M20 12V26M25 12V26M3 27H29M16 4V1",gem:"M8 6H24L29 13 16 28 3 13ZM3 13H29M11 6L9 13 16 28M21 6L23 13 16 28M13 6L16 13 19 6",
+school:"M4 27V14H28V27ZM2 14L16 6 30 14M13 27V19H19V27M16 3V6M8 18H11M21 18H24",fort:"M3 27V12H9V8H13V12H19V8H23V12H29V27ZM12 27V19Q16 14 20 19V27M25 8V2L30 4 25 6",
+obelisk:"M2 27H30M12 27L13 9 16 3 19 9 20 27ZM5 27Q5 21 10 21M27 27Q27 21 22 21M16 0V1",
+flag:"M7 29V3M7 4H27L22 10 27 16H7M3 29H12",palm:"M16 27Q15 16 18 8M18 8Q9 6 5 12M18 8Q27 5 29 12M18 8Q18 2 12 2M18 8Q23 4 27 5M3 28Q16 23 29 28",
+cup:"M6 12H22V20Q22 26 14 26 6 26 6 20ZM22 14H26Q28 14 28 18 28 21 22 21M10 5Q12 8 10 10M15 5Q17 8 15 10M4 29H24",quill:"M26 3Q12 6 8 20L6 28 9 25Q14 24 18 20 24 14 26 3ZM8 20L22 8",
+rose:"M12 13A4 4 0 1 0 20 13 4 4 0 1 0 12 13M13 11Q16 8 19 11M16 17V29M16 24Q10 22 9 18 14 18 16 22M16 22Q21 21 23 17 18 17 16 21",lamp:"M11 13H21L19 21H13ZM13 21V25H19V21M16 13V10M16 10Q12 6 16 2 20 6 16 10M10 28H22"};
+const GL:Record<string,string>={Calamba:"house","Biñan":"pencil",Ateneo:"columns",UST:"church",Intramuros:"wall",Madrid:"palace",Barcelona:"ship",Paris:"eiffel",Heidelberg:"castle",Berlin:"gate",Leitmeritz:"spire",London:"clock",Ghent:"gabled","Hong Kong":"junk","Relief Map":"map","Talisay Home":"hut","Dapitan School":"school","Noli: San Diego":"gazebo","Fili: Binondo":"gem","Ibarra’s School":"columns","Fort Santiago":"fort",Bagumbayan:"obelisk",START:"flag","Dapitan Exile":"palm","Café Rest":"cup","Quiz Corner":"quill",NOLI:"rose",FILI:"lamp"};
+const K="#1d1a17";
+const PD:Record<string,{bg:string;sk:string;rx?:number;b:any;f:any}>={
+rizal:{bg:"#29483B",sk:"#E2B78F",b:<><path d="M6 100Q6 70 36 66L50 80 64 66Q94 70 94 100Z" fill={K}/><path d="M40 66L50 84 60 66Z" fill="#F1EAD8"/><path d="M44 71L50 73 44 76ZM56 71L50 73 56 76Z" fill={K}/></>,
+ f:<><path d="M34 44Q32 23 50 23Q68 23 66 44Q63 32 52 31Q41 32 34 44Z" fill={K}/><path d="M43 53Q50 50 57 53Q50 55 43 53Z" fill={K}/></>},
+paciano:{bg:"#463329",sk:"#D9A982",b:<><path d="M6 100Q6 70 34 66L50 76 66 68Q94 72 94 100Z" fill="#3B2A20"/><path d="M42 63V70L50 75 58 70V63Z" fill="#F1EAD8"/><path d="M48 72H52L51 84H49Z" fill={K}/></>,
+ f:<><path d="M34 43Q33 25 50 25Q67 25 66 43Q64 33 50 32Q36 33 34 43Z" fill="#3A3632"/><path d="M42 53Q50 49 58 53Q50 56 42 53Z" fill="#3A3632"/><path d="M45 60Q50 68 55 60Q50 63 45 60Z" fill="#3A3632"/></>},
+bracken:{bg:"#4D6A7A",sk:"#EFCFB0",b:<><ellipse cx="50" cy="19" rx="11" ry="8" fill="#6B4528"/><path d="M6 100Q6 72 34 67L50 74 66 67Q94 72 94 100Z" fill="#EFE6D0"/><path d="M35 67Q50 78 65 67" stroke="#BDB192" fill="none" strokeWidth="3" strokeDasharray="2 2"/><circle cx="50" cy="77" r="2.5" fill="#B08A45"/></>,
+ f:<path d="M33 45Q30 24 50 23Q70 24 67 45Q65 32 50 31Q35 32 33 45Z" fill="#6B4528"/>},
+leonor:{bg:"#8A5A6B",sk:"#E5BF98",b:<><path d="M32 40Q27 80 34 88L42 70H58L66 88Q73 80 68 40Z" fill="#2A1D17"/><path d="M6 100Q6 72 34 67L50 76 66 67Q94 72 94 100Z" fill="#9FB3C4"/><path d="M37 67Q50 83 63 67Z" fill="#F3EAD6"/></>,
+ f:<><path d="M34 43Q32 23 50 23Q68 23 66 43Q58 30 50 30Q42 30 34 43Z" fill="#2A1D17"/><path d="M50 24L41 18V29ZM50 24L59 18V29Z" fill="#702F36"/><circle cx="50" cy="24" r="2.2" fill="#B08A45"/></>},
+ibarra:{bg:"#34363D",sk:"#E0B68E",b:<><path d="M6 100Q6 70 34 66L50 78 66 66Q94 70 94 100Z" fill={K}/><path d="M42 66L50 80 58 66Z" fill="#F1EAD8"/><path d="M45 67H55L52 77H48Z" fill="#000"/></>,
+ f:<><path d="M34 42Q33 31 36 30L37 49ZM66 42Q67 31 64 30L63 49Z" fill="#2A1D17"/><path d="M27 31H73L70 34H30Z" fill={K}/><rect x="36" y="9" width="28" height="22" rx="2" fill={K}/><rect x="36" y="25" width="28" height="4" fill="#702F36"/></>},
+clara:{bg:"#7C4B52",sk:"#E1B58B",b:<><ellipse cx="50" cy="19" rx="10" ry="9" fill="#1B1410"/><path d="M37 16Q50 2 63 16" stroke="#B08A45" fill="none" strokeWidth="2.5"/><path d="M4 100Q8 72 34 67L50 76 66 67Q92 72 96 100Z" fill="#F1E7CF"/><path d="M30 68L50 96 70 68Q50 77 30 68Z" fill="#FBF5E4" stroke="#BDB192" strokeWidth=".8"/><path d="M42 67Q50 75 58 67" stroke="#B08A45" fill="none" strokeWidth="1.2"/></>,
+ f:<><path d="M34 44Q32 24 50 24Q68 24 66 44Q60 31 50 31Q40 31 34 44Z" fill="#1B1410"/><circle cx="34.5" cy="52" r="1.8" fill="#B08A45"/><circle cx="65.5" cy="52" r="1.8" fill="#B08A45"/></>},
+elias:{bg:"#2F6B6B",sk:"#B98558",b:<><path d="M84 22L62 94" stroke="#6B4A2A" strokeWidth="4" strokeLinecap="round"/><ellipse cx="85" cy="15" rx="4" ry="9" transform="rotate(14 85 15)" fill="#6B4A2A"/><path d="M32 42Q27 70 34 80H66Q73 70 68 42Z" fill="#17120E"/><path d="M6 100Q6 72 34 67L50 76 66 67Q94 72 94 100Z" fill="#D3C29A"/><path d="M42 67L50 86 58 67Z" fill="#B98558"/></>,
+ f:<><path d="M33 39Q33 22 50 22Q67 22 67 39Q50 31 33 39Z" fill="#702F36"/><path d="M66 33L75 29 73 41Z" fill="#702F36"/></>},
+damaso:{bg:"#8A7A55",sk:"#D8A07A",rx:18,b:<><path d="M12 100Q8 62 50 58Q92 62 88 100Z" fill="#46301D"/><path d="M6 100Q6 72 34 68L50 74 66 68Q94 72 94 100Z" fill="#5E3B22"/><path d="M30 100L50 80 70 100" stroke="#E8DCC0" fill="none" strokeWidth="2.5"/><path d="M40 69L50 76 60 69Z" fill="#EFE8D2"/><path d="M50 80V92M45 84H55" stroke="#B08A45" strokeWidth="2.5"/></>,
+ f:<><path d="M31 46Q29 38 33 33Q35 44 37 50ZM69 46Q71 38 67 33Q65 44 63 50Z" fill="#6A645C"/><path d="M38 38L47 41M62 38L53 41" stroke="#3a2a22" strokeWidth="2.2" strokeLinecap="round"/><path d="M36 54Q40 63 50 63Q60 63 64 54" stroke="#29251F" fill="none" strokeWidth=".8"/></>}};
+const chOf=(p:any)=>CH.find(x=>x.id===p.cid)||CH.find(x=>x.n===p.n)||CH[0];
+// ===== HELPERS =====
+const sleep=(ms:number)=>new Promise(r=>setTimeout(r,ms));
+const rnd=(a:any[])=>a[Math.floor(Math.random()*a.length)];
+const pos=(i:number):[number,number]=>i<=8?[9,9-i]:i<=16?[9-(i-8),1]:i<=24?[1,1+(i-16)]:[1+(i-24),9];
+const worth=(g:any,p:any)=>p.cash+Object.keys(g.own).filter(k=>g.own[k]===p.id).reduce((s,k)=>s+SQ[+k].pr!,0);
+const piso=(n:number)=>"₱ "+n.toLocaleString()+".00";
+const PIPS:number[][][]=[[],[[5,5]],[[3,3],[7,7]],[[3,3],[5,5],[7,7]],[[3,3],[7,3],[3,7],[7,7]],[[3,3],[7,3],[5,5],[3,7],[7,7]],[[3,2.5],[7,2.5],[3,5],[7,5],[3,7.5],[7,7.5]]];
+// ===== STORAGE, AUDIO, SETTINGS, ACHIEVEMENTS =====
+const LS={get:(k:string,d:any=null)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set:(k:string,v:any)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del:(k:string)=>{try{localStorage.removeItem(k)}catch(e){}}};
+const SET0:any={sfx:true,music:false,anim:true,reduce:false,nAch:true,nTurn:true,nRent:true,iPrice:true,iFlag:true,iName:true};
+const PROF0={name:"Traveller",avatar:"rizal",fav:"rizal"};
+const PROG0:any={games:0,wins:0,noli:0,fili:0,quiz:0,cal:0,euro:0,mag:0};
+const EURO=SQ.map((s,i)=>s.g==="pk"?i:-1).filter(i=>i>=0);
+const ROS=Array.from({length:32},(_,i)=>{const a=i*Math.PI/16,r=i%2?26:30;return (32+r*Math.cos(a)).toFixed(1)+","+(32+r*Math.sin(a)).toFixed(1)}).join(" ");
+let AC:any=null;const ac=()=>{try{AC=AC||new ((window as any).AudioContext||(window as any).webkitAudioContext)();if(AC.state==="suspended")AC.resume();return AC}catch(e){return null}};
+const tone=(f:number,d:number,v=.05,t="sine",at=0)=>{const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.type=t as any;o.frequency.value=f;g.gain.setValueAtTime(v,a.currentTime+at);g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+at+d);o.connect(g);g.connect(a.destination);o.start(a.currentTime+at);o.stop(a.currentTime+at+d)};
+const snd=(k:string)=>{const s=(window as any).__set;if(!s||!s.sfx)return;const m:any={dice:()=>{for(let i=0;i<4;i++)tone(180+i*40,.08,.05,"square",i*.07)},coin:()=>{tone(880,.12,.06,"triangle");tone(1320,.2,.06,"triangle",.1)},card:()=>tone(520,.25,.05),ok:()=>tone(660,.15)};m[k]&&m[k]()};
+let MT:any=null;const music=(on:boolean)=>{if(MT){clearInterval(MT);MT=null}if(!on)return;const sc=[220,247,262,330,392,330,262,247];let i=0;MT=setInterval(()=>{tone(sc[i++%8],1.4,.025);if(i%4===0)tone(sc[(i+3)%8]/2,2,.02)},900)};
+const addProg=(b:any,s:any)=>({...b,noli:b.noli+s.noli,fili:b.fili+s.fili,quiz:b.quiz+s.quiz,cal:b.cal||s.cal,mag:b.mag||s.mag,euro:b.euro||(EURO.every(i=>s.vis.includes(i))?1:0)});
+const ACH=[
+{id:"first",n:"First Steps",d:"Complete your first game.",k:"flag",ok:(p:any)=>p.games>=1},
+{id:"calamba",n:"Anak ng Calamba",d:"Purchase Calamba.",k:"house",ok:(p:any)=>!!p.cal},
+{id:"euro",n:"European Wanderer",d:"Visit all European properties in one game.",k:"ship",ok:(p:any)=>!!p.euro},
+{id:"noli",n:"Noli Reader",d:"Draw five NOLI cards.",k:"rose",ok:(p:any)=>p.noli>=5},
+{id:"fili",n:"Fili Scholar",d:"Draw five FILI cards.",k:"lamp",ok:(p:any)=>p.fili>=5},
+{id:"hist",n:"Historian",d:"Answer ten quiz questions correctly.",k:"columns",ok:(p:any)=>p.quiz>=10},
+{id:"mag",n:"Property Magnate",d:"Own an entire property color group.",k:"gem",ok:(p:any)=>!!p.mag},
+{id:"champ",n:"Rizalopoly Champion",d:"Win your first game.",k:"obelisk",ok:(p:any)=>p.wins>=1}];
+const mkPlayers=(spec:any[],cfg:any)=>spec.map((s:any,i:number)=>{const c=CH.find(x=>x.id===s.cid)||CH[0];return{id:i,n:s.name||c.n,cid:c.id,e:c.e,c:c.c,cash:cfg.cash,pos:0,ai:!!s.ai,out:false,diff:s.diff||"normal",you:!!s.you}});
+const aiBuy=(p:any,s:any,i:number,g:any)=>{const d=p.diff||"normal",pr=s.pr!,tot=SQ.filter(q=>q.g===s.g).length,mine=SQ.filter((q,j)=>q.g===s.g&&g.own[j]===p.id).length;
+ if(d==="easy")return p.cash>pr+50&&Math.random()<.6;
+ if(d==="hard"){const blocked=SQ.some((q,j)=>q.g===s.g&&g.own[j]!=null&&g.own[j]!==p.id);return p.cash>pr+(mine===tot-1?20:mine>0?80:blocked?220:140)}
+ return p.cash>pr+150};
+function finishGame(g:any,cfg:any,init:any[],base:any){
+ const pl=g.ps.map((p:any)=>({...p,worth:p.out?0:worth(g,p),props:Object.keys(g.own).filter(k=>g.own[k]===p.id).map(Number),...g.st[p.id]}));
+ const rank=[...pl].sort((a:any,b:any)=>b.worth-a.worth),w=rank[0],dur=Date.now()-g.t0;
+ const pr=addProg(base,g.st[0]);pr.games=base.games+1;pr.wins=base.wins+(w.id===0?1:0);LS.set("rz_prog",pr);
+ const have=LS.get("rz_ach",{});ACH.forEach(a=>{if(!have[a.id]&&a.ok(pr))have[a.id]=Date.now()});LS.set("rz_ach",have);
+ const me=pl[0],recs=LS.get("rz_games",[]);recs.unshift({ts:Date.now(),mode:cfg.mode,n:pl.length,won:w.id===0,winner:w.n,worth:me.worth,earned:Math.max(0,me.worth-cfg.cash),cid:me.cid,dur});LS.set("rz_games",recs.slice(0,50));
+ const res={pl:rank,w,dur,cfg,init,turns:g.turns||0,unlocked:ACH.filter(a=>have[a.id]>=g.t0).map(a=>a.id),ts:Date.now()};LS.set("rz_last",res);LS.del("rz_save");return res}
+function useExtras(g:any,cfg:any,init:any[],onEnd:(r:any)=>void,set:any,toast:(t:string)=>void){
+ const done=useRef(false),base=useRef(LS.get("rz_prog",PROG0)),prev=useRef(g.turn);
+ useEffect(()=>{if(!g.over)LS.set("rz_save",{g,cfg,init})},[g]);
+ useEffect(()=>{const pr=addProg(base.current,g.st[0]),have=LS.get("rz_ach",{});let ch=false;
+  ACH.forEach(a=>{if(!have[a.id]&&a.ok(pr)){have[a.id]=Date.now();ch=true;if(set.nAch)toast("Achievement unlocked: "+a.n)}});if(ch)LS.set("rz_ach",have)},[g.st]);
+ useEffect(()=>{if(set.nTurn&&g.turn!==prev.current&&!g.over)toast("It is now "+g.ps[g.turn].n+"’s turn");prev.current=g.turn},[g.turn]);
+ useEffect(()=>{if(!g.over||done.current)return;done.current=true;onEnd(finishGame(g,cfg,init,base.current))},[g.over])}
+// ===== CONTENT (editable): characters, archive, timeline, leaderboard =====
+const CHD:Record<string,{cls:string;bio:string;rizal:string;ctx:string;fact:string;note:string}>={
+rizal:{cls:"Historical figure · The national hero",bio:"José Rizal (1861–1896) was born in Calamba, Laguna. A physician, writer and reformer, he studied in Manila, Madrid, Paris and Heidelberg, wrote the novels Noli Me Tangere and El Filibusterismo, and was executed at Bagumbayan on 30 December 1896.",rizal:"He is the heart of the game: every property on the board marks a place in his life or in his novels.",ctx:"Rizal belonged to the Propaganda Movement, a circle of Filipinos in Spain who argued for reforms in the colony.",fact:"Besides medicine and writing, Rizal also practiced sculpture, painting and poetry.",note:"Documented: his dates, travels and writings. Popular portrayal: the dark-coated image comes from photographs; this portrait is a stylized engraving, not a likeness."},
+bracken:{cls:"Historical figure · Rizal’s companion in Dapitan",bio:"Josephine Bracken was born in Hong Kong in 1876 to Irish parents. In 1895 she came to Dapitan with her adoptive father, George Taufer, who sought treatment for his eyes, and she stayed to live with Rizal. She later left the Philippines and died in Hong Kong in 1902.",rizal:"She was Rizal’s companion during the last part of his exile in Dapitan.",ctx:"Some accounts say they were married shortly before his execution; historians debate whether a ceremony took place.",fact:"Accounts say Rizal gave her a copy of the Imitation of Christ as a keepsake before his death.",note:"Documented: her stay in Dapitan and her bond with Rizal. Debated: any marriage. Portrayals vary; this portrait is imagined from period dress."},
+paciano:{cls:"Historical figure · Rizal’s elder brother",bio:"Paciano Rizal Mercado (1851–1930) was about ten years older than José. He studied in Manila under Fr. José Burgos, helped manage the family’s lands, and later served in the revolutionary army in Laguna.",rizal:"He encouraged Rizal’s studies and supported his journey to Spain. Rizal’s letters to him are a key source about Rizal’s life abroad.",ctx:"The 1872 execution of Fr. Burgos and two other priests (GomBurZa) shaped both brothers’ outlook.",fact:"Paciano had studied under Fr. José Burgos, whom Rizal later honored in his dedication of El Filibusterismo.",note:"Documented: his role as brother and supporter. Few portraits exist, so this illustration is imagined from period dress."},
+leonor:{cls:"Historical figure · Rizal’s sweetheart",bio:"Leonor Rivera (1867–1893) came from Camiling, Tarlac. She and Rizal were sweethearts for years and kept in touch by letter while he studied in Europe. In 1891 she married Henry Kipping, an English engineer, and she died in 1893.",rizal:"Rizal wrote to her from Europe; accounts say her mother intercepted letters and discouraged the match.",ctx:"Many readers believe she inspired Maria Clara in the Noli. That is a popular belief, not a proven fact.",fact:"Rizal reportedly met Leonor while living at her family’s home during his student years in Manila.",note:"Documented: the relationship and her later marriage. Popular portrayal: the claim that she is the ‘real’ Maria Clara."},
+ibarra:{cls:"Fictional character · Noli Me Tangere (1887)",bio:"Crisostomo Ibarra returns to the fictional town of San Diego after seven years of study in Europe. He plans to build a school, but his enemies turn the town against him and he is accused of rebellion. In El Filibusterismo, the jeweler Simoun is revealed to be Ibarra in disguise.",rizal:"Ibarra is Rizal’s creation. Some see echoes of Rizal’s European education and reformist ideas in him, but he is not Rizal.",ctx:"His story shows the clash between peaceful reform and radical action that runs through both novels.",fact:"His planned school reflects the belief in education as a path to progress that Rizal himself held.",note:"Fictional. Ibarra never existed; the portrait is imagined as a Europe-educated gentleman in mourning clothes."},
+clara:{cls:"Fictional character · Noli Me Tangere",bio:"María Clara is Ibarra’s beloved. Raised as the daughter of Capitán Tiago, she is in fact the secret daughter of Padre Dámaso. After Ibarra is condemned, she enters a convent.",rizal:"A creation of Rizal. The popular belief that Leonor Rivera inspired her is not proven.",ctx:"The name later became shorthand for a demure ideal of Filipina womanhood, and for a formal style of dress.",fact:"The term ‘María Clara gown’ came into use well after the novel; the dress style itself was worn earlier.",note:"Fictional. The portrait is imagined from the novel and 19th-century fashion."},
+elias:{cls:"Fictional character · Noli Me Tangere",bio:"Elías is a mysterious boatman and fugitive who saves Ibarra’s life and becomes his friend. He believes Spanish rule demands radical change, while Ibarra at first favors reform. Near the end of the Noli he is wounded and dies after helping Ibarra escape.",rizal:"A creation of Rizal who stands for a more radical answer to injustice.",ctx:"Through Elías the novel explores the question of reform versus revolution.",fact:"Elías dies hoping for a dawn he will not live to see, one of the Noli’s best-known passages.",note:"Fictional. The portrait is imagined: a rural boatman of the 1880s."},
+damaso:{cls:"Fictional character · Noli Me Tangere",bio:"Padre Dámaso Verdolagas is a Franciscan friar and former parish priest of San Diego. He is Ibarra’s enemy, treats townspeople arrogantly, and is later revealed to be María Clara’s biological father.",rizal:"Rizal created him to illustrate the friars’ abuses of power as he saw them; the novel angered the religious orders and colonial authorities.",ctx:"The Noli was banned by colonial authorities, and its portrayal of friars drew strong reactions.",fact:"In the Noli, Dámaso is succeeded as parish priest of San Diego by Padre Salví.",note:"Fictional. Dámaso is not a portrait of one real friar; he represents Rizal’s criticism of friar abuses."}};
+const ARCH:{id:string;t:string;g:string;ov:string;ev:string[][];pl:any[];ft:string[]}[]=[
+{id:"early",t:"Early Life",g:"br",ov:"José Protasio Rizal Mercado y Alonso Realonda was born on 19 June 1861 in Calamba, Laguna, the seventh of eleven children. His mother, Teodora Alonso, taught him his first lessons, and in 1870 he was sent to school in Biñan.",ev:[["1861","Born in Calamba, Laguna."],["1870","Begins schooling in Biñan under Justiniano Aquino Cruz."],["1872","The priests Gómez, Burgos and Zamora (GomBurZa) are executed in Manila."]],pl:[["Calamba",0,"His birthplace and family home, a town on the shore of Laguna de Bay."],["Biñan",0,"Rizal studied here from 1870 under the teacher Justiniano Aquino Cruz."]],ft:["Rizal’s mother was well educated for her time and was his first teacher.","Rizal later dedicated El Filibusterismo to the three priests executed in 1872."]},
+{id:"manila",t:"Manila Education",g:"lb",ov:"Rizal entered the Ateneo Municipal de Manila in 1872 and earned his Bachelor of Arts in 1877. He then studied at the University of Santo Tomas, first philosophy and letters and then medicine, before leaving for Spain in 1882. In his day, both schools stood inside the walled city of Intramuros.",ev:[["1872","Enters the Ateneo Municipal de Manila."],["1877","Receives his Bachelor of Arts from the Ateneo."],["1877–78","Enrolls at UST: philosophy and letters, then medicine."],["1882","Leaves for Spain to continue his studies."]],pl:[["Ateneo",0,"The Jesuit-run school where he excelled in his studies and wrote poetry."],["UST",0,"The Dominican-run university where he studied until 1882."],["Intramuros",0,"The walled colonial city, seat of Spanish government and church, which housed both schools in his time."]],ft:["UST moved from Intramuros to its present Sampaloc campus in the 1920s.","Rizal sailed for Spain in 1882 to pursue medicine in Madrid."]},
+{id:"europe",t:"European Travels",g:"pk",ov:"Rizal arrived in Barcelona in 1882 and enrolled at the Universidad Central de Madrid, completing his medical studies in 1884. In 1885–86 he trained in ophthalmology in Paris. He began writing Noli Me Tangere during these years.",ev:[["1882","Arrives in Barcelona, then enrolls in Madrid."],["1884","Completes his medical studies in Madrid."],["1885","Moves to Paris to train under Dr. Louis de Wecker."]],pl:[["Madrid",0,"Where he studied and met other Filipino students and reformers."],["Barcelona",0,"His first stop in Spain after the voyage from Manila in 1882."],["Paris",0,"Where he worked in the eye clinic of Dr. Louis de Wecker in 1885–86."]],ft:["Rizal began drafting Noli Me Tangere while studying in Madrid.","His 1882 voyage passed through the Suez Canal and ports such as Singapore and Naples."]},
+{id:"germany",t:"Germany and Austria",g:"or",ov:"In February 1886 Rizal went to Heidelberg to continue ophthalmology under Dr. Otto Becker. He moved to Berlin in November 1886, where he finished Noli Me Tangere and had it printed in March 1887. That May he visited Leitmeritz, in Bohemia (now Litoměřice, Czech Republic), to meet his friend Ferdinand Blumentritt.",ev:[["1886","Arrives in Heidelberg (February) and moves to Berlin (November)."],["1887","The Noli is printed in Berlin (March); Rizal meets Blumentritt in Leitmeritz (May)."]],pl:[["Heidelberg",0,"Rizal studied eye surgery under Dr. Otto Becker and wrote a poem to the flowers of Heidelberg."],["Berlin",0,"Where he finished the Noli with a loan from his friend Máximo Viola and had it printed."],["Leitmeritz",0,"Home of the teacher and scholar Ferdinand Blumentritt, with whom Rizal had long corresponded."]],ft:["Blumentritt later wrote the prologue to Rizal’s annotated edition of Morga (1890).","Máximo Viola lent Rizal money to print the Noli."]},
+{id:"travels",t:"International Travels",g:"rd",ov:"After the Noli appeared, Rizal returned to the Philippines in 1887 and left again in 1888. He traveled through Hong Kong, Japan and the United States to London, where he annotated Antonio de Morga’s history of the Philippines at the British Museum. El Filibusterismo was printed in Ghent in 1891. He then lived in Hong Kong until June 1892, practicing medicine.",ev:[["1887","Returns to the Philippines (August)."],["1888","Leaves again; reaches London after stops in Hong Kong, Japan and the United States."],["1890","His annotated edition of Morga is published."],["1891","El Filibusterismo is printed in Ghent (September)."],["1891–92","Lives and practices medicine in Hong Kong."],["1892","Returns to Manila (June) and founds La Liga Filipina (July)."]],pl:[["London",0,"Rizal lived here in 1888–89 and studied at the British Museum."],["Ghent",0,"The Belgian city where El Filibusterismo was printed in 1891, where costs were lower."],["Hong Kong",0,"He opened an eye clinic here and drafted rules for La Liga Filipina."]],ft:["Rizal spent several weeks in Japan in 1888.","El Filibusterismo is dedicated to GomBurZa."]},
+{id:"dapitan",t:"Exile in Dapitan",g:"yl",ov:"On 17 July 1892 Rizal arrived in Dapitan, in Mindanao, where he was exiled for four years. He practiced medicine, taught boys, farmed at Talisay and collected scientific specimens. In 1895 he met Josephine Bracken, who had come to Dapitan with her adoptive father.",ev:[["1892","Arrives in Dapitan (17 July)."],["1892–96","Practices medicine, farms and teaches boys."],["1895","Josephine Bracken arrives in Dapitan."],["1896","Leaves Dapitan (31 July) on his way to serve as a doctor in Cuba."]],pl:[["Relief Map",0,"Rizal made a large relief map of Mindanao in Dapitan, still a landmark associated with him."],["Talisay Home",0,"His farm and house at Talisay, where he lived during his exile."],["Dapitan School",0,"Rizal taught local boys languages, sciences and practical skills."]],ft:["A species of flying lizard, Draco rizali, was named for him.","He helped build a water system for Dapitan."]},
+{id:"works",t:"Literary Works",g:"gr",ov:"Rizal wrote two novels, Noli Me Tangere (1887) and El Filibusterismo (1891), criticizing abuses in the colonial Philippines. Their characters and the town of San Diego are fiction, though some settings, such as Manila’s Binondo district, are real places.",ev:[["1887","Noli Me Tangere is printed in Berlin."],["1890","His essay on the Filipino’s supposed indolence appears in La Solidaridad."],["1891","El Filibusterismo is printed in Ghent."]],pl:[["Noli: San Diego",1,"A fictional town invented for the Noli. Readers often compare it to Rizal’s own Calamba."],["Fili: Binondo",2,"Binondo is a real district of Manila. Simoun’s jewelry shop, which the game uses, is fiction set there."],["Ibarra’s School",1,"The school Ibarra plans for San Diego’s children is a fictional project in the Noli."]],ft:["Noli Me Tangere is Latin for ‘Touch me not’, words from the Gospel of John.","Both novels were written in Spanish."]},
+{id:"final",t:"Final Days",g:"db",ov:"Rizal left Dapitan in July 1896. After the Philippine Revolution began in August, he was arrested while sailing to Spain, held in Barcelona, and sent back to Manila. He was tried by a military court, imprisoned in Fort Santiago, and executed at Bagumbayan on 30 December 1896, aged 35.",ev:[["1896","The Revolution begins in late August; Rizal is arrested in October and returned to Manila in November."],["26 Dec 1896","A court-martial finds him guilty of rebellion and sentences him to death."],["30 Dec 1896","Executed by firing squad at Bagumbayan."]],pl:[["Fort Santiago",0,"The old Spanish fort in Intramuros where Rizal was imprisoned and wrote his last poem."],["Bagumbayan",0,"The field, now part of Rizal Park in Manila, where he was executed."]],ft:["Rizal did not title his last poem; the name Mi Último Adiós was added later.","Rizal Day is observed each year on 30 December."]}];
+const TL:[number,string,number][]=[[1861,"Born in Calamba",0],[1872,"Enters the Ateneo",1],[1877,"B.A. from the Ateneo",1],[1882,"Sails for Spain",2],[1886,"Heidelberg and Berlin",3],[1887,"Noli printed",3],[1888,"London",4],[1891,"El Fili printed",4],[1892,"Exiled to Dapitan",5],[1895,"Bracken arrives",5],[1896,"Executed at Bagumbayan",7]];
+const LB=[{n:"Maestro Arsenio",c:"rizal",g:[64,14,4],w:[38,9,3],p:[84200,19800,5400]},{n:"Binibining Salve",c:"clara",g:[58,12,3],w:[31,7,1],p:[71500,15200,2100]},{n:"Kuya Benito",c:"paciano",g:[71,15,5],w:[29,6,2],p:[69800,14100,3300]},{n:"Ate Lorna",c:"bracken",g:[43,9,2],w:[22,5,1],p:[52300,11800,1900]},{n:"Mang Isko",c:"elias",g:[39,8,2],w:[17,3,1],p:[41200,7600,1500]},{n:"Inday Rosa",c:"leonor",g:[36,7,3],w:[15,3,0],p:[36800,6900,900]},{n:"Ginoong Tomas",c:"ibarra",g:[52,10,3],w:[14,2,1],p:[33500,5200,1200]},{n:"Don Lucio",c:"damaso",g:[28,5,1],w:[8,1,0],p:[21400,2800,400]}];
+function lbRows(f:number,prof:any){const mine=LS.get("rz_games",[]),cut=[0,30,7][f]*864e5;const m=mine.filter((x:any)=>!f||Date.now()-x.ts<cut);
+ const rows:any[]=LB.map(r=>({n:r.n,c:r.c,g:r.g[f],w:r.w[f],p:r.p[f]}));rows.push({n:prof.name+" (you)",c:prof.fav,g:m.length,w:m.filter((x:any)=>x.won).length,p:m.reduce((s:number,x:any)=>s+x.earned,0),you:true});
+ return rows.filter(r=>r.g>0).sort((a,b)=>b.w-a.w||b.p-a.p)}
+
+// ===== COMPONENTS =====
+function Ico({k}:{k:string}){return <svg className="ico" viewBox="0 0 32 32"><path d={G[k]} fill="rgba(176,138,69,.3)" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" strokeLinecap="round"/></svg>}
+function Portrait({id}:{id:string}){const d=PD[id];
+ return <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" width="100%" height="100%"><rect width="100" height="100" fill={d.bg}/><circle cx="50" cy="45" r="46" fill="#F3E9D2" opacity=".12"/>{d.b}
+ <rect x="43" y="56" width="14" height="11" fill={d.sk}/><path d="M43 62Q50 68 57 62V67H43Z" fill="#000" opacity=".15"/><ellipse cx="35" cy="45" rx="2.5" ry="4" fill={d.sk}/><ellipse cx="65" cy="45" rx="2.5" ry="4" fill={d.sk}/>
+ <ellipse cx="50" cy="43" rx={d.rx||15} ry="18" fill={d.sk} stroke="#29251F" strokeWidth=".7"/>
+ <g stroke="#29251F" fill="none" strokeWidth="1" strokeLinecap="round"><path d="M40 39Q44 37 47 39M53 39Q56 37 60 39"/><path d="M50 45L48.5 51Q50 52.5 51.5 51" strokeWidth=".8"/><path d="M45.5 56Q50 58.5 54.5 56"/></g>
+ <circle cx="43.5" cy="43" r="1.3" fill="#29251F"/><circle cx="56.5" cy="43" r="1.3" fill="#29251F"/>{d.f}</svg>}
+function Medal({c,s="2.4em",ring,cls="",h}:{c:Ch;s?:string;ring?:string;cls?:string;h?:string}){return <span className={"med "+cls} style={{["--s" as any]:s,["--ring" as any]:ring||"#463329",...(h?{height:h}:{})}}><Portrait id={c.id}/></span>}
+function Die({v,r}:{v:number;r?:boolean}){return <svg className={"die"+(r?" roll":"")} viewBox="0 0 10 10"><rect x=".4" y=".4" width="9.2" height="9.2" rx="1.7" fill="#F6EEDB" stroke="#7a6446" strokeWidth=".4"/><rect x=".9" y=".9" width="8.2" height="8.2" rx="1.3" fill="none" stroke="#D9C9A5" strokeWidth=".3"/>{PIPS[v].map(([x,y],i)=><circle key={i} cx={x} cy={y} r=".85" fill="#29251F"/>)}</svg>}
+function CharCard({c,sel,onSel,open}:{c:Ch;sel?:boolean;onSel?:()=>void;open?:()=>void}){return <div className={"pcard"+(sel?" sel":"")}>{sel&&<span className="ribbon">Chosen</span>}<Medal c={c} cls="big"/><h3>{c.n}</h3><span className={"stamp "+(c.real?"h":"f")}>{c.real?"Historical":"Fictional"}</span><small>{c.d}</small>{onSel&&<button className={sel?"alt":""} onClick={onSel}>{sel?"Selected":"Select Character"}</button>}{open&&<button className="ghost" onClick={open}>View Profile</button>}</div>}
+function WorldMap(){return <svg className="map" viewBox="0 0 100 100" preserveAspectRatio="none">
+ <defs><pattern id="wv" width="6" height="3" patternUnits="userSpaceOnUse"><path d="M0 1.5Q1.5 0 3 1.5T6 1.5" stroke="#463329" strokeOpacity=".22" fill="none" strokeWidth=".3"/></pattern></defs>
+ <rect width="100" height="100" fill="url(#wv)"/><rect x="2" y="2" width="96" height="96" fill="none" stroke="#B08A45" strokeWidth=".6"/><rect x="3.2" y="3.2" width="93.6" height="93.6" fill="none" stroke="#463329" strokeWidth=".3"/>
+ <g fill="#E6D5B8" stroke="#463329" strokeWidth=".5" strokeLinejoin="round"><path d="M48 8L53 6 58 10 56 15 60 19 58 25 53 24 52 30 47 28 44 32 40 29 45 25 42 21 38 22 37 15 42 11Z"/><ellipse cx="40" cy="36" rx="3" ry="4"/><path d="M22 44L25 44 35 62 33 64Z"/><ellipse cx="43" cy="45" rx="4" ry="3.5"/><path d="M50 43L54 46 52 56 49 52Z"/><ellipse cx="57" cy="49" rx="1.5" ry="5"/><ellipse cx="62" cy="45" rx="2.5" ry="5"/><ellipse cx="66" cy="38" rx="4" ry="5"/><circle cx="58" cy="55" r="2"/><path d="M44 60L56 58 66 60 74 64 72 74 66 80 58 78 52 82 48 74 42 68Z"/><circle cx="36" cy="70" r="1"/><circle cx="32" cy="74" r="1"/><circle cx="28" cy="78" r="1"/></g>
+ <path d="M46 25Q34 46 46 64" fill="none" stroke="#702F36" strokeWidth=".6" strokeDasharray="1.6 1.2"/><path d="M38 17Q22 10 8 18" fill="none" stroke="#702F36" strokeWidth=".6" strokeDasharray="1.6 1.2"/><path d="M9 16.5L6.5 18.5 10 19.5" fill="none" stroke="#702F36" strokeWidth=".6"/>
+ <g fontFamily="IM Fell English SC,serif" fill="#463329" fontStyle="italic" fontSize="2.3"><text x="50" y="19" fontSize="2.6" textAnchor="middle">LUZON</text><text x="54" y="42" textAnchor="middle">VISAYAS</text><text x="58" y="70" fontSize="2.6" textAnchor="middle">MINDANAO</text><text x="38" y="26" textAnchor="end">Calamba</text><text x="43" y="64" textAnchor="end">Dapitan</text><text x="7" y="23" fontSize="1.9">to Europe</text></g>
+ <g transform="translate(83 82)"><circle r="10.5" fill="none" stroke="#B08A45" strokeWidth=".5"/><circle r="8" fill="none" stroke="#463329" strokeWidth=".25"/><path d="M0-10L2 -2 10 0 2 2 0 10-2 2-10 0-2-2Z" fill="#702F36" stroke="#29251F" strokeWidth=".3"/><path d="M0-6L1-1 6 0 1 1 0 6-1 1-6 0-1-1Z" fill="#B08A45" transform="rotate(45)"/><text y="-11.5" textAnchor="middle" fontSize="3" fontFamily="Playfair Display,serif" fill="#702F36">N</text></g>
+ <g transform="translate(7 8) scale(.34)" opacity=".75" fill="none" stroke="#702F36" strokeWidth="3"><path d={G.rose}/></g><g transform="translate(8 80) scale(.4)" opacity=".8" fill="none" stroke="#463329" strokeWidth="2.6" strokeLinecap="round"><path d={G.quill}/></g></svg>}
+function Board({ps,own,dice,cur,onSel,rolling}:{ps:any[];own:any;dice?:number[];cur?:number;onSel?:(i:number)=>void;rolling?:boolean}){
+ return <div className="board">{["tl","tr","bl","br"].map(k=><i key={k} className={"bc "+k}/>)}{SQ.map((s,i)=>{const[r,c]=pos(i);const gr=s.g?GR[s.g]:null;const o=own[i];
+ return <div key={i} className={"cell "+(s.t==="c"?"corner k"+i:s.t==="n"?"c-n":s.t==="f"?"c-f":"")} style={{gridRow:r,gridColumn:c}} onClick={()=>onSel&&onSel(i)}>
+ {gr&&<div className="band" style={{background:gr[1]}}/>}<div className="art" style={gr?{background:gr[1]+"33"}:undefined}><Ico k={GL[s.n]}/></div><div className="nm">{s.n}</div>{s.pr&&<div className="pr">₱{s.pr}</div>}{i===0&&<div className="pr">Collect ₱200</div>}{i===24&&<div className="pr">Bonus ₱50</div>}
+ <div className="tk">{ps.filter(p=>p.pos===i&&!p.out).map(p=><Medal key={p.id} c={chOf(p)} ring={p.c} cls={p.id===cur?"now":""}/>)}</div>
+ {o!=null&&<div className="flag" style={{["--f" as any]:ps[o].c}}/>}</div>})}
+ <div className="ctr"><WorldMap/><div className="plate"><div className="t">RIZALOPOLY</div><div className="s">Travel Through History</div></div>{dice&&<div className="dice"><Die v={dice[0]} r={rolling}/><Die v={dice[1]} r={rolling}/></div>}</div></div>}
+function Modal({children,cls=""}:{children:any;cls?:string}){return <div className="ov"><div className={"mod "+cls}>{children}</div></div>}
+function SqInfo({i,g}:{i:number;g:any}){const s=SQ[i],gp=s.g?GR[s.g]:null,o=g.own[i];
+ return <div className="deed"><div className="dband" style={{background:gp?gp[1]:"var(--bur)"}}>{gp?"Title Deed":s.t==="c"?"Special Space":"Card Space"}</div>
+ <div className="lab">{gp?gp[0]:s.t==="n"?"Noli Me Tangere":s.t==="f"?"El Filibusterismo":""}</div><div className="dart"><Ico k={GL[s.n]}/></div><h2>{s.n}</h2>
+ <p className="it">{s.d||(s.t==="n"?"Draw a NOLI card: usually good news.":"Draw a FILI card: beware of trouble.")}</p>
+ {s.pr&&<table className="sched"><tbody><tr><td>Purchase price</td><td>₱{s.pr}</td></tr><tr><td>Rent</td><td>₱{Math.round(s.pr/50)*5}</td></tr><tr><td>Rent with full color group</td><td>₱{Math.round(s.pr/50)*10}</td></tr><tr><td>Owner</td><td>{o!=null?g.ps[o].n:"Unclaimed"}</td></tr></tbody></table>}</div>}
+function Game({init,cfg,resume,onEnd,go,set}:any){
+ const[g,setG]=useState<any>(()=>resume?{...resume,phase:resume.phase==="busy"?"roll":resume.phase}:({ps:init,own:{},turn:0,log:["The game begins. Travel through history!"],dice:[1,1],phase:"roll",modal:null,over:false,quizzed:false,turns:0,t0:Date.now(),st:Object.fromEntries(init.map((p:any)=>[p.id,{rent:0,quiz:0,noli:0,fili:0,vis:[],cal:0,mag:0}]))}));
+ const[sel,setSel]=useState<number|null>(null),[qr,setQr]=useState(false),[toast,setToast]=useState<string|null>(null);const tf=(t:string)=>{setToast(t);setTimeout(()=>setToast((x:any)=>x===t?null:x),2800)};const gr=useRef(g);
+ const up=(f:(n:any)=>void)=>{const n={...gr.current,ps:gr.current.ps.map((p:any)=>({...p})),own:{...gr.current.own},log:[...gr.current.log],st:JSON.parse(JSON.stringify(gr.current.st))};f(n);gr.current=n;setG(n)};
+ const say=(n:any,t:string)=>{n.log.unshift(t);n.log=n.log.slice(0,40)};
+ const bust=(n:any,i:number)=>{if(n.ps[i].cash<0){n.ps[i].out=true;Object.keys(n.own).forEach(k=>{if(n.own[k]===i)delete n.own[k]});say(n,n.ps[i].n+" went bankrupt!")}};
+ const rent=(i:number,o:number)=>{let r=Math.round(SQ[i].pr!/50)*5;if(SQ.every((s,j)=>s.g!==SQ[i].g||gr.current.own[j]===o))r*=2;return r};
+ const closeM=()=>up(n=>{n.phase=n.modal?.back||"end";n.modal=null});
+ const buy=(me:number,i:number)=>up(n=>{const p=n.ps[me];p.cash-=SQ[i].pr;n.own[i]=me;snd("coin");if(SQ[i].n==="Calamba")n.st[me].cal=1;say(n,`${p.n} purchased ${SQ[i].n} for ${SQ[i].pr} Piso.`);if(SQ.every((s,j)=>s.g!==SQ[i].g||n.own[j]===me)){n.st[me].mag=1;say(n,`${p.n} completed ${GR[SQ[i].g!][0]} — rent is doubled!`);}n.modal=null;n.phase="end"});
+ const openQuiz=(back:string,manual:boolean)=>up(n=>{n.modal={k:"quiz",q:rnd(QZ),sel:null,back};if(manual)n.quizzed=true;n.phase="act"});
+ const answer=(j:number)=>up(n=>{const m=n.modal,p=n.ps[n.turn];n.modal={...m,sel:j};if(j===m.q.a){p.cash+=50;n.st[n.turn].quiz++;say(n,`${p.n} answered correctly and earned 50 Piso!`)}else say(n,`${p.n} answered the quiz incorrectly.`)});
+ const endTurn=()=>up(n=>{let t=n.turn;do{t=(t+1)%n.ps.length}while(n.ps[t].out);n.turn=t;n.phase="roll";n.modal=null;n.quizzed=false;n.turns=(n.turns||0)+1;if(n.ps.filter((p:any)=>!p.out).length<2||(cfg.rounds&&n.turns>=cfg.rounds*n.ps.length))n.over=true});
+ function land(me:number){const p=gr.current.ps[me],i=p.pos,s=SQ[i],o=gr.current.own[i];up(n=>{if(!n.st[me].vis.includes(i))n.st[me].vis.push(i)});
+  if(s.t==="p"){
+   if(o==null){up(n=>say(n,`${p.n} landed on ${s.n}.`));
+    if(p.ai){if(aiBuy(p,s,i,gr.current))buy(me,i);else up(n=>{say(n,`${p.n} skipped ${s.n}.`);n.phase="end"})}else up(n=>{n.modal={k:"buy",i};n.phase="act"})}
+   else if(o===me)up(n=>{say(n,`${p.n} landed on their own ${s.n}.`);n.phase="end"});
+   else{const r=rent(i,o);up(n=>{n.ps[me].cash-=r;n.ps[o].cash+=r;n.st[o].rent+=r;say(n,`${p.n} paid ${r} Piso in rent to ${n.ps[o].n} for ${s.n}.`);n.modal=set.nRent?{k:"rent",i,o,r,me}:null;n.phase=set.nRent?"act":"end";bust(n,me)})}}
+  else if(s.t==="n"||s.t==="f"){const c=rnd(s.t==="n"?NOLI:FILI);snd("card");up(n=>{n.ps[me].cash+=c.a;n.st[me][s.t==="n"?"noli":"fili"]++;say(n,`${p.n} drew a ${s.n} card (${c.a>0?"+":""}${c.a} Piso).`);n.modal={k:"card",t:s.t,c};n.phase="act";bust(n,me)})}
+  else if(i===24){if(p.ai){const ok=Math.random()<(({easy:.35,hard:.75} as any)[p.diff]||.5);up(n=>{say(n,`${p.n} ${ok?"answered the quiz and earned 50 Piso.":"missed the quiz question."}`);if(ok){n.ps[me].cash+=50;n.st[me].quiz++}n.phase="end"})}else openQuiz("end",false)}
+  else up(n=>{say(n,`${p.n} landed on ${s.n}.`);n.phase="end"})}
+ async function roll(){if(gr.current.phase!=="roll")return;snd("dice");up(n=>{n.phase="busy"});
+  for(let k=0;k<8;k++){up(n=>{n.dice=[1+(Math.random()*6|0),1+(Math.random()*6|0)]});await sleep(70)}
+  const d=[1+(Math.random()*6|0),1+(Math.random()*6|0)],me=gr.current.turn;up(n=>{n.dice=d;say(n,`${n.ps[me].n} rolled ${d[0]+d[1]}.`)});
+  for(let k=0;k<d[0]+d[1];k++){await sleep(150);up(n=>{const p=n.ps[me];p.pos=(p.pos+1)%32;if(p.pos===0){p.cash+=200;say(n,`${p.n} passed Start and collected 200 Piso.`)}})}
+  await sleep(250);land(me)}
+ const cur=g.ps[g.turn],human=!cur.ai;useExtras(g,cfg,init,onEnd,set,tf);
+ useEffect(()=>{if(!cur.ai||g.over)return;let t:any;
+  if(g.modal)t=setTimeout(closeM,2300);else if(g.phase==="roll")t=setTimeout(roll,900);else if(g.phase==="end")t=setTimeout(endTurn,800);return()=>clearTimeout(t)},[g]);
+ const m=g.modal,rank=[...g.ps].filter((p:any)=>!p.out).sort((a:any,b:any)=>worth(g,b)-worth(g,a));
+ return <div className="wrap"><Nav sc="game" go={go}/><div className="game">
+ <Board ps={g.ps} own={g.own} dice={g.dice} cur={g.turn} onSel={setSel} rolling={g.phase==="busy"}/>
+ <div className="side">
+  <div className="panel"><div className="lab">Now playing</div><div style={{display:"flex",gap:10,alignItems:"center",marginTop:4}}><Medal c={chOf(cur)} s="3.2em" ring={cur.c}/><h3 style={{margin:0}}>{cur.n}{cur.you&&" (you)"}</h3></div>
+   <div className="row"><button disabled={!human||g.phase!=="roll"} onClick={roll}>Roll the Dice</button><button className="alt" disabled={!human||g.phase!=="end"} onClick={endTurn}>End Turn</button><button className="ghost" disabled={!human||g.quizzed||!["roll","end"].includes(g.phase)} onClick={()=>openQuiz(g.phase,true)}>Rizal Quiz</button></div></div>
+  <div className="panel"><h3>Ledger of Players</h3>{g.ps.map((p:any)=><div key={p.id} className={"pl"+(p.id===g.turn?" on":"")+(p.out?" out":"")}><Medal c={chOf(p)} s="2.3em" ring={p.c}/><b>{p.n}{p.you&&" (you)"}</b><span className="dots"/><span className={"bal"+(p.cash<0?" neg":"")}>{piso(p.cash)}</span>
+   <div style={{flexBasis:"100%"}}>{Object.keys(g.own).filter(k=>g.own[k]===p.id).map(k=><i key={k} className="chip" title={SQ[+k].n} style={{background:GR[SQ[+k].g!][1]}} onClick={()=>setSel(+k)}/>)}</div></div>)}</div>
+  <details open className="panel"><summary>Journal of Events</summary><div className="journal">{g.log.map((l:string,i:number)=><div key={i}>{l}</div>)}</div></details>
+  <div className="row"><button className="ghost" onClick={()=>up(n=>{n.over=true})}>Finish Game</button><button className="ghost" onClick={()=>setQr(true)}>Quick Reference</button><button className="ghost" onClick={()=>go("home")}>Save &amp; Leave</button></div></div></div>
+ {qr&&<Modal><Quick/><div className="row"><button onClick={()=>setQr(false)}>Close</button></div></Modal>}{sel!=null&&<Modal><SqInfo i={sel} g={g}/><div className="row" style={{justifyContent:"center"}}><button onClick={()=>setSel(null)}>Close</button></div></Modal>}
+ {m&&!g.over&&m.k==="buy"&&<Modal><SqInfo i={m.i} g={g}/><div className="row" style={{justifyContent:"center"}}><button disabled={cur.cash<SQ[m.i].pr!} onClick={()=>buy(g.turn,m.i)}>Buy Property</button><button className="ghost" onClick={()=>{up(n=>{say(n,`${cur.n} skipped ${SQ[m.i].n}.`)});closeM()}}>Skip</button></div></Modal>}
+ {m&&!g.over&&m.k==="rent"&&<Modal><div className="lab">Notice of Rent Due</div><h2>{SQ[m.i].n}</h2><div className="rule"><i/></div><p><b>{g.ps[m.o].n}</b> holds the deed to this property.</p><p>{g.ps[m.me].n} paid <b>{piso(m.r)}</b> in rent.</p><button onClick={closeM}>Acknowledged</button></Modal>}
+ {m&&!g.over&&m.k==="card"&&<Modal cls="bare"><div className={"cardf "+(m.t==="n"?"cn2":"cf2")}><div className="in"><div className="lab">{m.t==="n"?"Noli Me Tangere":"El Filibusterismo"}</div><div className="deck">{m.t==="n"?"NOLI":"FILI"}</div><div className="cmed"><Ico k={m.t==="n"?"rose":"lamp"}/></div><h2>{m.c.t}</h2><div className="fact"><span className="lab">From the historical record</span>{m.c.f}</div></div></div><div className="row"><button onClick={closeM}>Continue</button></div></Modal>}
+ {m&&!g.over&&m.k==="quiz"&&<Modal cls="exam"><div className="hd"><span className="lab">Rizal Examination</span><span className="lab">Prize ₱50</span></div><div className="lab">Candidate: {cur.n}</div><h2>{m.q.q}</h2>
+  {m.q.o.map((o:string,j:number)=><button key={j} className={"opt"+(m.sel!=null?(j===m.q.a?" ok":j===m.sel?" bad":""):"")} disabled={m.sel!=null} onClick={()=>answer(j)}><b>{"ABCD"[j]}.</b> {o}</button>)}
+  {m.sel!=null&&<><div className="note"><b>{m.sel===m.q.a?"Correct! +50 Piso. ":"Not quite. "}</b>Examiner’s note: {m.q.x}</div><div className="row"><button onClick={closeM}>Continue</button></div></>}</Modal>}
+ {toast&&<div className="toast">{toast}</div>}</div>}
+// ===== NAVIGATION, SHARED PIECES =====
+const NAV=[["home","Home"],["play","Play"],["rules","How to Play"],["people","Characters"],["archive","Historical Archive"],["honors","Leaderboard"],["profile","My Profile"],["prefs","Settings"]];
+const roman=["I","II","III","IV","V","VI","VII","VIII","IX","X"];
+const fmt=(ms:number)=>{const s=Math.round(ms/1000);return Math.floor(s/60)+"m "+s%60+"s"};
+const rentOf=(i:number)=>Math.round(SQ[i].pr!/50)*5;
+function Nav({sc,go,cover}:{sc:string;go:(s:string,a?:any)=>void;cover?:boolean}){const[o,setO]=useState(false),last=!!LS.get("rz_last");
+ return <nav className={"nav"+(cover?" cover":"")}>{!cover&&<button className="brand" onClick={()=>go("home")}>RIZALOPOLY</button>}<button className="burger ghost" onClick={()=>setO(!o)}>{o?"Close":"Menu"}</button>
+ <div className={"links"+(o?" open":"")}>{NAV.map(([k,l])=><button key={k} className={"nl"+(sc===k||(sc==="game"&&k==="play")?" on":"")} onClick={()=>{setO(false);go(k)}}>{l}</button>)}{last&&<button className={"nl"+(sc==="results"?" on":"")} onClick={()=>go("results")}>Last Results</button>}</div></nav>}
+function Foot(){return <footer className="foot"><div className="rule"><i/></div><b className="disp">Rizalopoly</b><p>A student educational project about the life, travels and novels of José Rizal. Historical entries are summaries for learning; fictional characters and places are labelled as fiction. Leaderboard figures are sample data, and online play is a simulation.</p></footer>}
+function Page({sc,go,title,sub,children}:any){return <div className="wrap"><Nav sc={sc} go={go}/>{title&&<header className="pghead"><div className="lab">{sub}</div><h1 className="disp">{title}</h1><div className="rule"><i/></div></header>}{children}</div>}
+function MiniTile({i}:{i:number}){const s=SQ[i],gr=s.g?GR[s.g]:null;return <div className={"mt cell "+(s.t==="c"?"corner":s.t==="n"?"c-n":s.t==="f"?"c-f":"")}>{gr&&<div className="band" style={{background:gr[1]}}/>}<div className="art" style={gr?{background:gr[1]+"33"}:undefined}><Ico k={GL[s.n]}/></div><div className="nm">{s.n}</div>{s.pr&&<div className="pr">₱{s.pr}</div>}</div>}
+const tileIx=(n:string)=>SQ.findIndex(s=>s.n===n);
+function CardView({t,c}:{t:string;c:any}){return <div className={"cardf sm "+(t==="n"?"cn2":"cf2")}><div className="in"><div className="lab">{t==="n"?"Noli Me Tangere":"El Filibusterismo"}</div><div className="deck">{t==="n"?"NOLI":"FILI"}</div><div className="cmed"><Ico k={t==="n"?"rose":"lamp"}/></div><h2>{c.t}</h2><div className="fact"><span className="lab">From the historical record</span>{c.f}</div></div></div>}
+function Badge({a,on,when}:{a:any;on:boolean;when?:number}){return <div className={"badge2"+(on?"":" lock")}><svg viewBox="0 0 64 64"><polygon points={ROS} fill="#B08A45" stroke="#463329" strokeWidth=".8"/><circle cx="32" cy="32" r="21" fill="#702F36" stroke="#F3E9D2" strokeWidth="1.2"/><g transform="translate(16 16)" fill="rgba(243,233,210,.25)" stroke="#F3E9D2" strokeWidth="1.3" strokeLinejoin="round" strokeLinecap="round"><path d={G[a.k]}/></g></svg><b>{a.n}</b><small>{a.d}</small>{on&&when?<em>Earned {new Date(when).toLocaleDateString()}</em>:<em>Locked</em>}</div>}
+function Quick(){return <div className="quick"><div className="lab">Quick Reference</div><h2>The Rules at a Glance</h2><ul>
+<li><b>Turn:</b> roll two dice and move that many spaces clockwise. Doubles are not special.</li>
+<li><b>START:</b> passing or landing on it pays ₱200.</li>
+<li><b>Unowned property:</b> buy it for its price or skip it. There are no auctions.</li>
+<li><b>Owned property:</b> pay the owner rent, about a tenth of the price rounded to the nearest ₱5. Rent doubles if the owner holds the whole color group.</li>
+<li><b>NOLI / FILI:</b> draw a card and follow it at once. NOLI pays you; FILI costs you.</li>
+<li><b>Quiz:</b> the Rizal Quiz button (once per turn) and the Quiz Corner pay ₱50 for a correct answer, with no penalty for a wrong one.</li>
+<li><b>Dapitan Exile and Café Rest:</b> nothing happens.</li>
+<li><b>Bankruptcy:</b> money below ₱0 puts you out and your properties become unowned.</li>
+<li><b>Winning:</b> last player standing, or the highest net worth (cash plus the price of owned properties) when the game ends.</li></ul></div>}
+// ===== HOME =====
+function Landing({go,info,prof}:any){const sv=LS.get("rz_save"),top=lbRows(0,prof).slice(0,3);
+ return <div className="wrap"><section className="cover">{["tl","tr","bl","br"].map(k=><i key={k} className={"cn "+k}/>)}<Nav cover sc="home" go={go}/>
+ <div className="split"><div className="txt"><div className="lab rise">A historical adventure of property &amp; pilgrimage</div>
+ <h1 className="mark rise d1">RIZALOPOLY</h1><div className="tagline rise d2">Travel Through History. Build Your Legacy.</div><div className="rule rise d2"><i/></div>
+ <p className="rise d3">Follow José Rizal from Calamba to Berlin, Ghent, Dapitan and Bagumbayan. Roll the dice, buy the places that shaped his life and novels, draw NOLI and FILI cards, and answer history questions to become the wealthiest player.</p>
+ <div className="row rise d4" style={{alignItems:"center"}}><button className="play" onClick={()=>go("play")}>Play Now</button>{sv&&<button className="alt" onClick={()=>go("game")}>Continue Game</button>}<button className="alt" onClick={()=>go("rules")}>How to Play</button><button onClick={()=>info("about")}>About the Game</button></div></div>
+ <div className="bd"><Board ps={[]} own={{}}/></div></div></section>
+ <div className="chap"><div><div className="rn">I</div><h3>Learn while you play</h3><p>Every property carries a historical note, every card a fact from Rizal’s life.</p></div><div><div className="rn">II</div><h3>Eight groups of places</h3><p>From his childhood home to his final days, the board follows his journey.</p></div><div><div className="rn">III</div><h3>The Rizal Examination</h3><p>Answer questions about his life, travels, schooling and novels to earn bonus Piso.</p></div></div>
+ <h2 className="sect">Dramatis Personae</h2><div className="rule"><i/></div><div className="grid8">{["rizal","bracken","ibarra","clara"].map(id=>{const c=CH.find(x=>x.id===id)!;return <CharCard key={id} c={c} open={()=>go("people",id)}/>})}</div>
+ <div style={{textAlign:"center"}}><button className="ghost" onClick={()=>go("people")}>Meet all eight characters</button></div>
+ <h2 className="sect" style={{marginTop:30}}>From the Historical Archive</h2><div className="rule"><i/></div>
+ <div className="teasers">{[0,3,7].map(i=>{const a=ARCH[i];return <button key={i} className="tease" onClick={()=>go("archive",i)}><span className="band" style={{background:GR[a.g][1]}}/><Ico k={GL[a.pl[0][0]]}/><b className="disp">{a.t}</b><span>{a.ov.slice(0,110)}…</span><em>Open chapter →</em></button>})}</div>
+ <div className="split2"><div><h2 className="sect" style={{textAlign:"left"}}>Hall of Honors</h2><div className="rule"><i/></div><table className="lbt"><tbody>{top.map((r,i)=><tr key={i}><td>{roman[i]}</td><td>{r.n}</td><td>{r.w} wins</td></tr>)}</tbody></table><small><i>Sample data for demonstration.</i></small><div className="row"><button className="ghost" onClick={()=>go("honors")}>Full leaderboard</button></div></div>
+ <div><h2 className="sect" style={{textAlign:"left"}}>How to Play</h2><div className="rule"><i/></div><ol className="steps"><li>Roll two dice and move clockwise.</li><li>Buy the places you land on.</li><li>Collect rent when others land there.</li><li>Draw NOLI and FILI cards; answer quizzes for bonus Piso.</li></ol><div className="row"><button className="ghost" onClick={()=>go("rules")}>Read the rulebook</button></div></div></div></div>}
+// ===== PLAY =====
+function Opt({lab,v,set,opts}:{lab:string;v:any;set:(x:any)=>void;opts:[any,string][]}){return <div style={{marginTop:12}}><div className="lab">{lab}</div><div className="row" style={{marginTop:4}}>{opts.map(([k,l])=><button key={String(k)} className={"ghost"+(v===k?" on":"")} onClick={()=>set(k)}>{l}</button>)}</div></div>}
+function Setup({mode,start,prof}:any){const loc=mode==="local";
+ const[n,setN]=useState(loc?2:3),[names,setNames]=useState([prof.name,"Player 2","Player 3","Player 4","Player 5","Player 6"]),[cids,setCids]=useState<string[]>(()=>[prof.avatar,...CH.map(c=>c.id).filter(x=>x!==prof.avatar)]);
+ const[cash,setCash]=useState(1500),[rounds,setRounds]=useState(20),[diff,setDiff]=useState("normal");
+ const setC=(i:number,v:string)=>setCids(a=>{const b=[...a],j=b.indexOf(v);if(j>=0)b[j]=b[i];b[i]=v;return b});
+ const rnd8=()=>setCids(a=>[a[0],...a.slice(1).sort(()=>Math.random()-.5)]);
+ const go=()=>{const cfg={mode,cash,rounds,diff:loc?"normal":diff};start(mkPlayers(Array.from({length:n}).map((_,i)=>({cid:cids[i],name:i===0||loc?(names[i].trim()||"Player "+(i+1)):undefined,ai:!loc&&i>0,diff,you:!loc&&i===0})),cfg),cfg)};
+ const DH:any={easy:"Buys cautiously and sometimes passes on properties.",normal:"Buys when it keeps a comfortable cash reserve.",hard:"Plans around color groups, keeps a smaller reserve for key properties and answers quizzes well."};
+ return <div className="panel setup"><div className="lab">{loc?"Local multiplayer · one device":"Against the computer"}</div><h2 className="disp" style={{color:"var(--bur)"}}>Set Up the Game</h2><div className="rule"><i/></div>
+ <Opt lab={loc?"Number of players":"Computer opponents"} v={loc?n:n-1} set={x=>setN(loc?x:x+1)} opts={(loc?[2,3,4,5,6]:[1,2,3,4,5]).map(k=>[k,String(k)] as [any,string])}/>
+ <div className="plist">{Array.from({length:n}).map((_,i)=><div className="prow" key={i}><Medal c={CH.find(c=>c.id===cids[i])!} s="3em"/>{(loc||i===0)?<input className="nin" value={names[i]} maxLength={18} onChange={e=>setNames(a=>a.map((x,j)=>j===i?e.target.value:x))}/>:<span className="nin2">Computer {i}</span>}<select value={cids[i]} onChange={e=>setC(i,e.target.value)}>{CH.map(c=><option key={c.id} value={c.id}>{c.n}</option>)}</select></div>)}</div>
+ {!loc&&<div className="row"><button className="ghost" onClick={rnd8}>Shuffle opponents</button></div>}
+ {!loc&&<><Opt lab="Difficulty" v={diff} set={setDiff} opts={[["easy","Easy"],["normal","Normal"],["hard","Hard"]]}/><small>{DH[diff]}</small></>}
+ <Opt lab="Starting balance" v={cash} set={setCash} opts={[[1000,"₱1,000"],[1500,"₱1,500"],[2000,"₱2,000"]]}/>
+ <Opt lab="Game length" v={rounds} set={setRounds} opts={[[10,"Quick · 10 rounds"],[20,"Standard · 20 rounds"],[0,"Open-ended"]]}/><small>A round is one turn for every player. When the limit is reached, the wealthiest player wins.</small>
+ <p><small>Statistics and achievements are recorded for {loc?"Player 1":"you"}.</small></p><div className="row"><button className="play" style={{fontSize:"1.2rem"}} onClick={go}>Start Game</button></div></div>}
+function Lobby({start,prof}:{start:(ps:any[],cfg:any)=>void;prof:any}){
+ const[mode,setMode]=useState("create"),[code,setCode]=useState(()=>"RZL-"+Math.random().toString(36).slice(2,6).toUpperCase()),[inp,setInp]=useState(""),[n,setN]=useState(4),[ch,setCh]=useState(prof.avatar),[ready,setReady]=useState(false),[joined,setJ]=useState(0),[rd,setRd]=useState(0),[inRoom,setIn]=useState(false);
+ const room=mode==="create"||(mode==="join"&&inRoom);
+ useEffect(()=>{if(!room)return;const t=setInterval(()=>setJ(j=>Math.min(j+1,n-1)),1100);return()=>clearInterval(t)},[room,n]);
+ useEffect(()=>{if(rd<joined){const t=setTimeout(()=>setRd(rd+1),700);return()=>clearTimeout(t)}},[rd,joined]);
+ const mk=()=>setCode("RZL-"+Math.random().toString(36).slice(2,6).toUpperCase());
+ const full=rd>=n-1&&room;
+ const go=()=>{const cfg={mode:"online",cash:1500,rounds:20,diff:"normal"};const others=CH.filter(c=>c.id!==ch).sort(()=>Math.random()-.5).slice(0,n-1);start(mkPlayers([{cid:ch,name:prof.name,you:true},...others.map(c=>({cid:c.id,ai:true}))],cfg),cfg)};
+ const me=CH.find(c=>c.id===ch)!,RN=["I","II","III","IV","V","VI"];
+ return <div><div className="sim"><b>Simulated lobby.</b> No connection is made over the internet: the other travellers are computer-controlled stand-ins that “join” automatically.</div>
+ <div className="passport"><div className="panel pp"><div className="lab">Travel Passport · Room Registration</div><h2 className="disp" style={{color:"var(--bur)"}}>Online Room</h2><div className="rule"><i/></div>
+ <div className="tabs">{[["create","Create Room"],["join","Join Room"]].map(([k,l])=><button key={k} className={"ghost"+(mode===k?" on":"")} onClick={()=>{setMode(k);setReady(false);setJ(0);setRd(0);setIn(false);if(k==="create")mk()}}>{l}</button>)}</div>
+ {mode==="create"&&<div><div className="lab" style={{marginTop:10}}>Registration No.</div><div className="ticket"><b>{code}</b></div><div><small>Share this code with friends (simulated).</small></div></div>}
+ {mode==="join"&&<div className="row"><input placeholder="Registration no." value={inp} onChange={e=>setInp(e.target.value.toUpperCase())}/><button disabled={inp.length<4} onClick={()=>setIn(true)}>Join</button></div>}
+ <div className="lab" style={{marginTop:14}}>Number of travellers</div><div className="row" style={{marginTop:4}}>{[2,3,4,5,6].map(k=><button key={k} className={"ghost"+(n===k?" on":"")} style={{padding:".25em .8em"}} onClick={()=>{setN(k);setReady(false)}}>{k}</button>)}</div>
+ <div className="seats">{Array.from({length:n}).map((_,i)=><div className="seat" key={i}><div className="ph">{i===0?<Portrait id={ch}/>:i<=joined?<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#E6D5B8"/><circle cx="50" cy="40" r="16" fill="#B9A584"/><path d="M14 100Q14 68 50 66Q86 68 86 100Z" fill="#B9A584"/></svg>:"…"}</div>Seat {RN[i]}<br/>{i===0?(ready?"Ready":"You"):i<=rd?"Ready":i<=joined?"Joined":"Empty"}</div>)}</div>
+ <small>{full?"All seats filled.":room?"Waiting for travellers to join…":"Create or join a room to begin."}</small>
+ <div className="row"><button className="alt" disabled={!full} onClick={()=>setReady(!ready)}>{ready?"✓ Ready":"Ready"}</button><button className="play" style={{fontSize:"1.1rem"}} disabled={!ready} onClick={go}>Start Game</button></div></div>
+ <div className="prev"><div className="lab">Your identity page</div><CharCard c={me} sel/></div></div>
+ <h3 className="sect" style={{marginTop:16}}>Choose Your Character</h3><div className="rule"><i/></div><div className="grid8">{CH.map(c=><CharCard key={c.id} c={c} sel={ch===c.id} onSel={()=>setCh(c.id)}/>)}</div></div>}
+function Play({go,start,prof}:any){const[mode,setMode]=useState<string|null>(null);
+ return <Page sc="play" go={go} title="Choose Your Game" sub="Three ways to travel through history"><div className="doors">{[["local","Local Multiplayer","Two to six players share one device and take turns.","columns"],["cpu","Play Against Computer","One human against one to five rivals, at three difficulty levels.","castle"],["online","Online Multiplayer","Room codes and a waiting lobby. Simulated for now.","map"]].map(([k,t,d,ic])=><button key={k} className={"door"+(mode===k?" on":"")} onClick={()=>setMode(k)}><Ico k={ic}/><b className="disp">{t}</b><span>{d}</span></button>)}</div>
+ {!mode&&<p style={{textAlign:"center"}}><i>Select a mode to continue. An unfinished game can be resumed from the Home page.</i></p>}
+ {(mode==="local"||mode==="cpu")&&<Setup key={mode} mode={mode} start={start} prof={prof}/>}{mode==="online"&&<Lobby start={start} prof={prof}/>}</Page>}
+// ===== HOW TO PLAY =====
+function Sec({n,t,art,children}:any){return <section className="spread"><div className="sn">{roman[n]}</div><div className="stx"><h2 className="disp">{t}</h2>{children}</div><div className="sart">{art}</div></section>}
+function Rules({go}:any){const mad=tileIx("Madrid"),cal=tileIx("Calamba");
+ return <Page sc="rules" go={go} title="The Rulebook" sub="How to play Rizalopoly"><div className="quickwrap"><Quick/></div>
+ <Sec n={0} t="Objective of the Game" art={<div className="row" style={{justifyContent:"center"}}>{CH.slice(0,3).map(c=><Medal key={c.id} c={c} s="4em"/>)}</div>}><p>Travel around the board buying the places of José Rizal’s life and novels. Collect rent from other players and aim to be the wealthiest traveller when the game ends.</p></Sec>
+ <Sec n={1} t="Setting Up a Game" art={<div className="row" style={{justifyContent:"center"}}>{CH.slice(4,8).map(c=><Medal key={c.id} c={c} s="3.4em"/>)}</div>}><p>Choose a mode on the Play page: local multiplayer (2–6 players on one device), against the computer, or the simulated online lobby. Pick a character, a starting balance (₱1,000, ₱1,500 or ₱2,000) and a game length. Everyone starts on START.</p></Sec>
+ <Sec n={2} t="Understanding the Board" art={<div className="row" style={{justifyContent:"center"}}><MiniTile i={0}/><MiniTile i={cal}/><MiniTile i={2}/><MiniTile i={24}/></div>}><p>The board has 32 spaces: four corners (START, Dapitan Exile, Café Rest and the Quiz Corner), 22 properties in eight color groups, and six card spaces. Each property shows a color band for its group, a small engraving and its price. Click any space to read its history.</p></Sec>
+ <Sec n={3} t="Rolling the Dice and Moving" art={<div className="row" style={{justifyContent:"center",alignItems:"center"}}><div className="dsm"><Die v={4}/></div><div className="dsm"><Die v={3}/></div><span className="disp">= 7</span></div>}><p>On your turn, press Roll the Dice. Your token moves that many spaces clockwise. Example: a roll of 4 and 3 moves you seven spaces from START to Intramuros. Passing or landing on START pays you ₱200. Doubles have no special effect.</p></Sec>
+ <Sec n={4} t="Purchasing Properties" art={<MiniTile i={cal}/>}><p>Landing on an unowned property opens its title deed. Press Buy Property to pay the price (for example, Calamba costs ₱{SQ[cal].pr}) or Skip to leave it for later. There are no auctions, trades or mortgages. Owned properties show a small flag in the owner’s color.</p></Sec>
+ <Sec n={5} t="Paying Rent" art={<div className="rentx"><MiniTile i={mad}/><span>Rent<br/><b className="disp">₱{rentOf(mad)}</b></span></div>}><p>Landing on someone else’s property means paying them rent, which is about one tenth of the price rounded to the nearest ₱5. Madrid costs ₱{SQ[mad].pr}, so its rent is ₱{rentOf(mad)}. If you cannot pay and your money falls below ₱0, you are out of the game.</p></Sec>
+ <Sec n={6} t="Completing Property Groups" art={<div className="row" style={{justifyContent:"center"}}>{["Madrid","Barcelona","Paris"].map(n=><MiniTile key={n} i={tileIx(n)}/>)}</div>}><p>Own every property of one color to double the rent on all of them. Early Life and Final Days have two properties; the other groups have three. For example, with all of Europe, Madrid’s rent rises from ₱{rentOf(mad)} to ₱{rentOf(mad)*2}. Houses and hotels are not part of this version of the game.</p></Sec>
+ <Sec n={7} t="NOLI and FILI Cards" art={<div className="row" style={{justifyContent:"center"}}><CardView t="n" c={NOLI[1]}/><CardView t="f" c={FILI[0]}/></div>}><p>Landing on a NOLI space draws a card that pays you money; a FILI space draws a card that costs you money. The effect is applied immediately, and every card includes a short fact from Rizal’s history.</p></Sec>
+ <Sec n={8} t="Rizal Quiz Bonuses" art={<div className="qex"><div className="lab">Sample question</div><b>{QZ[0].q}</b><span>A. {QZ[0].o[0]}</span><span>B. {QZ[0].o[1]}</span></div>}><p>Once per turn you can press Rizal Quiz (before rolling or after moving) to answer a history question. A correct answer earns ₱50; a wrong answer costs nothing. Landing on the Quiz Corner also asks a question.</p></Sec>
+ <Sec n={9} t="Winning and Losing" art={<div className="ledgerx"><div>Final reckoning</div><div><span>1. Maria Clara</span><b>₱ 2,340.00</b></div><div><span>2. Elias</span><b>₱ 1,905.00</b></div></div>}><p>The game ends when only one player is left, when the chosen number of rounds has been played, or when someone presses Finish Game. Net worth is cash plus the purchase price of owned properties, and the player with the highest net worth wins. A results screen shows rankings and statistics.</p></Sec></Page>}
+// ===== CHARACTERS =====
+function People({go,arg}:any){const[sel,setSel]=useState<string|null>(arg||null);const i=CH.findIndex(c=>c.id===sel),c=CH[i],d=sel?CHD[sel]:null;
+ return <Page sc="people" go={go} title="Dramatis Personae" sub="The people of Rizalopoly">
+ {!c&&<div className="gallery">{CH.map(c=><button key={c.id} className="frame" onClick={()=>setSel(c.id)}><Medal c={c} cls="big"/><span className="plaque">{c.n}</span><span className={"stamp "+(c.real?"h":"f")}>{c.real?"Historical":"Fictional"}</span><small>{c.d}</small></button>)}</div>}
+ {c&&d&&<div className="dossier"><div className="dport"><Medal c={c} s="230px" h="290px" cls="big"/><div className={"stamp "+(c.real?"h":"f")}>{c.real?"Historical figure":"Fictional character"}</div></div>
+ <div className="dtx"><div className="lab">{d.cls}</div><h2 className="disp">{c.n}</h2><div className="rule"><i/></div><p>{d.bio}</p><h3>Connection to José Rizal</h3><p>{d.rizal}</p><h3>Context</h3><p>{d.ctx}</p><div className="note"><b>Did you know?</b> {d.fact}</div><div className="note alt2"><b>{c.real?"Documented and popular accounts":"About this character"}:</b> {d.note}</div>
+ <div className="row"><button className="ghost" onClick={()=>setSel(null)}>All characters</button><button className="ghost" onClick={()=>setSel(CH[(i+7)%8].id)}>← Previous</button><button className="ghost" onClick={()=>setSel(CH[(i+1)%8].id)}>Next →</button></div></div></div>}</Page>}
+// ===== ARCHIVE =====
+function Archive({go,arg}:any){const[ci,setCi]=useState(typeof arg==="number"?arg:0),[pi,setPi]=useState(0);const a=ARCH[ci],pl=a.pl[pi]||a.pl[0],ix=tileIx(pl[0]),n=a.pl.length;
+ const pick=(i:number)=>{setCi(i);setPi(0)};
+ return <Page sc="archive" go={go} title="The Historical Archive" sub="The world of Rizal · atlas and chronicle">
+ <div className="tl"><div className="tline"/>{TL.map(([y,t,c],i)=><button key={i} className={"tp"+(c===ci?" on":"")} style={{["--g" as any]:GR[ARCH[c].g][1]}} onClick={()=>pick(c)}><i/><b>{y}</b><span>{t}</span></button>)}</div>
+ <div className="plates">{ARCH.map((c,i)=><button key={c.id} className={"pt"+(i===ci?" on":"")} onClick={()=>pick(i)}><span className="band" style={{background:GR[c.g][1]}}/><Ico k={GL[c.pl[0][0]]}/><b>{roman[i]}. {c.t}</b></button>)}</div>
+ <div className="chapter"><div className="chl"><div className="atlasplate" style={{borderTopColor:GR[a.g][1]}}><div className="lab">Chapter {roman[ci]}</div><h2 className="disp">{a.t}</h2><p>{a.ov}</p></div>
+ <h3>Dates and events</h3><dl className="dates">{a.ev.map((e,i)=><div key={i}><dt>{e[0]}</dt><dd>{e[1]}</dd></div>)}</dl></div>
+ <div className="chr"><h3>Route and locations</h3><svg className="route" viewBox="0 0 320 100"><path d={a.pl.map((_,i)=>(i?"L":"M")+(40+i*(n>1?240/(n-1):0))+" "+(i%2?64:36)).join(" ")} fill="none" stroke="#702F36" strokeWidth="1.4" strokeDasharray="4 3"/>{a.pl.map((p,i)=>{const x=40+i*(n>1?240/(n-1):0),y=i%2?64:36;return <g key={i} className="rp" onClick={()=>setPi(i)}><circle cx={x} cy={y} r="14" fill={i===pi?"#702F36":"#F3E9D2"} stroke="#463329" strokeWidth="1.5" strokeDasharray={p[1]===1?"3 2":"0"}/><g transform={`translate(${x-9} ${y-9}) scale(.56)`} fill="none" stroke={i===pi?"#F3E9D2":"#29251F"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d={G[GL[p[0]]]}/></g><text x={x} y={y+(i%2?24:-20)} textAnchor="middle" fontSize="9" fontFamily="IM Fell English SC,serif" fill="#463329">{p[0]}</text></g>})}</svg>
+ <div className="locd"><div className="lab">{pl[1]===1?"Fictional place":pl[1]===2?"Real place · fictional scene":"Real place"}</div><h3 className="disp">{pl[0]}</h3><p>{pl[2]}</p>{ix>=0&&<div className="onboard"><MiniTile i={ix}/><span><b>On the game board</b><br/>{GR[a.g][0]} group · ₱{SQ[ix].pr}</span></div>}</div>
+ <h3>Interesting facts</h3><ul className="facts">{a.ft.map((f,i)=><li key={i}>{f}</li>)}</ul>
+ <div className="row"><button className="ghost" disabled={ci===0} onClick={()=>pick(ci-1)}>← Earlier</button><button className="ghost" disabled={ci===7} onClick={()=>pick(ci+1)}>Later →</button></div></div></div></Page>}
+// ===== LEADERBOARD =====
+function Honors({go,prof}:any){const[f,setF]=useState(0),rows=lbRows(f,prof),top=rows.slice(0,3),pct=(r:any)=>r.g?Math.round(r.w/r.g*100):0,order=[1,0,2];
+ return <Page sc="honors" go={go} title="Hall of Honors" sub="Rankings of the finest travellers">
+ <div className="sim"><b>Sample data.</b> There is no online leaderboard yet. The named players are invented for demonstration; the row marked “you” is built from games finished on this device.</div>
+ <div className="row" style={{justifyContent:"center"}}>{["All Time","This Month","This Week"].map((l,i)=><button key={l} className={"ghost"+(f===i?" on":"")} onClick={()=>setF(i)}>{l}</button>)}</div>
+ <div className="certs">{order.map(i=>top[i]&&<div key={i} className={"cert c"+(i+1)}><div className="seal">{roman[i]}</div><div className="lab">Certificate of Honor</div><Medal c={CH.find(c=>c.id===top[i].c)!} cls="big"/><h3 className="disp">{top[i].n}</h3><div className="rule"><i/></div><b>{top[i].w} victories</b><small>{pct(top[i])}% win rate · ₱{top[i].p.toLocaleString()} earned</small></div>)}</div>
+ {!rows.length&&<p style={{textAlign:"center"}}><i>No games in this period yet.</i></p>}
+ <div className="tscroll"><table className="rank"><thead><tr><th>#</th><th>Player</th><th>Games</th><th>Won</th><th>Win %</th><th>Piso earned</th><th>Favorite</th></tr></thead><tbody>{rows.map((r,i)=>{const c=CH.find(x=>x.id===r.c)!;return <tr key={i} className={r.you?"you":""}><td>{i+1}</td><td><Medal c={c} s="1.8em"/> {r.n}</td><td>{r.g}</td><td>{r.w}</td><td>{pct(r)}%</td><td>₱{r.p.toLocaleString()}</td><td>{c.n}</td></tr>})}</tbody></table></div></Page>}
+// ===== PROFILE =====
+function Profile({go,prof,setProf}:any){const recs=LS.get("rz_games",[]),have=LS.get("rz_ach",{}),wins=recs.filter((r:any)=>r.won).length,earned=recs.reduce((s:number,r:any)=>s+r.earned,0),av=CH.find(c=>c.id===prof.avatar)!,fav=CH.find(c=>c.id===prof.fav)!;
+ const[nm,setNm]=useState(prof.name),[saved,setSaved]=useState(false);
+ return <Page sc="profile" go={go} title="Player Record" sub="Registration of the traveller"><div className="reg">
+ <div className="regtop"><div className="regph"><Medal c={av} cls="big" s="140px" h="175px"/><div className="lab">Official portrait</div></div>
+ <div className="fields">{[["Name",prof.name],["Favorite character",fav.n],["Games played",recs.length],["Victories",wins],["Win rate",(recs.length?Math.round(wins/recs.length*100):0)+"%"],["Piso earned (net gains)","₱ "+earned.toLocaleString()],["Achievements",Object.keys(have).length+" of "+ACH.length]].map(([k,v])=><div className="fl" key={String(k)}><span>{k}</span><i/><b>{v}</b></div>)}</div></div>
+ <div className="edit"><h3>Amend the record</h3><div className="row" style={{alignItems:"center"}}><label className="lab">Display name</label><input style={{textTransform:"none",letterSpacing:0}} value={nm} maxLength={18} onChange={e=>{setNm(e.target.value);setSaved(false)}}/><button onClick={()=>{setProf({...prof,name:nm.trim()||"Traveller"});setSaved(true)}}>Save name</button>{saved&&<small>Saved on this device.</small>}</div>
+ <div className="lab" style={{marginTop:10}}>Profile avatar</div><div className="avs">{CH.map(c=><button key={c.id} className={"av"+(prof.avatar===c.id?" on":"")} title={c.n} onClick={()=>setProf({...prof,avatar:c.id})}><Medal c={c} s="3.2em"/></button>)}</div>
+ <div className="row" style={{alignItems:"center"}}><label className="lab">Favorite character</label><select value={prof.fav} onChange={e=>setProf({...prof,fav:e.target.value})}>{CH.map(c=><option key={c.id} value={c.id}>{c.n}</option>)}</select></div></div></div>
+ <h2 className="sect">Recent Games</h2><div className="rule"><i/></div>{recs.length?<div className="tscroll"><table className="rank"><thead><tr><th>Date</th><th>Mode</th><th>Players</th><th>Result</th><th>Winner</th><th>Net worth</th><th>Duration</th></tr></thead><tbody>{recs.slice(0,6).map((r:any,i:number)=><tr key={i}><td>{new Date(r.ts).toLocaleDateString()}</td><td>{({local:"Local",cpu:"Vs. computer",online:"Online (sim.)"} as any)[r.mode]}</td><td>{r.n}</td><td>{r.won?"Victory":"Defeat"}</td><td>{r.winner}</td><td>₱{r.worth.toLocaleString()}</td><td>{fmt(r.dur)}</td></tr>)}</tbody></table></div>:<p style={{textAlign:"center"}}><i>No finished games yet. Complete a game to fill your record.</i></p>}
+ <h2 className="sect" style={{marginTop:24}}>Achievements</h2><div className="rule"><i/></div><div className="badges">{ACH.map(a=><Badge key={a.id} a={a} on={!!have[a.id]} when={have[a.id]}/>)}</div></Page>}
+// ===== SETTINGS =====
+function Sw({on,set,lab,d}:{on:boolean;set:(b:boolean)=>void;lab:string;d?:string}){return <div className="swrow"><div><b>{lab}</b>{d&&<small>{d}</small>}</div><button role="switch" aria-checked={on} className={"sw"+(on?" on":"")} onClick={()=>set(!on)}/></div>}
+function Prefs({go,set,setSet,reset}:any){const[ask,setAsk]=useState(false),u=(k:string)=>(v:boolean)=>setSet({...set,[k]:v});
+ return <Page sc="prefs" go={go} title="Settings" sub="Preferences kept on this device">
+ <div className="setgrid"><div className="panel"><h3>Sound</h3><Sw lab="Sound effects" d="Dice, coins and card sounds." on={set.sfx} set={v=>{setSet({...set,sfx:v});if(v)tone(660,.15)}}/><Sw lab="Music" d="A quiet looping melody (starts after your first click)." on={set.music} set={u("music")}/></div>
+ <div className="panel"><h3>Motion</h3><Sw lab="Animations" d="Page reveals, card flips and dice tumbling." on={set.anim} set={u("anim")}/><Sw lab="Reduced motion" d="Shortens or removes movement effects." on={set.reduce} set={u("reduce")}/></div>
+ <div className="panel"><h3>Game notifications</h3><Sw lab="Achievement alerts" on={set.nAch} set={u("nAch")}/><Sw lab="Turn alerts" d="Announce whose turn it is." on={set.nTurn} set={u("nTurn")}/><Sw lab="Rent notices" d="Show a pop-up when rent is paid." on={set.nRent} set={u("nRent")}/></div>
+ <div className="panel"><h3>Board information</h3><Sw lab="Show property prices" on={set.iPrice} set={u("iPrice")}/><Sw lab="Show owner flags" on={set.iFlag} set={u("iFlag")}/><Sw lab="Show space names" on={set.iName} set={u("iName")}/></div></div>
+ <div className="panel danger"><h3>Local data</h3><p>Profile, achievements, game records, saved game and settings are stored only in this browser.</p><button onClick={()=>setAsk(true)}>Reset all local game data</button></div>
+ {ask&&<Modal><div className="lab">Confirm</div><h2>Erase all local data?</h2><p>This removes your profile, achievements, game records, any saved game and your settings. It cannot be undone.</p><div className="row"><button onClick={()=>{reset();setAsk(false)}}>Erase everything</button><button className="ghost" onClick={()=>setAsk(false)}>Cancel</button></div></Modal>}</Page>}
+// ===== RESULTS =====
+function Results({res,go,start}:any){const[st,setSt]=useState(false),w=res.w,wc=CH.find(c=>c.id===w.cid)!,max=Math.max(1,...res.pl.map((p:any)=>p.worth));
+ return <div className="wrap"><Nav sc="results" go={go}/><section className="award">{["tl","tr","bl","br"].map(k=><i key={k} className={"cn "+k}/>)}
+ <div className="lab" style={{color:"var(--glt)"}}>Certificate of Honor</div><h1 className="mark" style={{fontSize:"clamp(2rem,6vw,3.6rem)"}}>Final Reckoning</h1><div className="rule" style={{color:"var(--glt)"}}><i/></div>
+ <div className="laurel"><svg viewBox="0 0 220 220">{Array.from({length:15}).map((_,i)=>{const a=i*24;return a>20&&a<340?<ellipse key={i} cx="110" cy="22" rx="6" ry="13" transform={`rotate(${a} 110 110)`} fill="#29483B" stroke="#D8B66A" strokeWidth="1"/>:null})}</svg><Medal c={wc} cls="big" s="130px" h="160px" ring="#D8B66A"/></div>
+ <h2 className="disp wname">{w.n}</h2><p className="wsub">is crowned the wealthiest traveller with <b>₱ {w.worth.toLocaleString()}.00</b></p>
+ <div className="meta"><span>Duration <b>{fmt(res.dur)}</b></span><span>Turns played <b>{res.turns}</b></span><span>Mode <b>{({local:"Local",cpu:"Vs. computer",online:"Online (simulated)"} as any)[res.cfg.mode]}</b></span></div></section>
+ <div className="tscroll"><table className="rank"><thead><tr><th>Rank</th><th>Player</th><th>Final wealth</th><th>Properties owned</th><th>Rent collected</th><th>Quiz correct</th><th>Cards drawn</th></tr></thead><tbody>{res.pl.map((p:any,i:number)=><tr key={p.id} className={i===0?"you":""}><td>{roman[i]}</td><td><Medal c={CH.find(c=>c.id===p.cid)!} s="1.8em" ring={p.c}/> {p.n}{p.out?" (bankrupt)":""}</td><td>₱{p.worth.toLocaleString()}</td><td>{p.props.length?p.props.map((k:number)=><i key={k} className="chip" title={SQ[k].n} style={{background:GR[SQ[k].g!][1]}}/>):"—"} {p.props.length}</td><td>₱{p.rent}</td><td>{p.quiz}</td><td>{p.noli+p.fili}</td></tr>)}</tbody></table></div>
+ {res.unlocked.length>0&&<><h3 className="sect" style={{marginTop:20}}>Achievements unlocked</h3><div className="badges">{res.unlocked.map((id:string)=><Badge key={id} a={ACH.find(a=>a.id===id)} on when={res.ts}/>)}</div></>}
+ <div className="row" style={{justifyContent:"center",marginTop:18}}><button className="play" onClick={()=>start(res.init.map((p:any)=>({...p,cash:res.cfg.cash,pos:0,out:false})),res.cfg)}>Play Again</button><button className="alt" onClick={()=>go("home")}>Return Home</button><button className="ghost" onClick={()=>setSt(!st)}>{st?"Hide":"View"} Game Statistics</button></div>
+ {st&&<div className="panel" style={{marginTop:16}}><h3>Game statistics</h3>{res.pl.map((p:any)=><div key={p.id} className="barrow"><span>{p.n}</span><div className="bar"><div style={{width:Math.max(2,p.worth/max*100)+"%",background:p.c}}/></div><small>Cash ₱{p.cash} · Properties ₱{p.worth-p.cash} · NOLI {p.noli} · FILI {p.fili} · Spaces visited {p.vis.length}/32</small></div>)}</div>}</div>}
+
+function App(){
+ const valid=["home","play","rules","people","archive","honors","profile","prefs","game","results"];
+ const fromHash=()=>{const h=(location.hash||"").slice(1);return valid.includes(h)?h:"home"};
+ const[sc,setSc]=useState(fromHash),[arg,setArg]=useState<any>(null),[info,setInfo]=useState<string|null>(null);
+ const[set,setSet]=useState<any>(()=>({...SET0,...LS.get("rz_set",{})})),[prof,setProf]=useState<any>(()=>({...PROF0,...LS.get("rz_prof",{})}));
+ const[gm,setGm]=useState<any>(null),[res,setRes]=useState<any>(()=>LS.get("rz_last"));
+ (window as any).__set=set;
+ useEffect(()=>{LS.set("rz_set",set);document.body.className=[!set.anim?"noanim":"",set.reduce?"reduce":"",!set.iPrice?"hp":"",!set.iFlag?"hf":"",!set.iName?"hn":""].join(" ");music(set.music)},[set]);
+ useEffect(()=>{LS.set("rz_prof",prof)},[prof]);
+ useEffect(()=>{const f=()=>setSc(fromHash());window.addEventListener("hashchange",f);return()=>window.removeEventListener("hashchange",f)},[]);
+ useEffect(()=>{if(sc!=="game")setGm(null)},[sc]);
+ const go=(s:string,a?:any)=>{if(s==="game"&&a==="resume")setGm(null);setSc(s);setArg(a??null);try{window.location.hash=s}catch(e){}window.scrollTo(0,0)};
+ const start=(players:any[],cfg:any)=>{LS.del("rz_save");setGm({init:players,cfg,k:String(Date.now())});go("game")};
+ const reset=()=>{try{Object.keys(localStorage).filter(k=>k.startsWith("rz_")).forEach(k=>localStorage.removeItem(k))}catch(e){}setSet({...SET0});setProf({...PROF0});setRes(null);setGm(null)};
+ const home=<Landing go={(s:string,a?:any)=>go(s,s==="game"?"resume":a)} info={setInfo} prof={prof}/>;
+ let game:any=null;
+ if(sc==="game"){const sv=gm?null:LS.get("rz_save");const src=gm||(sv&&{init:sv.init,cfg:sv.cfg,resume:sv.g,k:"resume"});
+  game=src?<Game key={src.k} init={src.init} cfg={src.cfg} resume={src.resume} set={set} go={go} onEnd={(r:any)=>{setRes(r);setGm(null);go("results")}}/>:home}
+ return <>{sc==="home"&&home}{sc==="play"&&<Play go={go} start={start} prof={prof}/>}{sc==="rules"&&<Rules go={go}/>}{sc==="people"&&<People go={go} arg={arg}/>}{sc==="archive"&&<Archive go={go} arg={arg}/>}{sc==="honors"&&<Honors go={go} prof={prof}/>}{sc==="profile"&&<Profile go={go} prof={prof} setProf={setProf}/>}{sc==="prefs"&&<Prefs go={go} set={set} setSet={setSet} reset={reset}/>}
+ {game}{sc==="results"&&(res?<Results res={res} go={go} start={start}/>:home)}{sc!=="game"&&<Foot/>}
+ {info&&<Modal><div className="lab">Preface</div><h2>About the Game</h2><div className="rule"><i/></div><p>Rizalopoly is a student project that teaches the life, travels and novels of José Rizal through a property-trading board game. It runs entirely in your browser; profiles, records and settings are kept in local storage, and online play is simulated.</p><button onClick={()=>setInfo(null)}>Close</button></Modal>}</>}
+
+ReactDOM.createRoot(document.getElementById("root")!).render(<App/>);
+</script>
+<script>
+try{var c=Babel.transform(document.getElementById('src').textContent,{presets:[['typescript',{isTSX:true,allExtensions:true}],'react']}).code;(0,eval)(c)}catch(e){document.getElementById('root').innerHTML='<pre style="padding:16px;white-space:pre-wrap">'+e+'</pre>'}
+</script>
+</body></html>
