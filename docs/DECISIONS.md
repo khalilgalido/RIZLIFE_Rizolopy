@@ -9,6 +9,13 @@ Choices made while merging, where the brief left room. Each can be changed; the 
 | The latest HTML version at `reference/Rizalopoly.html` | It was not in the repository. The newest copy in Downloads was `Rizalopoly (2).html` of 26 November. It has all pages and storage keys but none of the section 3 fixes | Added unchanged as `reference/Rizalopoly.html`. The section 3 fixes were written from the brief |
 | Their game on `main` | `main` has only `data/`, `docs/RULES.md` and a README. The game is on `origin/release/full-game` | The merge branch starts from `origin/release/full-game` (`8d80d4d`), with `main` merged in |
 
+## Release
+
+| Decision | Why |
+| --- | --- |
+| The pull request goes to `release/full-game`, not to the default branch `main` | The game, its last pull requests and the live site are there. `main` has no game code. See [HANDOFF.md](HANDOFF.md) |
+| The GitHub Pages workflow from the Phaser version was left as it is | It runs only for `main`, and it is not part of this work |
+
 ## Rules
 
 | Decision | Why | To change it |
@@ -49,5 +56,5 @@ Choices made while merging, where the brief left room. Each can be changed; the 
 | Decision | Why |
 | --- | --- |
 | The new game is "Rizalopoly"; the other version keeps "Rizolopy" in its code, storage keys and online rooms | As asked |
-| The rename of the package and the README title is one commit on `chore/rename-rizalopoly`, not merged | As asked |
+| The package and the README title are renamed to Rizalopoly, in one commit of its own | First kept on a separate branch, as asked, and included for the release |
 | Credits for the HTML version are a placeholder in the README | Names were not given |

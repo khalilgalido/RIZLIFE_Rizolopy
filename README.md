@@ -1,6 +1,7 @@
 # Rizalopoly
 
-Two Philippine history board games about the life of José Rizal, made for RIZLIFE:
+Two Philippine history board games about the life of José Rizal, made for RIZLIFE. Play at https://rizolopy.vercel.app (the earlier version is at [/legacy.html](https://rizolopy.vercel.app/legacy.html)).
+
 
 - **Rizalopoly**, the main game: 2 to 6 players on one device or against the computer, with a character gallery, a historical archive, a rulebook, records and achievements.
 - **Rizolopy**, the earlier version: an animated board with auctions, trading, landmarks and real online rooms. Open `legacy.html`, or use the link at the bottom of any Rizalopoly page.
@@ -42,8 +43,6 @@ The browser tests use the installed Chrome. Without it, run `npx playwright inst
 Rizalopoly's online lobby is a **simulation**: the other travellers are computer players, and nothing is sent over the internet. Real online play exists only in Rizolopy.
 
 ## Rizolopy, the earlier version
-
-Live at https://rizolopy.vercel.app
 
 ### Tech
 

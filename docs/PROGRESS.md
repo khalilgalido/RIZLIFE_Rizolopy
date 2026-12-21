@@ -8,8 +8,9 @@
 | 3. Pages, components and the section 3 improvements | done | `f8905dd` |
 | 4. Browser tests, screenshots, layout faults | done | `a08f700` |
 | 5. Audit fixes and fact check | done | `a823344` |
-| 6. Documents and hand-over | done | the commit that adds this file |
+| 6. Documents and hand-over | done | `6d7df38` |
+| 7. Rename included, pull request into `release/full-game` | in review | `40a0874` |
 
 **Last good commit:** the newest one on `merge/rizalopoly-progress`; all checks passed on it.
 
-**Next step:** a person reviews [HANDOFF.md](HANDOFF.md), fills in the credits and decides about merging. Nothing was blocked, so there is no BLOCKERS.md.
+**Next step:** a person reviews the pull request and [HANDOFF.md](HANDOFF.md), fills in the credits and approves the merge. Nothing was blocked, so there is no BLOCKERS.md.

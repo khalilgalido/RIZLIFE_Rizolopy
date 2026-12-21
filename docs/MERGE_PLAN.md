@@ -21,7 +21,7 @@ Branch: `merge/rizalopoly-progress`, created from `origin/release/full-game` at 
 
 ### 0.2 Where "my" game lives
 
-`reference/rizalopoly.html` **does not exist** in this repo. I found three candidates in `C:\Users\Gwyneth\Downloads`:
+`reference/rizalopoly.html` **does not exist** in this repo. I found three candidates in the Downloads folder:
 
 | File | Date | Lines | Matches the description? |
 | --- | --- | --- | --- |

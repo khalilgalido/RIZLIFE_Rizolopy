@@ -1,6 +1,6 @@
 # Hand-over
 
-For the team that takes over the merged game. State of 21 December 2026, branch `merge/rizalopoly-progress`. Nothing has been pushed, and `main` was not touched.
+For the team that takes over the merged game. State of 21 December 2026, branch `merge/rizalopoly-progress`, meant for a pull request into `release/full-game`. `main` was not touched.
 
 ## In short
 
@@ -8,9 +8,11 @@ The HTML version is now a React and TypeScript app and the main page. The Phaser
 
 **Before you merge or publish**
 
-1. **The live site will change.** Vercel builds `dist`, so https://rizolopy.vercel.app will open on the new game, with the Phaser game at `/legacy.html`. Old room links and QR codes (`?room=…`) are passed on to it.
+1. **The live site will change.** Until now https://rizolopy.vercel.app has shown the Phaser game as it is on `release/full-game`. After the merge it is expected to open on the new game, with the Phaser game at `/legacy.html`. Old room links and QR codes (`?room=…`) are passed on to it. Which branch Vercel publishes is a setting in the Vercel project, and we could not look at it.
 2. **Fill in the credits** in the README: "HTML/UI version author(s): TODO confirm names".
 3. **Look at the two rule changes** below, and at the uncertain points in [FACT_CHECK.md](FACT_CHECK.md).
+
+**Why `release/full-game` and not `main`.** `main` is the default branch, but it holds only the `data/` files, a rules plan and a README. The game and its last four pull requests (#7 to #10) are on `release/full-game`. This branch contains everything from both. If it later goes to `main`, note that `.github/workflows/deploy.yml`, which came with the Phaser version, then runs for the first time. It publishes to GitHub Pages, which is not switched on for this repository, so it will fail until someone enables Pages or removes the file.
 
 ## What was merged
 
@@ -62,6 +64,6 @@ About 60 claims were checked. Five texts were wrong and are corrected: Bracken's
 
 ## The rename
 
-Branch `chore/rename-rizalopoly` has one extra commit that changes the package name and the README title to Rizalopoly. It is not merged. Code, storage keys and the online room prefix of the Phaser version keep the old name, so saves and rooms go on working.
+The package name and the README title are now Rizalopoly (commit `40a0874`, first kept apart on `chore/rename-rizalopoly`). The code, storage keys and the online room prefix of the Phaser version, the repository and the web address keep the old name, so saves and rooms go on working.
 
 Assumptions and smaller choices: [DECISIONS.md](DECISIONS.md).
