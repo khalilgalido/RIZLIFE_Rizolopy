@@ -1,0 +1,102 @@
+// Glyph paths on a 32x32 grid (G), and the glyph each board space uses (GL).
+
+export const G: Record<string, string> = {
+  house: "M3 16L16 5 29 16M6 14V27H26V14M13 27V19H19V27M22 8V12",
+  hut: "M2 18L16 6 30 18ZM7 18V26H25V18M13 26V21H19V26M5 29H27M8 26V29M24 26V29",
+  pencil: "M6 26L8 20 22 6 26 10 12 24ZM8 20L12 24M20 8L24 12",
+  columns: "M3 12L16 4 29 12ZM6 14V25M12 14V25M20 14V25M26 14V25M3 28H29",
+  church: "M5 27V15L16 8 27 15V27ZM16 8V2M14 4H18M13 27V20Q16 16 19 20V27",
+  wall: "M2 26V12H6V9H10V12H14V9H18V12H22V9H26V12H30V26ZM13 26V19Q16 15 19 19V26",
+  palace: "M3 26V14H29V26ZM5 14V8L8 5 11 8V14M21 14V8L24 5 27 8V14M12 26V19H20V26M14 14V11H18V14",
+  ship: "M3 20H29L25 26H7ZM16 4V20M16 5L26 16H16M15 8L7 16H15",
+  eiffel: "M16 3V8M13 28L16 8 19 28M14 19H18M11 28H21M9 28Q16 14 23 28",
+  castle: "M4 27V12H8V9H12V12H20V9H24V12H28V27ZM13 27V20Q16 16 19 20V27M10 3V9M10 3L15 5 10 7",
+  gate: "M3 10H29M5 10V27M10 10V27M15 10V27M20 10V27M25 10V27M3 27H29M3 10V7H29V10M13 7L16 3 19 7",
+  spire: "M10 27V16H22V27ZM12 16L16 4 20 16M14 27V21H18V27M16 4V1",
+  clock: "M11 27V10H21V27ZM11 10L16 3 21 10M9 27H23M13 17A3 3 0 1 0 19 17 3 3 0 1 0 13 17M16 15V17H18",
+  gabled: "M3 27V16L7 11 11 16V27M11 27V12L16 6 21 12V27M21 27V16L25 11 29 16V27M3 27H29M14 17H18M14 21H18",
+  junk: "M3 21H29L26 26H6ZM15 4V21M15 5L25 8V18L15 19M15 9H25M15 14H25",
+  map: "M3 8L11 5 21 8 29 5V24L21 27 11 24 3 27ZM11 5V24M21 8V27M8 15Q12 11 14 16M17 12Q20 10 24 14",
+  gazebo: "M4 12L16 4 28 12ZM7 12V26M12 12V26M20 12V26M25 12V26M3 27H29M16 4V1",
+  gem: "M8 6H24L29 13 16 28 3 13ZM3 13H29M11 6L9 13 16 28M21 6L23 13 16 28M13 6L16 13 19 6",
+  school: "M4 27V14H28V27ZM2 14L16 6 30 14M13 27V19H19V27M16 3V6M8 18H11M21 18H24",
+  fort: "M3 27V12H9V8H13V12H19V8H23V12H29V27ZM12 27V19Q16 14 20 19V27M25 8V2L30 4 25 6",
+  obelisk: "M2 27H30M12 27L13 9 16 3 19 9 20 27ZM5 27Q5 21 10 21M27 27Q27 21 22 21M16 0V1",
+  flag: "M7 29V3M7 4H27L22 10 27 16H7M3 29H12",
+  palm: "M16 27Q15 16 18 8M18 8Q9 6 5 12M18 8Q27 5 29 12M18 8Q18 2 12 2M18 8Q23 4 27 5M3 28Q16 23 29 28",
+  cup: "M6 12H22V20Q22 26 14 26 6 26 6 20ZM22 14H26Q28 14 28 18 28 21 22 21M10 5Q12 8 10 10M15 5Q17 8 15 10M4 29H24",
+  quill: "M26 3Q12 6 8 20L6 28 9 25Q14 24 18 20 24 14 26 3ZM8 20L22 8",
+  rose: "M12 13A4 4 0 1 0 20 13 4 4 0 1 0 12 13M13 11Q16 8 19 11M16 17V29M16 24Q10 22 9 18 14 18 16 22M16 22Q21 21 23 17 18 17 16 21",
+  lamp: "M11 13H21L19 21H13ZM13 21V25H19V21M16 13V10M16 10Q12 6 16 2 20 6 16 10M10 28H22",
+};
+export const GL: Record<string, string> = {
+  Calamba: "house",
+  Biñan: "pencil",
+  Ateneo: "columns",
+  UST: "church",
+  Intramuros: "wall",
+  Madrid: "palace",
+  Barcelona: "ship",
+  Paris: "eiffel",
+  Heidelberg: "castle",
+  Berlin: "gate",
+  Leitmeritz: "spire",
+  London: "clock",
+  Ghent: "gabled",
+  "Hong Kong": "junk",
+  "Relief Map": "map",
+  "Talisay Home": "hut",
+  "Dapitan School": "school",
+  "Noli: San Diego": "gazebo",
+  "Fili: Binondo": "gem",
+  "Ibarra’s School": "columns",
+  "Fort Santiago": "fort",
+  Bagumbayan: "obelisk",
+  START: "flag",
+  "Dapitan Exile": "palm",
+  "Café Rest": "cup",
+  "Quiz Corner": "quill",
+  NOLI: "rose",
+  FILI: "lamp",
+};
+
+export const PIPS: number[][][] = [
+  [],
+  [[5, 5]],
+  [
+    [3, 3],
+    [7, 7],
+  ],
+  [
+    [3, 3],
+    [5, 5],
+    [7, 7],
+  ],
+  [
+    [3, 3],
+    [7, 3],
+    [3, 7],
+    [7, 7],
+  ],
+  [
+    [3, 3],
+    [7, 3],
+    [5, 5],
+    [3, 7],
+    [7, 7],
+  ],
+  [
+    [3, 2.5],
+    [7, 2.5],
+    [3, 5],
+    [7, 5],
+    [3, 7.5],
+    [7, 7.5],
+  ],
+];
+
+export const ROS = Array.from({ length: 32 }, (_, i) => {
+  const a = (i * Math.PI) / 16,
+    r = i % 2 ? 26 : 30;
+  return (32 + r * Math.cos(a)).toFixed(1) + "," + (32 + r * Math.sin(a)).toFixed(1);
+}).join(" ");
