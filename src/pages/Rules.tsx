@@ -29,7 +29,7 @@ export function Rules({ go }: { go: Go }) {
   const mad = tileIx("Madrid"),
     cal = tileIx("Calamba");
   return (
-    <Page sc="rules" go={go} title="The Rulebook" sub="How to play Rizalopoly">
+    <Page sc="rules" go={go} title="The Rulebook" sub="How to play Rizolopy">
       <div className="quickwrap">
         <Quick />
       </div>

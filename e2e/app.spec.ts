@@ -30,12 +30,14 @@ test("all eight navigation links open their page", async ({ page }) => {
     ["Leaderboard", "honors", "Hall of Honors"],
     ["My Profile", "profile", "Player Record"],
     ["Settings", "prefs", "Settings"],
-    ["Home", "home", "RIZALOPOLY"],
+    ["Home", "home", "RIZOLOPY"],
   ];
   for (const [link, hash, title] of pages) {
     await page.getByRole("navigation").getByRole("button", { name: link, exact: true }).click();
     await expect(page).toHaveURL(new RegExp("#" + hash + "$"));
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(title);
+    await expect(page).toHaveTitle("Rizolopy");
+    expect(await page.locator("body").innerText(), "the project's former name").not.toMatch(/rizalopoly/i);
   }
   await page.goBack();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Settings");
@@ -302,10 +304,11 @@ test("a whole turn can be played with the keyboard", async ({ page }) => {
   await expect(button(page, "End Turn")).toBeFocused();
 });
 
-test("the other version is one link away, and its old join links still reach it", async ({ page }) => {
+test("the legacy version is one link away, and its old join links still reach it", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("link", { name: /Rizolopy/ }).click();
+  await page.getByRole("link", { name: "Play the legacy version of Rizolopy" }).click();
   await expect(page).toHaveURL(/legacy\.html$/);
+  await expect(page).toHaveTitle("Rizolopy (legacy version)");
   await expect(page.locator("#landing .logo")).toHaveText("RIZOLOPY");
   await expect(page.locator("#landingChars > *").first()).toBeVisible(); // it has started
   await page.getByText("▶ Play Now").click();

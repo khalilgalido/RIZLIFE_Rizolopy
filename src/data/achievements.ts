@@ -26,5 +26,5 @@ export const ACH: Achievement[] = [
     k: "gem",
     ok: (p) => !!p.mag,
   },
-  { id: "champ", n: "Rizalopoly Champion", d: "Win your first game.", k: "obelisk", ok: (p) => p.wins >= 1 },
+  { id: "champ", n: "Rizolopy Champion", d: "Win your first game.", k: "obelisk", ok: (p) => p.wins >= 1 },
 ];

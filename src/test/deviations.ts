@@ -15,6 +15,11 @@ export const DEVIATIONS: Deviation[] = [
 /** Corrections to historical texts, and new quiz questions. Sources: docs/FACT_CHECK.md. */
 export const CONTENT: Deviation[] = [
   {
+    why: "The project is called Rizolopy.",
+    from: 'n:"Rizalopoly Champion"',
+    to: 'n:"Rizolopy Champion"',
+  },
+  {
     why: "Bracken was born in Hong Kong.",
     from: "Irish-born companion of Rizal during his exile in Dapitan.",
     to: "Companion of Rizal in Dapitan, born in Hong Kong to an Irish family.",

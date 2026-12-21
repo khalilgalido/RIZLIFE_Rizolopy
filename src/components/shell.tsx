@@ -20,7 +20,7 @@ export function Nav({ sc, go, cover }: { sc: Route; go: Go; cover?: boolean }) {
     <nav className={"nav" + (cover ? " onc" : "")} aria-label="Main">
       {!cover && (
         <button className="brand" onClick={() => go("home")}>
-          RIZALOPOLY
+          RIZOLOPY
         </button>
       )}
       <button className="burger ghost" aria-expanded={o} onClick={() => setO(!o)}>
@@ -54,14 +54,14 @@ export function Foot() {
       <div className="rule">
         <i />
       </div>
-      <b className="disp">Rizalopoly</b>
+      <b className="disp">Rizolopy</b>
       <p>
         A student educational project about the life, travels and novels of José Rizal. Historical entries are
         summaries for learning; fictional characters and places are labelled as fiction. Leaderboard figures
         are sample data, and online play is a simulation.
       </p>
       <p>
-        <a href="legacy.html">Play the group’s other version, Rizolopy</a>
+        <a href="legacy.html">Play the legacy version of Rizolopy</a>
       </p>
     </footer>
   );

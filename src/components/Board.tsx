@@ -57,7 +57,7 @@ export function Board({
       },
     };
   return (
-    <div className="board" {...(onSel ? {} : { role: "img", "aria-label": "The Rizalopoly game board" })}>
+    <div className="board" {...(onSel ? {} : { role: "img", "aria-label": "The Rizolopy game board" })}>
       {["tl", "tr", "bl", "br"].map((k) => (
         <i key={k} className={"bc " + k} />
       ))}
@@ -97,7 +97,7 @@ export function Board({
       <div className="ctr">
         <WorldMap />
         <div className="plate">
-          <div className="t">RIZALOPOLY</div>
+          <div className="t">RIZOLOPY</div>
           <div className="s">Travel Through History</div>
         </div>
         {dice && (

@@ -10,7 +10,7 @@ export function People({ go, arg }: { go: Go; arg: RouteArg }) {
     c = CH[i],
     d = sel ? CHD[sel] : null;
   return (
-    <Page sc="people" go={go} title="Dramatis Personae" sub="The people of Rizalopoly">
+    <Page sc="people" go={go} title="Dramatis Personae" sub="The people of Rizolopy">
       {!c && (
         <div className="gallery">
           {CH.map((c) => (

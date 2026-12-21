@@ -127,7 +127,7 @@ export function App() {
             <i />
           </div>
           <p>
-            Rizalopoly is a student project that teaches the life, travels and novels of José Rizal through a
+            Rizolopy is a student project that teaches the life, travels and novels of José Rizal through a
             property-trading board game. It runs entirely in your browser; profiles, records and settings are
             kept in local storage, and online play is simulated.
           </p>
