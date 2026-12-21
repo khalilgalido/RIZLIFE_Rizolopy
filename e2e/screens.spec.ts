@@ -51,7 +51,7 @@ async function check(page: Page, what: string) {
     const name = (e: Element) =>
       `${e.tagName.toLowerCase()}.${e.className} "${(e.textContent ?? "").trim().slice(0, 30)}"`;
     for (const e of document.querySelectorAll<HTMLElement>(
-      "button, .mod, .panel, .cardf .in, .plaque, .seat, h1, h2, h3",
+      "button, .mod, .panel, .cardf .in, .plaque, .seat, .sn, h1, h2, h3",
     )) {
       const r = e.getBoundingClientRect();
       if (!r.width || e.closest(".tscroll, .tlw")) continue;

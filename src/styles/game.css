@@ -566,3 +566,8 @@ button.chip:before {
     grid-template-columns: repeat(3, 1fr);
   }
 }
+/* the widest section number, VIII, must not touch the text beside it */
+.sn {
+  font-size: clamp(1.6rem, 3.4vw, 2.3rem);
+  white-space: nowrap;
+}
