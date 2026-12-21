@@ -1,6 +1,6 @@
 # Merge plan: Rizalopoly (single HTML file) into Rizolopy (this repo)
 
-Status: **draft, waiting for approval.** No code has been changed. The only change on the branch is this file.
+Status: **replaced.** The merge was done to a later brief. See [HANDOFF.md](HANDOFF.md) and [DECISIONS.md](DECISIONS.md).
 
 Branch: `merge/rizalopoly-progress`, created from `origin/release/full-game` at `8d80d4d`.
 

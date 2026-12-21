@@ -9,6 +9,9 @@
 | [Howler.js](https://howlerjs.com) | Sound playback | MIT |
 | [Noto Sans Tagalog](https://fonts.google.com/noto/specimen/Noto+Sans+Tagalog), via Fontsource | Baybayin lettering | SIL Open Font License 1.1 |
 | [Playfair Display](https://fonts.google.com/specimen/Playfair+Display) and [Lato](https://fonts.google.com/specimen/Lato), via Fontsource | Fonts | SIL Open Font License 1.1 |
+| [React](https://react.dev) | Rizalopoly's interface | MIT |
+| [EB Garamond](https://fonts.google.com/specimen/EB+Garamond) and [IM Fell English SC](https://fonts.google.com/specimen/IM+Fell+English+SC), via Fontsource | Rizalopoly's fonts, with Playfair Display | SIL Open Font License 1.1 |
+| Rizalopoly's portraits, icons and map | Drawn in code in `src/art/` | Made for this project |
 | [Vite](https://vitejs.dev) and `vite-plugin-singlefile` | Build tools | MIT |
 
 The built-in sound effects and background music are synthesized in code and have no outside source.
