@@ -54,12 +54,16 @@ export async function seed(page: Page, values: Record<string, unknown>) {
 }
 
 /** A saved local game some turns in, changed by `f`. */
-export function savedGame(f: (g: GameState) => GameState = (g) => g, players = 4): SavedGame {
+export function savedGame(
+  f: (g: GameState) => GameState = (g) => g,
+  players = 4,
+  played = 60_000,
+): SavedGame {
   const cfg: GameConfig = { mode: "local", cash: 1500, rounds: 20, diff: "normal" };
   const init = mkPlayers(
     CH.slice(0, players).map((c) => ({ cid: c.id })),
     cfg,
   );
   const g = E.newGame(init, Date.now() - 60_000);
-  return { g: f({ ...g, turns: players * 2 }), cfg, init };
+  return { g: f({ ...g, turns: players * 2 }), cfg, init, played };
 }

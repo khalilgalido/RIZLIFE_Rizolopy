@@ -17,11 +17,11 @@ import { routeFromHash, type Go, type Route, type RouteArg } from "./state/route
 import { PROF0, SET0, type Profile as Prof, type Settings } from "./state/settings";
 import { clearAll, KEY, LS } from "./state/storage";
 
-type Session = { init: Player[]; cfg: GameConfig; resume?: GameState; k: string };
+type Session = { init: Player[]; cfg: GameConfig; resume?: GameState; played?: number; k: string };
 
 const loadSave = (): Session | null => {
   const s = LS.get<SavedGame | null>(KEY.save, null);
-  return s && { init: s.init, cfg: s.cfg, resume: s.g, k: "resume" + Date.now() };
+  return s && { init: s.init, cfg: s.cfg, resume: s.g, played: s.played, k: "resume" + Date.now() };
 };
 
 export function App() {
@@ -104,7 +104,16 @@ export function App() {
       {sc === "prefs" && <Prefs go={go} set={set} setSet={setSet} reset={reset} />}
       {sc === "game" &&
         (gm ? (
-          <Game key={gm.k} init={gm.init} cfg={gm.cfg} resume={gm.resume} set={set} go={go} onEnd={setRes} />
+          <Game
+            key={gm.k}
+            init={gm.init}
+            cfg={gm.cfg}
+            resume={gm.resume}
+            played={gm.played}
+            set={set}
+            go={go}
+            onEnd={setRes}
+          />
         ) : (
           home
         ))}

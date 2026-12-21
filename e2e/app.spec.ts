@@ -199,6 +199,18 @@ test("finish, results, statistics, Last Results, Play Again", async ({ page }) =
   await expect(page.locator(".cell.owned")).toHaveCount(0);
 });
 
+test("the duration leaves out the time the game was closed", async ({ page }) => {
+  const old = savedGame((g) => ({ ...g, t0: g.t0 - 3 * 3600_000 }), 2, 120_000); // started 3 hours ago
+  await seed(page, { rz_save: old });
+  await page.goto("/#game");
+  await expect(button(page, "Roll the Dice")).toBeEnabled();
+  await button(page, "Save & Leave").click();
+  expect((await stored<{ played: number }>(page, "rz_save")).played).toBeGreaterThan(120_000);
+  await button(page, "Continue Game").click();
+  await button(page, "Finish Game").click();
+  await expect(page.locator(".meta")).toContainText(/Duration 2m \ds/);
+});
+
 test("a game finished before everyone had a turn is not recorded", async ({ page }) => {
   await page.goto("/#play");
   await page.getByText("Local Multiplayer").click();

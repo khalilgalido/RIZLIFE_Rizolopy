@@ -45,6 +45,7 @@ export function Game({
   init,
   cfg,
   resume,
+  played,
   onEnd,
   go,
   set,
@@ -52,6 +53,8 @@ export function Game({
   init: Player[];
   cfg: GameConfig;
   resume?: GameState;
+  /** Playing time before this visit, in ms. */
+  played?: number;
   /** Called with the result as soon as the game is over. */
   onEnd: (r: GameResult) => void;
   go: Go;
@@ -92,7 +95,7 @@ export function Game({
     },
     [onEnd, go, quick],
   );
-  useExtras(g, cfg, init, finished, set, toast);
+  useExtras(g, cfg, init, finished, set, toast, played);
 
   const showRent = set.nRent;
   const roll = useCallback(async () => {
@@ -113,7 +116,7 @@ export function Game({
     // The result of the move is settled, and saved, before the marker walks there. Leaving or reloading
     // in the middle of a move can therefore not be used to roll again.
     const result = E.playOut(now.current, { showRent, rng });
-    LS.set(KEY.save, { g: result, cfg, init });
+    LS.set(KEY.save, { ...LS.get(KEY.save, {}), g: result, cfg, init });
     setTumbling(false);
     for (let k = now.current.dice[0] + now.current.dice[1]; k > 0; k--) {
       if (!(await wait(150))) return;

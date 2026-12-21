@@ -65,7 +65,8 @@ export type GameState = {
   st: Record<string, PlayerStats>;
 };
 
-export type SavedGame = { g: GameState; cfg: GameConfig; init: Player[] };
+/** `played` is the active playing time in ms. Saves from the HTML version do not have it. */
+export type SavedGame = { g: GameState; cfg: GameConfig; init: Player[]; played?: number };
 
 export type ResultPlayer = Player & PlayerStats & { worth: number; props: number[] };
 export type GameResult = {

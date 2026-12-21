@@ -38,9 +38,15 @@ export const isCounted = (g: Pick<GameState, "turns" | "ps">): boolean => g.turn
 /**
  * Ranks the players and, if the game counts, updates progress, achievements and records.
  * Two players sharing the highest net worth is a tie, and a tie is not a win.
- * `base` is progress before the game.
+ * `base` is progress before the game, `played` the time spent playing it.
  */
-export function finishGame(g: GameState, cfg: GameConfig, init: Player[], base: Progress): GameResult {
+export function finishGame(
+  g: GameState,
+  cfg: GameConfig,
+  init: Player[],
+  base: Progress,
+  played: number = Date.now() - g.t0,
+): GameResult {
   const now = Date.now();
   const pl: ResultPlayer[] = g.ps.map((p) => ({
     ...p,
@@ -52,7 +58,7 @@ export function finishGame(g: GameState, cfg: GameConfig, init: Player[], base: 
   }));
   const rank = [...pl].sort((a, b) => b.worth - a.worth),
     w = rank[0],
-    dur = now - g.t0,
+    dur = played,
     counted = isCounted(g),
     tie = rank.length > 1 && rank[1].worth === w.worth,
     won = !tie && w.id === 0;
